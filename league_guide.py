@@ -221,6 +221,8 @@ def guide_shapings(game, seat, mask, logits, ctx):
 # --- 《10月上分攻略》 + HSReplay 第14赛季补充表 ---
 _JUMP_T3_HEROES = ("普崔塞德", "教授", "大鸟", "曲奇")
 _KEY_CARD_PARTS = (
+    "手速磁力", "活体艾泽里特", "酒馆强化", "吞噬酒馆", "指向性法术",
+    "自伤提升属性", "无限经济亡灵", "关键词鱼人",
     "罗杰斯", "活化艾泽里特", "巴琳达", "奥术吸收",
     "纺织工", "时尚魅影", "丧钟死灵",
     "自动起床号", "砰砰箱",
@@ -294,6 +296,8 @@ def article_shaping(view, turn, mask, logits):
             l[ACT_UPGRADE] -= 3.3
         if turn >= 10 and tier == 5 and upgrade_price and gold - upgrade_price < 3:
             l[ACT_UPGRADE] -= 2.5
+        if hp <= 15 and turn < 6 and tier < 4:
+            l[ACT_UPGRADE] -= 3.0
 
     if turn in (5, 8) or "trinket" in str((me.get("pending") or {}).get("kind") or ""):
         pending = me.get("pending") or {}
