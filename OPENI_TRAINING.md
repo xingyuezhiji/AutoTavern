@@ -118,3 +118,41 @@ export TAVERN_POLICY_RUNTIME="tavern_bc_runtime:predict"
 ```
 
 Only after practice succeeds should we consider arena matching.
+
+## Board-Reward PPO League (branch `openi-league`)
+
+`train_league_board_metax.py` runs `ppo_league.py train` against a mixed pool
+(engine bot, end-turn, the frozen warm start, guide-shaped, self-play snapshots
+and the attached frozen pool), rotating the learner seat, and optimises
+
+```text
+reward = (4.5-placement)/3.5 + 0.5*(placement==1) + top4_bonus*(placement<=4)
+       + board_coef * board_score
+```
+
+`board_score` is the final-board size term: `0.6*min(#500+,4)/4 + 0.4*min(#1000+,2)/2`,
+beetle comps count only 甲虫 minions, and a venomous comp scores 0 (poison wins
+without big stats). `--board-soft 1` (default) pays `stat/threshold` per minion
+instead of a literal headcount, because hard 500+/1000+ boards occurred in 1 of 20
+league games for the warm start and produced no gradient.
+
+CloudBrains template settings:
+
+```text
+code repo    zhong180/AutoTavern   branch openi-league
+image        modelzoo.llm.vllm1.0.1-maca.ai3.3.0-torch2.8-py312
+resource     MetaX C500, 1 GPU / 20 CPU / 50GB
+startup file train_league_board_metax.py
+attached     zhong180/autotavern-frozen-pool-1030
+             (exactly one tavern_bc_policy.pt + one opponent_pool.json)
+run params   --rounds 120 --games 24 --board-coef 0.6 --eval-every 10 --eval-games 64
+```
+
+The entry resolves `--init`/`--pool-manifest` from the attached model, installs the
+bundled Linux wheel through `train.install_environment()` in a separate interpreter,
+writes everything under `c2net` `output_path/league_board_stage2/` (`metrics.json`,
+`best.pt`, `final.pt`, `snapshots/`, `best_eval.json`, `tavern_league_board_best.pt`),
+then calls `upload_output()`. Unknown template parameters are logged and ignored, so
+a copied older template still starts. League training stays on CPU by default
+(`TAVERN_LEAGUE_DEVICE=cuda` opts into the accelerator and GPU preflight;
+`TAVERN_LEAGUE_THREADS` sets the thread budget, default 8).

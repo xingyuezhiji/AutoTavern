@@ -38,17 +38,20 @@ DEFAULTS = {
     "entropy-coef": "0.002",
     "target-top4": "0.0",
     "seed": "20261103",
+    "threads": "8",
     "run-name": "league_board_stage2",
 }
 FLAGS = {"resume"}
 TRAINER_FLAGS = {
-    "checkpoint", "device", "threads", "seed", "top4-bonus", "no-guided-opponent",
-    "pool-snapshots", "pool-manifest", "stat-500", "stat-1000", "beetle-min",
-    "poison-min", "init", "out", "resume", "rounds", "games", "mix", "eval-mix",
+    "checkpoint", "seed", "top4-bonus", "no-guided-opponent", "pool-snapshots",
+    "stat-500", "stat-1000", "beetle-min", "poison-min",
+    "resume", "rounds", "games", "mix", "eval-mix",
     "eval-games", "eval-every", "eval-seed", "target-top4", "snapshot-every",
     "max-snapshots", "ppo-epochs", "batch-size", "lr", "entropy-coef", "gae-lambda",
     "clip", "grad-clip", "kl-stop", "init-kl", "board-coef", "board-soft",
 }
+# device/threads/init/out/pool-manifest are owned by this entry, never forwarded.
+
 
 
 def parse_pairs(argv):
@@ -65,14 +68,13 @@ def parse_pairs(argv):
             params[key] = argv[i + 1]
             i += 1
         else:
-            if key not in FLAGS:
-                raise ValueError(f"argument --{key} needs a value")
+            # Valueless keys are boolean; unknown ones are reported and dropped below.
             params[key] = "1"
         i += 1
     return params
 
 
-def metax_environment():
+def metax_environment(threads=None):
     maca = Path(os.environ.get("MACA_PATH", "/opt/maca"))
     if not maca.is_dir():
         raise RuntimeError("MACA runtime directory unavailable")
@@ -82,10 +84,10 @@ def metax_environment():
         raise RuntimeError("MetaX device utility unavailable; refuse a different accelerator")
     os.environ["TAVERN_ACCELERATOR"] = "metax"
     subprocess.run(["mx-smi"], timeout=20, check=False)
-    threads = os.environ.get("TAVERN_LEAGUE_THREADS", "8")
+    threads = str(threads or os.environ.get("TAVERN_LEAGUE_THREADS", "8"))
     for variable in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS",
                      "NUMEXPR_NUM_THREADS", "VECLIB_MAXIMUM_THREADS"):
-        os.environ.setdefault(variable, threads)
+        os.environ[variable] = threads
     return threads
 
 
@@ -116,7 +118,7 @@ def run(command):
 def main():
     params = {**DEFAULTS, **parse_pairs(sys.argv[1:])}
     run_name = params.pop("run-name")
-    threads = metax_environment()
+    threads = metax_environment(params.pop("threads", None))
     device = os.environ.get("TAVERN_LEAGUE_DEVICE", "cpu")
     if device != "cpu":
         from train_gpu_fresh import gpu_preflight
