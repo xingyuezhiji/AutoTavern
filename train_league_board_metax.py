@@ -22,11 +22,12 @@ import sys
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent
-ENTRY_ONLY = {"run-name", "device"}
+ENTRY_ONLY = {"run-name", "device", "upload-every"}
 DEFAULTS = {
     "rounds": "240",
     "games": "32",
     "device": "cpu",
+    "upload-every": "40",
     "board-coef": "1.8",
     "board-soft": "1",
     "guide-coef": "0.6",
@@ -163,6 +164,7 @@ def main():
     threads = metax_environment(params.pop("threads", None))
     device = params.pop("device", "cpu") or os.environ.get("TAVERN_LEAGUE_DEVICE", "cpu")
     os.environ["TAVERN_LEAGUE_DEVICE"] = device
+    os.environ["TAVERN_UPLOAD_EVERY"] = str(params.pop("upload-every", "0"))
     if device != "cpu":
         from train_gpu_fresh import gpu_preflight
 

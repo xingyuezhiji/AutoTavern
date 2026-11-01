@@ -638,6 +638,23 @@ def calibrate_mix(mix, recent_top4, target_top4):
     return {k: v / total for k, v in mix.items()}
 
 
+def upload_checkpoint(round_no):
+    """Push the current output tree to C2Net so a crash cannot lose the run.
+
+    Accelerator drivers can drop a long job; uploading every N rounds turns the
+    platform output into a checkpoint chain instead of an all-or-nothing bet.
+    """
+    every = int(os.environ.get("TAVERN_UPLOAD_EVERY", "0") or 0)
+    if every <= 0 or round_no % every:
+        return
+    try:
+        from c2net.context import upload_output
+        upload_output()
+        print(f"[league] periodic output upload at round={round_no}", flush=True)
+    except Exception as exc:  # a failed upload must not kill training
+        print(f"[league] periodic upload skipped: {exc}", flush=True)
+
+
 def rules_for(args):
     return BoardRules(stat_500=args.stat_500, stat_1000=args.stat_1000,
                       beetle_min=args.beetle_min, poison_min=args.poison_min,
@@ -756,6 +773,7 @@ def cmd_train(args):
         metrics["mix_current"] = {k: round(v, 4) for k, v in mix.items()}
         metrics["pool_stats"] = pool.stats()
         (out / "metrics.json").write_text(json.dumps(metrics, indent=2), encoding="utf-8")
+        upload_checkpoint(round_no)
         print(f"[league] round={round_no}/{args.rounds} decisions={record['decisions']} "
               f"avg={record['avg_place']:.3f} top4={record['top4']:.3f} first={record['first']:.3f} "
               f"500+={record['board']['avg_minions_500']:.2f} 1000+={record['board']['avg_minions_1000']:.2f} "
