@@ -33,6 +33,7 @@ DEFAULTS = {
     "board-coef": "1.8",
     "board-soft": "1",
     "guide-coef": "0.6",
+    "ladder-coef": "1.0",
     "top4-bonus": "0.5",
     "mix": "bot:0.15,end:0.05,bc3m:0.1,guided:0.15,snap:0.35,frozen:0.2",
     "eval-mix": "bot:0.3,end:0.05,bc3m:0.25,guided:0.4",
@@ -60,7 +61,7 @@ TRAINER_FLAGS = {
     "eval-games", "eval-every", "eval-seed", "target-top4", "snapshot-every",
     "max-snapshots", "ppo-epochs", "batch-size", "lr", "entropy-coef", "gae-lambda",
     "clip", "grad-clip", "kl-stop", "init-kl", "board-coef", "board-soft",
-    "guide-coef", "library", "library-difficulty",
+    "guide-coef", "ladder-coef", "library", "library-difficulty",
     "library-difficulty-min", "library-difficulty-max",
 }
 # device/threads/init/out/pool-manifest are owned by this entry, never forwarded.

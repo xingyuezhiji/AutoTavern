@@ -134,6 +134,16 @@ def _is_poison(minion):
     return "剧毒" in text or "Venomous" in text or "Poisonous" in text
 
 
+# Median final-board total size (atk+hp summed across 7 minions) per game turn,
+# fitted from 538 strong-player final boards (10k+ ladder, "10000+分最近57场.zip").
+# These are the strong-player bars: the learner's final board must track them,
+# not sit at the warm-start's 500-stat headcount cap.
+LADDER_TARGET_TOTAL = {
+    5: 4, 6: 90, 7: 136, 8: 127, 9: 400, 10: 614, 11: 1210,
+    12: 2327, 13: 5829, 14: 14710, 15: 18338, 16: 16189, 17: 16740, 18: 43090,
+}
+
+
 def board_profile(game, seat, rules: BoardRules):
     """Final-board size profile used for the terminal size and guide bonuses."""
     view = json.loads(game.player_view(seat))
@@ -151,12 +161,20 @@ def board_profile(game, seat, rules: BoardRules):
     n500 = sum(s >= rules.stat_500 for s in counted)
     n1000 = sum(s >= rules.stat_1000 for s in counted)
     soft500, soft1000 = rules.counts(counted)
+    total = sum(stats)
+    turn = int(getattr(game, "turn", 0) or 0)
+    target = LADDER_TARGET_TOTAL.get(turn)
+    # log-ratio score: 0.5 at half the ladder target, 1.0 at or above it,
+    # clamped so a single overgrown board does not runaway-reward.
+    ladder = (min(total / target, 2.0) / 2.0) if target else 0.0
     return {
-        "comp": comp, "minions": len(stats), "sum_stats": sum(stats),
+        "comp": comp, "minions": len(stats), "sum_stats": total,
         "max_stats": max(stats, default=0), "beetles": len(beetles), "poison": len(poison),
         "minions_500": n500, "minions_1000": n1000,
         "soft_500": round(soft500, 3), "soft_1000": round(soft1000, 3),
         "score": 0.0 if comp == "poison" else round(rules.score(counted), 4),
+        "ladder_turn": turn, "ladder_target": target,
+        "ladder_score": round(ladder, 4),
         "guide_comp": guide["comp"], "comp_score": guide["comp_score"],
         "position_score": guide["position_score"],
     }
@@ -564,8 +582,9 @@ def ppo_update(learner, critic, optimizer, rows, placements, profiles, args, ref
         flat.extend(episode)
         guide_bonus = args.guide_coef * (0.6 * profile["comp_score"]
                                         + 0.4 * profile["position_score"])
+        ladder_bonus = args.ladder_coef * profile["ladder_score"]
         reward = (placement_reward(place, args.top4_bonus)
-                  + args.board_coef * profile["score"] + guide_bonus)
+                  + args.board_coef * profile["score"] + guide_bonus + ladder_bonus)
         episode_rewards.append(reward)
         targets = [0.0] * len(episode)
         gae, next_value = 0.0, 0.0
@@ -650,6 +669,9 @@ def ppo_update(learner, critic, optimizer, rows, placements, profiles, args, ref
              for pr in profiles])),
         "mean_comp_score": float(np.mean([pr["comp_score"] for pr in profiles])),
         "mean_position_score": float(np.mean([pr["position_score"] for pr in profiles])),
+        "mean_ladder_score": float(np.mean([pr["ladder_score"] for pr in profiles])),
+        "mean_ladder_total": float(np.mean([pr["sum_stats"] for pr in profiles])),
+        "mean_ladder_turn": float(np.mean([pr["ladder_turn"] for pr in profiles])),
     }
 
 
@@ -992,6 +1014,9 @@ def add_train_args(parser):
                         help="terminal board-size bonus weight (0 disables it)")
     parser.add_argument("--guide-coef", type=float, default=0.6,
                         help="STRATEGY_GUIDE comp/position bonus weight (0 disables it)")
+    parser.add_argument("--ladder-coef", type=float, default=1.0,
+                        help="weight of the turn-aware ladder-size bonus "
+                             "(tracks the 10k+ human median final-board size)")
 
 
 def main():
