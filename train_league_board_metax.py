@@ -7,11 +7,12 @@ league is environment-stepping bound, the warm start is a 3M MLP, and a MACA
 context probe can stall the whole task. Set TAVERN_LEAGUE_DEVICE=cuda to use the
 accelerator and the train_gpu_fresh preflight.
 
-The attached model may contain one policy checkpoint (tavern_bc_policy.pt or a
-league export such as tavern_league_board_best.pt); when it does not, the entry
-uses the single checkpoint pinned under warmstart/. An opponent_pool.json adds
-frozen opponents; without it the run is self-play plus the warm-start policies,
-and the trainer redistributes the 'frozen' mix weight.
+The single checkpoint pinned under warmstart/ is the warm start: a model attached
+by a copied template is ignored, so the baseline cannot drift silently. Remove
+that file to fall back to one checkpoint (tavern_bc_policy.pt or a league export
+such as tavern_league_board_best.pt) inside the attached model. An
+opponent_pool.json adds frozen opponents; without it the run is self-play plus
+the warm-start policies, and the trainer redistributes the 'frozen' mix weight.
 """
 import json
 import os
@@ -125,22 +126,22 @@ def openi_paths(run_name):
 
     ctx = prepare()
     model_root = getattr(ctx, "pretrain_model_path", None)
-    init = find_warm_start(model_root) if model_root else None
-    if init is None:
-        # No usable checkpoint in the attached model (no model at all, an empty
-        # mount, or an ambiguous directory): fall back to the pinned repository
-        # warm start instead of failing the task on the first line.
-        init = repo_warm_start()
-        if init is None:
-            names = sorted(p.name for p in Path(model_root).rglob("*.pt")) if model_root else []
-            raise ValueError(f"no attached warm start {names} and no single checkpoint under warmstart/")
+    # The repository warm start is the pinned baseline for this branch, so an
+    # unrelated model attached by a copied template cannot silently replace it.
+    init = repo_warm_start()
+    if init is not None:
         manifests = []
-        print("[entry] no usable attached checkpoint: using the repository warm start", flush=True)
-    else:
+        print("[entry] using the repository warm start pinned on this branch", flush=True)
+        if model_root:
+            print("[entry] the attached model is ignored", flush=True)
+    elif model_root and (init := find_warm_start(model_root)) is not None:
         manifests = list(Path(model_root).rglob("opponent_pool.json"))
         if len(manifests) > 1:
             raise ValueError(f"attached model has {len(manifests)} opponent_pool.json files; expected at most one")
         os.environ["TAVERN_PRETRAIN_MODEL_DIR"] = str(model_root)
+    else:
+        names = sorted(p.name for p in Path(model_root).rglob("*.pt")) if model_root else []
+        raise ValueError(f"no single checkpoint under warmstart/ and no attached warm start {names}")
     output = (Path(ctx.output_path).resolve() / run_name)
     output.mkdir(parents=True, exist_ok=True)
     print(f"[entry] warm start={Path(init).name}", flush=True)
