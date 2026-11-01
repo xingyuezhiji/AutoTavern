@@ -102,13 +102,18 @@ def install_environment() -> None:
     ensure_observe2_patch()
     wheel_manifest = REPO_ROOT / "openi_taverngym_wheel.json"
     model_root = os.getenv("TAVERN_PRETRAIN_MODEL_DIR")
-    if (wheel_manifest.exists() and model_root and platform.system() == "Linux"
-            and platform.machine() == "x86_64"):
+    linux_x86 = platform.system() == "Linux" and platform.machine() == "x86_64"
+    # The wheel is committed under prebuilt/, so a task that pins its warm start
+    # in the repository (and therefore attaches no model) must still take the
+    # prebuilt path instead of bootstrapping a Rust toolchain at runtime.
+    if wheel_manifest.exists() and linux_x86:
         manifest = json.loads(wheel_manifest.read_text())
         bundled = REPO_ROOT / "prebuilt" / manifest["filename"]
-        matches = [bundled] if bundled.is_file() else list(Path(model_root).rglob(manifest["filename"]))
+        matches = [bundled] if bundled.is_file() else []
+        if not matches and model_root:
+            matches = list(Path(model_root).rglob(manifest["filename"]))
         if len(matches) != 1 or sha256_file(matches[0]) != manifest["sha256"]:
-            raise RuntimeError("Attached simulator wheel missing or checksum mismatch")
+            raise RuntimeError("Simulator wheel missing or checksum mismatch")
         if find_spec("torch") is None or find_spec("numpy") is None:
             raise RuntimeError("Vendor image must already provide Torch and NumPy")
         run([sys.executable, "-m", "pip", "install", "--no-deps", str(matches[0])])
