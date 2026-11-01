@@ -403,9 +403,18 @@ def _debug(game, command):
         return False
 
 
-def sync_library_seat(game, seat, opponent, turn, rng, split):
-    """Give a library seat the real board a human had on this turn."""
-    wanted = opponent.library.sample(turn, rng, opponent.quantile, split=split)
+def sync_library_seat(game, seat, opponent, turn, rng, split, strength=None, difficulty=1.0):
+    """Give a library seat the real board a human had on this turn.
+
+    With a strength table the board is matched to the learner's own warband on
+    that turn times `difficulty`, so the ladder tracks the learner instead of
+    always fielding the median 10k+ human.
+    """
+    target = float((strength or {}).get(turn) or 0.0) * difficulty
+    if target > 0:
+        wanted = opponent.library.sample_near(turn, target, rng, split=split)
+    else:
+        wanted = opponent.library.sample(turn, rng, opponent.quantile, split=split)
     me = (json.loads(game.player_view(seat)) or {}).get("me") or {}
     current = me.get("board") or []
     if [(m.get("id"), int(m.get("atk") or 0), int(m.get("hp") or 0)) for m in current] == \
@@ -421,8 +430,17 @@ def sync_library_seat(game, seat, opponent, turn, rng, split):
         _debug(game, {"cmd": "set_player", "p": seat, "health": 15})
 
 
+def _average_strength(seen):
+    """Mean learner warband total per turn, used to match library opponents."""
+    buckets = defaultdict(list)
+    for (_game, turn), total in seen.items():
+        buckets[int(turn)].append(float(total))
+    return {turn: sum(values) / len(values) for turn, values in sorted(buckets.items())}
+
+
 def rollout(learner, critic, pool, games, seed, device, *, stochastic, mix, rules,
-            record=True, fixed_lineups=None, library_split="train"):
+            record=True, fixed_lineups=None, library_split="train",
+            strength=None, difficulty=1.0):
     active = [taverngym.Game(seed + i) for i in range(games)]
     learner_seats = [i % NUM_SEATS for i in range(games)]
     rng = np.random.default_rng(seed ^ 0x5EED)
@@ -430,6 +448,7 @@ def rollout(learner, critic, pool, games, seed, device, *, stochastic, mix, rule
     rows = [[] for _ in range(games)]
     guards = [0] * games
     synced = {}
+    seen_strength = {}
     ctx_map = {}
     learner.eval()
     critic.eval()
@@ -454,7 +473,8 @@ def rollout(learner, critic, pool, games, seed, device, *, stochastic, mix, rule
                     key = (i, seat)
                     turn = int(game.turn)
                     if synced.get(key) != turn:
-                        sync_library_seat(game, seat, opp, turn, rng, library_split)
+                        sync_library_seat(game, seat, opp, turn, rng, library_split,
+                                          strength, difficulty)
                         synced[key] = turn
                     mask = np.frombuffer(game.legal_mask(seat), dtype=np.uint8)
                     game.step(seat, 0 if mask[0] else int(np.argmax(mask)))
@@ -507,6 +527,12 @@ def rollout(learner, critic, pool, games, seed, device, *, stochastic, mix, rule
             logp = dist.log_prob(action)
             values = critic(feat)
         for j, i in enumerate(pending):
+            turn_now = int(active[i].turn)
+            if (i, turn_now) not in seen_strength:
+                view = json.loads(active[i].player_view(learner_seats[i]))
+                board = ((view or {}).get("me") or {}).get("board") or []
+                seen_strength[(i, turn_now)] = sum(
+                    int(m.get("atk") or 0) + int(m.get("hp") or 0) for m in board)
             a = int(action[j])
             if not observations[j][2][a]:
                 raise RuntimeError("learner illegal action")
@@ -524,6 +550,7 @@ def rollout(learner, critic, pool, games, seed, device, *, stochastic, mix, rule
         "learner_seats": learner_seats,
         "lineups": [[o.name for o in lineup] for lineup in lineups],
         "decisions": sum(len(r) for r in rows),
+        "learner_strength": _average_strength(seen_strength),
     }
     return rows, placements, profiles, audit
 
@@ -626,14 +653,17 @@ def ppo_update(learner, critic, optimizer, rows, placements, profiles, args, ref
     }
 
 
-def evaluate(learner, critic, pool, games, seed, device, mix, args, rules):
+def evaluate(learner, critic, pool, games, seed, device, mix, args, rules,
+             strength=None, difficulty=1.0):
     if "snap" in mix and mix["snap"] > 0:
         raise ValueError("the evaluation mixture must not depend on snapshots")
     rng = np.random.default_rng(seed ^ 0xE7A1)
     lineups = [pool.sample_lineup(rng, mix) for _ in range(games)]
     _, placements, profiles, audit = rollout(
         learner, critic, pool, games, seed, device, stochastic=False, mix=mix, rules=rules,
-        record=False, fixed_lineups=lineups, library_split="evaluation")
+        record=False, fixed_lineups=lineups, library_split="evaluation",
+        strength=strength, difficulty=difficulty,
+    )
     arr = np.asarray(placements)
     return {
         "games": games, "seed": seed, "mix": mix,
@@ -760,7 +790,7 @@ def cmd_train(args):
     def run_eval(tag):
         started = time.time()
         result = evaluate(learner, critic, pool, args.eval_games, args.eval_seed, device,
-                          eval_mix, args, rules)
+                          eval_mix, args, rules, strength=strength, difficulty=1.0)
         result["seconds"] = round(time.time() - started, 1)
         result["tag"] = tag
         board = result["board"]
@@ -770,6 +800,19 @@ def cmd_train(args):
               f"comps={board['comp']} ({result['seconds']}s)", flush=True)
         return result
 
+    strength = {}
+    library_difficulty = args.library_difficulty
+    if library is not None:
+        # One short warm-up pass measures the learner's own warband so the very
+        # first exam already matches opponents to its level.
+        _, _, _, warm = rollout(
+            learner, critic, pool, min(16, max(8, args.games // 2)),
+            args.seed + 777, device, stochastic=False, mix=mix, rules=rules,
+            record=False, library_split="train", strength={},
+            difficulty=library_difficulty)
+        strength.update(warm.get("learner_strength") or {})
+        print(f"[league] warm-up warband by turn: "
+              f"{ {t: round(v) for t, v in strength.items()} }", flush=True)
     baseline = run_eval("baseline")
     best_key = (baseline["top4"], -baseline["avg_place"])
     save_policy(out / "initial_eval.pt", learner, base_payload, {"round": start_round, "eval": baseline})
@@ -779,7 +822,8 @@ def cmd_train(args):
         round_no = round_index + 1
         rows, placements, profiles, audit = rollout(
             learner, critic, pool, args.games, args.seed + 1000000 + round_no * args.games,
-            device, stochastic=True, mix=mix, rules=rules)
+            device, stochastic=True, mix=mix, rules=rules,
+            strength=strength, difficulty=library_difficulty)
         for names, place in zip(audit["lineups"], placements):
             pool.record_episode([pool.by_name[n] for n in names], place)
         stats = ppo_update(learner, critic, optimizer, rows, placements, profiles, args, ref_model)
@@ -797,6 +841,17 @@ def cmd_train(args):
             recent = [r["top4"] for r in history[-3:]]
             mix = calibrate_mix(mix, float(np.mean(recent)), args.target_top4)
             record["mix_after_calibration"] = {k: round(v, 4) for k, v in mix.items()}
+            # Same closed loop for the library ladder: keep the real opponents at
+            # the learner's level instead of freezing them at the population median.
+            if library is not None:
+                gap = args.target_top4 - float(np.mean(recent))
+                library_difficulty = float(np.clip(
+                    library_difficulty * (1.0 + 0.08 * float(np.clip(gap, -2, 2))),
+                    args.library_difficulty_min, args.library_difficulty_max))
+                record["library_difficulty"] = round(library_difficulty, 3)
+        measured = audit.get("learner_strength") or {}
+        for turn, total in measured.items():
+            strength[int(turn)] = 0.7 * strength.get(int(turn), total) + 0.3 * total
         if args.snapshot_every > 0 and round_no % args.snapshot_every == 0:
             name = f"snap:r{round_no:04d}"
             snapshot_model = copy.deepcopy(learner).eval()
@@ -893,6 +948,10 @@ def add_common(parser):
     parser.add_argument("--no-guided-opponent", action="store_true")
     parser.add_argument("--pool-snapshots", default="")
     parser.add_argument("--pool-manifest", default=None)
+    parser.add_argument("--library-difficulty", type=float, default=0.8,
+                        help="initial multiplier on the learner's warband when matching library seats")
+    parser.add_argument("--library-difficulty-min", type=float, default=0.6)
+    parser.add_argument("--library-difficulty-max", type=float, default=1.4)
     parser.add_argument("--library", default="",
                         help="real-human opponent library (JSONL) for kind=lib seats")
     parser.add_argument("--stat-500", type=int, default=500)

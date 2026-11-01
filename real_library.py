@@ -92,6 +92,24 @@ class Library:
         q = min(0.999, max(0.0, quantile + float(rng.uniform(-jitter, jitter))))
         return rows[min(len(rows) - 1, int(q * len(rows)))]["board"]
 
+    def sample_near(self, turn: int, target_total: float, rng, span: float = 0.35,
+                    split: str = "train") -> list[dict]:
+        """A real board for `turn` whose total strength sits near the target.
+
+        This is the paper's strength matching: a library seat should face the
+        learner with the warband a human of similar progress would have, not
+        with the median of the whole 10k+ population.
+        """
+        rows = self._turn_rows(split, turn)
+        if target_total <= 0:
+            return rows[len(rows) // 2]["board"]
+        low, high = target_total * (1.0 - span), target_total * (1.0 + span)
+        band = [row for row in rows if low <= row["total"] <= high]
+        if band:
+            return band[min(len(band) - 1, int(float(rng.uniform(0.0, 1.0)) * len(band)))]["board"]
+        nearest = min(rows, key=lambda row: abs(row["total"] - target_total))
+        return nearest["board"]
+
     def stats(self):
         return {f"{split}@{turn}": len(rows) for (split, turn), rows in sorted(self.rows.items())}
 
