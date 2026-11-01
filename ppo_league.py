@@ -134,13 +134,14 @@ def _is_poison(minion):
     return "剧毒" in text or "Venomous" in text or "Poisonous" in text
 
 
-# Median final-board total size (atk+hp summed across 7 minions) per game turn,
-# fitted from 538 strong-player final boards (10k+ ladder, "10000+分最近57场.zip").
-# These are the strong-player bars: the learner's final board must track them,
-# not sit at the warm-start's 500-stat headcount cap.
+# Median warband total (atk+hp across the visible board) per game turn,
+# recomputed from the full 13120-row observation dump of the 57 10k+ ladder
+# games (both `self` and `observed_opponent` boards). These are the strong-
+# player per-turn bars: the learner's final board must track them, and the
+# intermediate per-turn bonus below nudges the learner toward them every turn.
 LADDER_TARGET_TOTAL = {
-    5: 4, 6: 90, 7: 136, 8: 127, 9: 400, 10: 614, 11: 1210,
-    12: 2327, 13: 5829, 14: 14710, 15: 18338, 16: 16189, 17: 16740, 18: 43090,
+    4: 26, 5: 48, 6: 79, 7: 131, 8: 263, 9: 554, 10: 1165,
+    11: 2412, 12: 4873, 13: 10176, 14: 22513, 15: 32620, 16: 23270, 17: 22403,
 }
 
 
@@ -340,19 +341,24 @@ def warn_empty_categories(pool, mix, label):
 def build_pool(payload, device, *, guided=True, pool_snapshots=(), pool_manifest=None,
                library=None):
     pool = Pool()
-    pool.add(Opponent("bot", "bot", "bot"))
-    pool.add(Opponent("end", "end", "end"))
+    # The shared library is attached to every opponent (not just the `lib`
+    # category) so rollout can inject real-human boards into bot/end/policy
+    # seats too, when --synth-board=1.
+    pool.add(Opponent("bot", "bot", "bot", library=library))
+    pool.add(Opponent("end", "end", "end", library=library))
     if library is not None:
         for name, quantile in (("lib:aligned", 0.45), ("lib:hard", 0.80), ("lib:top", 0.95)):
             pool.add(Opponent(name, "lib", "lib", library=library, quantile=quantile))
     frozen, _ = load_policy_from_payload(payload, device)
-    pool.add(Opponent("bc3m", "bc3m", "policy", model=frozen))
+    pool.add(Opponent("bc3m", "bc3m", "policy", model=frozen, library=library))
     if guided:
         guided_model, _ = load_policy_from_payload(payload, device)
-        pool.add(Opponent("guided", "guided", "policy", model=guided_model, guided=True))
+        pool.add(Opponent("guided", "guided", "policy", model=guided_model, guided=True,
+                          library=library))
     for path in pool_snapshots:
         model, _ = load_policy(path, device)
-        pool.add(Opponent(f"snap:{Path(path).stem}", "snap", "policy", model=model))
+        pool.add(Opponent(f"snap:{Path(path).stem}", "snap", "policy", model=model,
+                          library=library))
     if pool_manifest:
         load_pool_manifest(pool, pool_manifest, device, payload)
     return pool
@@ -458,7 +464,7 @@ def _average_strength(seen):
 
 def rollout(learner, critic, pool, games, seed, device, *, stochastic, mix, rules,
             record=True, fixed_lineups=None, library_split="train",
-            strength=None, difficulty=1.0):
+            strength=None, difficulty=1.0, synth_board=True, turn_bonus_coef=0.0):
     active = [taverngym.Game(seed + i) for i in range(games)]
     learner_seats = [i % NUM_SEATS for i in range(games)]
     rng = np.random.default_rng(seed ^ 0x5EED)
@@ -481,19 +487,24 @@ def rollout(learner, critic, pool, games, seed, device, *, stochastic, mix, rule
             guards[i] += 1
             if guards[i] > GAME_GUARD:
                 raise RuntimeError("league game exceeded action guard")
+            turn = int(game.turn)
             for seat in range(game.num_players):
                 if seat == learner_seats[i] or not game.needs_action(seat):
                     continue
                 opp = lineups[i][seat if seat < learner_seats[i] else seat - 1]
-                if opp.kind == "bot":
-                    game.step(seat, int(game.bot_action(seat)))
-                elif opp.kind == "lib":
+                # Inject real-human warbands into every opponent seat at the start
+                # of each turn (lib seats already do this; for bot/end/policy the
+                # injection overwrites the synthetic board so the learner always
+                # faces a ladder-calibrated opponent).
+                if opp.library is not None and (opp.kind == "lib" or synth_board):
                     key = (i, seat)
-                    turn = int(game.turn)
                     if synced.get(key) != turn:
                         sync_library_seat(game, seat, opp, turn, rng, library_split,
                                           strength, difficulty)
                         synced[key] = turn
+                if opp.kind == "bot":
+                    game.step(seat, int(game.bot_action(seat)))
+                elif opp.kind == "lib":
                     mask = np.frombuffer(game.legal_mask(seat), dtype=np.uint8)
                     game.step(seat, 0 if mask[0] else int(np.argmax(mask)))
                 elif opp.kind == "end":
@@ -555,8 +566,18 @@ def rollout(learner, critic, pool, games, seed, device, *, stochastic, mix, rule
             if not observations[j][2][a]:
                 raise RuntimeError("learner illegal action")
             if record:
+                # Per-turn ladder bonus: the learner gets a small shaping reward
+                # for each decision on this turn equal to turn_bonus_coef * ladder_score
+                # of its current board, so PPO is nudged toward the ladder median
+                # curve on every turn, not only at game end.
+                intermediate = 0.0
+                if turn_bonus_coef > 0:
+                    target = LADDER_TARGET_TOTAL.get(turn_now)
+                    total = seen_strength[(i, turn_now)]
+                    if target:
+                        intermediate = turn_bonus_coef * (min(total / target, 2.0) / 2.0)
                 rows[i].append((observations[j][0], observations[j][1], observations[j][2],
-                                a, float(logp[j]), float(values[j])))
+                                a, float(logp[j]), float(values[j]), intermediate))
             active[i].step(learner_seats[i], a)
 
     placements = [int(g.placements()[learner_seats[i]]) for i, g in enumerate(active)]
@@ -583,14 +604,19 @@ def ppo_update(learner, critic, optimizer, rows, placements, profiles, args, ref
         guide_bonus = args.guide_coef * (0.6 * profile["comp_score"]
                                         + 0.4 * profile["position_score"])
         ladder_bonus = args.ladder_coef * profile["ladder_score"]
-        reward = (placement_reward(place, args.top4_bonus)
-                  + args.board_coef * profile["score"] + guide_bonus + ladder_bonus)
-        episode_rewards.append(reward)
+        terminal = (placement_reward(place, args.top4_bonus)
+                    + args.board_coef * profile["score"] + guide_bonus + ladder_bonus)
+        # Optional intermediate per-turn shaping reward stored per decision (7th tuple).
+        intermediates = [float(step[6]) if len(step) > 6 else 0.0 for step in episode]
+        shaping_total = float(sum(intermediates))
+        episode_rewards.append(terminal + shaping_total)
         targets = [0.0] * len(episode)
         gae, next_value = 0.0, 0.0
         for t in range(len(episode) - 1, -1, -1):
             value = episode[t][5]
-            delta = (reward if t == len(episode) - 1 else 0.0) + next_value - value
+            step_reward = terminal if t == len(episode) - 1 else 0.0
+            step_reward += intermediates[t]
+            delta = step_reward + next_value - value
             gae = delta + args.gae_lambda * gae
             targets[t] = gae + value
             next_value = value
@@ -685,6 +711,7 @@ def evaluate(learner, critic, pool, games, seed, device, mix, args, rules,
         learner, critic, pool, games, seed, device, stochastic=False, mix=mix, rules=rules,
         record=False, fixed_lineups=lineups, library_split="evaluation",
         strength=strength, difficulty=difficulty,
+        synth_board=bool(getattr(args, "synth_board", 1)) if args is not None else True,
     )
     arr = np.asarray(placements)
     return {
@@ -831,7 +858,8 @@ def cmd_train(args):
             learner, critic, pool, min(16, max(8, args.games // 2)),
             args.seed + 777, device, stochastic=False, mix=mix, rules=rules,
             record=False, library_split="train", strength={},
-            difficulty=library_difficulty)
+            difficulty=library_difficulty,
+            synth_board=bool(getattr(args, "synth_board", 1)))
         strength.update(warm.get("learner_strength") or {})
         print(f"[league] warm-up warband by turn: "
               f"{ {t: round(v) for t, v in strength.items()} }", flush=True)
@@ -845,7 +873,9 @@ def cmd_train(args):
         rows, placements, profiles, audit = rollout(
             learner, critic, pool, args.games, args.seed + 1000000 + round_no * args.games,
             device, stochastic=True, mix=mix, rules=rules,
-            strength=strength, difficulty=library_difficulty)
+            strength=strength, difficulty=library_difficulty,
+            synth_board=bool(getattr(args, "synth_board", 1)),
+            turn_bonus_coef=float(getattr(args, "turn_bonus_coef", 0.0)))
         for names, place in zip(audit["lineups"], placements):
             pool.record_episode([pool.by_name[n] for n in names], place)
         stats = ppo_update(learner, critic, optimizer, rows, placements, profiles, args, ref_model)
@@ -1017,6 +1047,16 @@ def add_train_args(parser):
     parser.add_argument("--ladder-coef", type=float, default=1.0,
                         help="weight of the turn-aware ladder-size bonus "
                              "(tracks the 10k+ human median final-board size)")
+    parser.add_argument("--synth-board", type=int, default=1,
+                        help="1 = inject the real-human board from the library into "
+                             "every non-lib opponent seat at the start of each turn, "
+                             "so the learner always faces ladder-calibrated warbands; "
+                             "0 keeps the bot/end/policy opponents self-playing")
+    parser.add_argument("--turn-bonus-coef", type=float, default=0.15,
+                        help="per-turn intermediate reward weight: on every turn the "
+                             "learner gets this coef * ladder_score(its current board) "
+                             "so the policy is nudged toward the ladder curve every turn "
+                             "instead of only being graded at game end")
 
 
 def main():
