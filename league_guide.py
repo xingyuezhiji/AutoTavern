@@ -56,6 +56,10 @@ GUIDE_CORE_NAMES = {
                    "预言者阿菲拉斯", "巴琳达·斯通赫尔斯"),
 }
 
+# A board counts as committed to a comp once it holds this share of that comp's
+# core; below the gate the comp pays nothing, above it the coverage is graded.
+COMP_MIN_COVERAGE = 1 / 3
+
 # Guide placement rule: amplifiers belong at position 5 (second from the right),
 # rush / start-of-combat openers at position 0, deathrattle summons at the end.
 _AMPLIFIER_NAMES = ("提图斯·瑞文戴尔", "布莱恩·铜须", "达卡莱附魔师",
@@ -137,9 +141,11 @@ def position_score(board):
 def lineup_guide(board):
     """Comp coverage + placement score for one visible final board.
 
-    Coverage below 0.5 means the board is not committed to that comp and pays
-    nothing; the best committed comp wins. Only board fields exposed by
-    player_view() are read (cid / name / text), never hidden state.
+    Coverage below COMP_MIN_COVERAGE means the board is not committed to that
+    comp and pays nothing; the best committed comp wins. The gate sits at one
+    third of the core so a board that is visibly building a comp still earns a
+    graded signal instead of an all-or-nothing bonus. Only board fields exposed
+    by player_view() are read (cid / name / text), never hidden state.
     """
     board = board or []
     cids = {m.get("cid") for m in board if m.get("cid") is not None}
@@ -148,7 +154,7 @@ def lineup_guide(board):
         if not core:
             continue
         cov = len(core & cids) / len(core)
-        if cov >= 0.5 and cov > best_cov:
+        if cov >= COMP_MIN_COVERAGE and cov > best_cov:
             best_race, best_cov = race, cov
     return {
         "comp": best_race,
