@@ -7,8 +7,10 @@ league is environment-stepping bound, the warm start is a 3M MLP, and a MACA
 context probe can stall the whole task. Set TAVERN_LEAGUE_DEVICE=cuda to use the
 accelerator and the train_gpu_fresh preflight.
 
-The attached model must contain exactly one tavern_bc_policy.pt (warm start) and
-one opponent_pool.json (frozen opponent manifest).
+The attached model must contain one policy checkpoint (tavern_bc_policy.pt or a
+league export such as tavern_league_board_best.pt). An opponent_pool.json adds
+frozen opponents; without it the run is self-play plus the warm-start policies,
+and the trainer redistributes the 'frozen' mix weight.
 """
 import json
 import os
@@ -20,28 +22,31 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parent
 ENTRY_ONLY = {"run-name"}
 DEFAULTS = {
-    "rounds": "120",
-    "games": "24",
-    "board-coef": "0.6",
+    "rounds": "240",
+    "games": "32",
+    "board-coef": "1.8",
     "board-soft": "1",
+    "guide-coef": "0.6",
     "top4-bonus": "0.5",
-    "mix": "bot:0.25,end:0.05,bc3m:0.15,guided:0.15,snap:0.2,frozen:0.2",
-    "eval-mix": "bot:0.35,end:0.05,bc3m:0.3,guided:0.3",
-    "eval-games": "64",
+    "mix": "bot:0.15,end:0.05,bc3m:0.1,guided:0.15,snap:0.35,frozen:0.2",
+    "eval-mix": "bot:0.3,end:0.05,bc3m:0.25,guided:0.4",
+    "eval-games": "96",
     "eval-every": "10",
-    "eval-seed": "500000",
+    "eval-seed": "600000",
     "snapshot-every": "10",
-    "max-snapshots": "6",
+    "max-snapshots": "12",
     "ppo-epochs": "2",
     "batch-size": "512",
-    "lr": "1e-5",
-    "entropy-coef": "0.002",
-    "target-top4": "0.0",
-    "seed": "20261103",
+    "lr": "8e-6",
+    "entropy-coef": "0.003",
+    "target-top4": "0.8",
+    "seed": "20261104",
     "threads": "8",
-    "run-name": "league_board_stage2",
+    "run-name": "league_board_stage4_self_evolve",
 }
 FLAGS = {"resume"}
+WARM_START_NAMES = ("tavern_bc_policy.pt", "tavern_league_board_best.pt",
+                    "tavern_ppo_final.pt", "best.pt")
 TRAINER_FLAGS = {
     "checkpoint", "seed", "top4-bonus", "no-guided-opponent", "pool-snapshots",
     "stat-500", "stat-1000", "beetle-min", "poison-min",
@@ -49,6 +54,7 @@ TRAINER_FLAGS = {
     "eval-games", "eval-every", "eval-seed", "target-top4", "snapshot-every",
     "max-snapshots", "ppo-epochs", "batch-size", "lr", "entropy-coef", "gae-lambda",
     "clip", "grad-clip", "kl-stop", "init-kl", "board-coef", "board-soft",
+    "guide-coef",
 }
 # device/threads/init/out/pool-manifest are owned by this entry, never forwarded.
 
@@ -91,23 +97,55 @@ def metax_environment(threads=None):
     return threads
 
 
+def find_warm_start(model_root):
+    """Return one policy checkpoint from an attached model, or None if ambiguous.
+
+    League exports land in a model as tavern_league_board_best.pt while BC exports
+    use tavern_bc_policy.pt; both are valid warm starts for the same architecture.
+    """
+    for name in WARM_START_NAMES:
+        found = list(Path(model_root).rglob(name))
+        if len(found) == 1:
+            return str(found[0])
+    everything = list(Path(model_root).rglob("*.pt"))
+    if len(everything) == 1:
+        return str(everything[0])
+    return None
+
+
+def repo_warm_start():
+    """Warm start committed under warmstart/ when the task attaches no model."""
+    found = sorted((REPO_ROOT / "warmstart").rglob("*.pt"))
+    return str(found[0]) if len(found) == 1 else None
+
+
 def openi_paths(run_name):
     from c2net.context import prepare, upload_output
 
     ctx = prepare()
     model_root = getattr(ctx, "pretrain_model_path", None)
-    if not model_root:
-        raise ValueError("an attached model with tavern_bc_policy.pt is required")
-    init = list(Path(model_root).rglob("tavern_bc_policy.pt"))
-    if len(init) != 1:
-        raise ValueError("attached model must contain exactly one tavern_bc_policy.pt")
-    manifests = list(Path(model_root).rglob("opponent_pool.json"))
-    if len(manifests) != 1:
-        raise ValueError("attached model must contain exactly one opponent_pool.json")
+    if model_root:
+        init = find_warm_start(model_root)
+        if init is None:
+            names = sorted(p.name for p in Path(model_root).rglob("*.pt"))
+            raise ValueError(f"no single warm start in {names}; expected one of {list(WARM_START_NAMES)}")
+        manifests = list(Path(model_root).rglob("opponent_pool.json"))
+        if len(manifests) > 1:
+            raise ValueError(f"attached model has {len(manifests)} opponent_pool.json files; expected at most one")
+        os.environ["TAVERN_PRETRAIN_MODEL_DIR"] = str(model_root)
+    else:
+        init = repo_warm_start()
+        if init is None:
+            raise ValueError("no attached model and no single checkpoint under warmstart/")
+        manifests = []
+        print("[entry] no attached model: using the repository warm start", flush=True)
     output = (Path(ctx.output_path).resolve() / run_name)
     output.mkdir(parents=True, exist_ok=True)
-    os.environ["TAVERN_PRETRAIN_MODEL_DIR"] = str(model_root)
-    return str(init[0]), str(manifests[0]), output, upload_output
+    print(f"[entry] warm start={Path(init).name}", flush=True)
+    if not manifests:
+        print("[entry] no opponent_pool.json in the attached model: running self-play only; "
+              "the 'frozen' mix weight is redistributed by the trainer", flush=True)
+    return init, (str(manifests[0]) if manifests else None), output, upload_output
 
 
 def run(command):
@@ -140,9 +178,12 @@ def main():
     run([sys.executable, "-u", "-c",
          "import sys; sys.path.insert(0, sys.argv[1]);"
          "import train; train.install_environment()", str(REPO_ROOT)])
-    run([sys.executable, "-u", "ppo_league.py", "train",
-         "--init", init, "--pool-manifest", manifest, "--out", str(output),
-         "--device", device, "--threads", threads, *forwarded])
+    league = [sys.executable, "-u", "ppo_league.py", "train",
+              "--init", init, "--out", str(output),
+              "--device", device, "--threads", threads]
+    if manifest:
+        league += ["--pool-manifest", manifest]
+    run(league + forwarded)
 
     best = output / "best.pt"
     if best.is_file():

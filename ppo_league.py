@@ -11,14 +11,19 @@ Opponent pool (one lineup of 7 per game, learner seat rotates):
 Opponent weights inside a category use PFSP (harder opponents get sampled more);
 --target-top4 adds a closed loop that shifts the easy/hard mixture.
 
-Terminal reward is placement plus a final-board size bonus:
+Terminal reward is placement plus a final-board size bonus plus a guide bonus:
   reward = (4.5-place)/3.5 + 0.5*(place==1) + top4_bonus*(place<=4)
          + board_coef * board_score
+         + guide_coef * (0.6*comp_score + 0.4*position_score)
   board_score = 0.6*min(#minions >= 500 stats, 4)/4 + 0.4*min(#>= 1000, 2)/2
   with --board-soft 1 the headcounts are soft (each minion pays stat/threshold, capped),
   which keeps the same 500+/1000+ ceiling while still grading smaller boards
   beetle comp (>= beetle_min 甲虫 on board): only beetle minions are counted
   poison comp (>= poison_min venomous minions): board_score = 0, no size bonus
+  comp_score = best S-comp core coverage (distinct core cids / core size), 0 below 0.5
+  position_score = guide placement bands (rush front, amplifiers 2nd-to-last,
+  deathrattle summons last) on the learner's visible final board
+  guide_coef defaults to 0.6 and --guide-coef 0 disables the guide bonus
 
   python ppo_league.py smoke --init /path/to/tavern_ppo_final.pt --out league_runs/smoke
   python ppo_league.py bench --checkpoint /path/to/tavern_ppo_final.pt --games 16
@@ -51,7 +56,8 @@ if str(REPO_ROOT) not in sys.path:
 import taverngym  # noqa: E402
 
 from action_limits import limit_action_mask  # noqa: E402
-from league_guide import GuideContext, article_shaping, guide_shapings  # noqa: E402
+from league_guide import (GuideContext, article_shaping, guide_shapings,  # noqa: E402
+                          lineup_guide)
 from tavern_bc_runtime import ModelConfig, TavernBCPolicy  # noqa: E402
 
 FEATURE_DIM = 4017
@@ -129,9 +135,10 @@ def _is_poison(minion):
 
 
 def board_profile(game, seat, rules: BoardRules):
-    """Final-board size profile used for the terminal size bonus."""
+    """Final-board size profile used for the terminal size and guide bonuses."""
     view = json.loads(game.player_view(seat))
     board = ((view or {}).get("me") or {}).get("board") or []
+    guide = lineup_guide(board)
     stats = [int(m.get("atk") or 0) + int(m.get("hp") or 0) for m in board]
     beetles = [m for m, s in zip(board, stats) if s and _is_beetle(m)]
     poison = [m for m, s in zip(board, stats) if s and _is_poison(m)]
@@ -150,6 +157,8 @@ def board_profile(game, seat, rules: BoardRules):
         "minions_500": n500, "minions_1000": n1000,
         "soft_500": round(soft500, 3), "soft_1000": round(soft1000, 3),
         "score": 0.0 if comp == "poison" else round(rules.score(counted), 4),
+        "guide_comp": guide["comp"], "comp_score": guide["comp_score"],
+        "position_score": guide["position_score"],
     }
 
 
@@ -483,7 +492,10 @@ def ppo_update(learner, critic, optimizer, rows, placements, profiles, args, ref
         if not episode:
             raise RuntimeError("empty episode")
         flat.extend(episode)
-        reward = placement_reward(place, args.top4_bonus) + args.board_coef * profile["score"]
+        guide_bonus = args.guide_coef * (0.6 * profile["comp_score"]
+                                        + 0.4 * profile["position_score"])
+        reward = (placement_reward(place, args.top4_bonus)
+                  + args.board_coef * profile["score"] + guide_bonus)
         episode_rewards.append(reward)
         targets = [0.0] * len(episode)
         gae, next_value = 0.0, 0.0
@@ -563,6 +575,11 @@ def ppo_update(learner, critic, optimizer, rows, placements, profiles, args, ref
         "mean_placement_reward": float(np.mean([placement_reward(p, args.top4_bonus)
                                                 for p in placements])),
         "mean_board_bonus": float(np.mean([args.board_coef * pr["score"] for pr in profiles])),
+        "mean_guide_bonus": float(np.mean(
+            [args.guide_coef * (0.6 * pr["comp_score"] + 0.4 * pr["position_score"])
+             for pr in profiles])),
+        "mean_comp_score": float(np.mean([pr["comp_score"] for pr in profiles])),
+        "mean_position_score": float(np.mean([pr["position_score"] for pr in profiles])),
     }
 
 
@@ -844,6 +861,8 @@ def add_train_args(parser):
     parser.add_argument("--init-kl", type=float, default=0.02)
     parser.add_argument("--board-coef", type=float, default=0.6,
                         help="terminal board-size bonus weight (0 disables it)")
+    parser.add_argument("--guide-coef", type=float, default=0.6,
+                        help="STRATEGY_GUIDE comp/position bonus weight (0 disables it)")
 
 
 def main():

@@ -3,6 +3,9 @@
 Single source for training (local and OpenI). It mirrors the arena connector's
 live adapters (tavern-arena/selfplay.py and tavern-arena/my_agent_guided.py) so
 that a "guided" opponent in the league is the same policy the live agent plays.
+
+The S-comp cores and placement bands below also drive the learner's terminal
+guide bonus in ppo_league.py (visible final board only).
 """
 from __future__ import annotations
 
@@ -26,6 +29,133 @@ RACE_SCORE = {
     "PIRATE": 3, "QUILBOAR": 3, "ABERRATION": 3, "NAGA": 3,
     "DRAGON": 1,
 }
+
+# One S-comp core per race, taken from tavern-arena/STRATEGY_GUIDE.md. NAGA has
+# only two cross-race cards and cannot form a comp, so it is omitted. The
+# terminal comp bonus is distinct-core coverage over these sets.
+GUIDE_CORE_NAMES = {
+    "BEAST": ("狼宝宝", "香蕉猛猿", "巨狼戈德林", "阴森巨蟒", "嗡鸣害虫",
+              "提图斯·瑞文戴尔"),
+    "DEMON": ("愤怒编织者", "虔诚的萨特唤魔者", "提克迪奥斯", "缚魂狱卒",
+              "魔焰执行者", "贪食的乌祖尔"),
+    "MECHANICAL": ("多面辅助无人机", "自动起床号", "机智的机器人", "火花破坏机",
+                   "达卡莱附魔师"),
+    "MURLOC": ("凶饿的觅食者", "狂热变装鱼人", "合唱鱼人", "小瞎眼", "黑客鱼人",
+               "布莱恩·铜须"),
+    "DRAGON": ("琥珀卫士", "天诞逃生飞龙", "泰蕾苟萨", "奥术守护者卡雷苟斯",
+               "赤红守备巨龙", "红衣纳迪娜"),
+    "ELEMENTAL": ("火焰之地的逸火", "活化艾泽里特", "极紫外升腾者", "魔网浮灵",
+                  "惊喜元素", "巴琳达·斯通赫尔斯"),
+    "PIRATE": ("火药运输工", "海上勒索师", "舰长尤朵拉", "掠夺大师钩牙",
+               "空军上将罗杰斯", "布莱恩·铜须"),
+    "QUILBOAR": ("狂棍野猪人", "鲜血精研者", "地卜大师鲁古格", "老牌恶匪",
+                 "得胜的地卜术师", "热气球测绘员"),
+    "UNDEAD": ("复活的骑兵", "木乃伊工匠", "障蔽女妖", "永恒大亨", "时尚魅影",
+               "提图斯·瑞文戴尔"),
+    "ABERRATION": ("游荡摧心怪", "蛊心魔古厄夏", "神秘的克熙尔", "疑之影",
+                   "预言者阿菲拉斯", "巴琳达·斯通赫尔斯"),
+}
+
+# Guide placement rule: amplifiers belong at position 5 (second from the right),
+# rush / start-of-combat openers at position 0, deathrattle summons at the end.
+_AMPLIFIER_NAMES = ("提图斯·瑞文戴尔", "布莱恩·铜须", "达卡莱附魔师",
+                    "巴琳达·斯通赫尔斯", "小瞎眼")
+
+_CORE_CIDS = {}
+
+
+def _validate_core_cards():
+    """Resolve every core name to a real in-pool cid; fail loudly on a stale name."""
+    global _CORE_CIDS
+    try:
+        import taverngym
+    except Exception as exc:  # the guide only exists to drive taverngym games
+        raise RuntimeError(f"guide core validation needs taverngym: {exc}") from exc
+    by_name = {}
+    for entry in json.loads(taverngym.catalog_json()):
+        if entry.get("in_pool") and entry.get("implemented", True):
+            by_name.setdefault(entry.get("name_zh"), set()).add(entry.get("cid"))
+    missing, cores = [], {}
+    for race, names in GUIDE_CORE_NAMES.items():
+        ids = set()
+        for name in names:
+            found = by_name.get(name)
+            if not found:
+                missing.append(name)
+            else:
+                ids |= found
+        cores[race] = frozenset(ids)
+    if missing:
+        raise ValueError(f"STRATEGY_GUIDE core cards missing from the pool: {sorted(missing)}")
+    _CORE_CIDS = cores
+
+
+_validate_core_cards()
+
+
+def _minion_text(minion):
+    return " ".join(str(minion.get(k) or "") for k in
+                    ("name_zh", "name", "text_zh", "text"))
+
+
+def _guide_band(minion):
+    name = minion.get("name_zh") or minion.get("name") or ""
+    if name in _AMPLIFIER_NAMES:
+        return "amplifier"
+    text = _minion_text(minion)
+    if "进击" in text or "战斗开始时" in text or "风怒" in text or "Rush" in text:
+        return "front"
+    if "甲虫" in text or "Beetle" in text:
+        return "summon"
+    if "亡语" in text and "召唤" in text:
+        return "summon"
+    return "carry"
+
+
+def position_score(board):
+    """0~1 match between the final board order and the guide placement bands."""
+    n = len(board)
+    if n < 2:
+        return 0.0
+    total = 0.0
+    for i, minion in enumerate(board):
+        p = i / (n - 1)
+        band = _guide_band(minion)
+        if band == "front":
+            score = 1.0 - p
+        elif band == "summon":
+            score = p
+        elif band == "amplifier":
+            target = (n - 2) / (n - 1)
+            score = 1.0 - abs(p - target) / max(target, 1.0 - target, 1e-6)
+        else:
+            score = 1.0 - abs(p - 0.5) / 0.5
+        total += min(max(score, 0.0), 1.0)
+    return total / n
+
+
+def lineup_guide(board):
+    """Comp coverage + placement score for one visible final board.
+
+    Coverage below 0.5 means the board is not committed to that comp and pays
+    nothing; the best committed comp wins. Only board fields exposed by
+    player_view() are read (cid / name / text), never hidden state.
+    """
+    board = board or []
+    cids = {m.get("cid") for m in board if m.get("cid") is not None}
+    best_race, best_cov = None, 0.0
+    for race, core in _CORE_CIDS.items():
+        if not core:
+            continue
+        cov = len(core & cids) / len(core)
+        if cov >= 0.5 and cov > best_cov:
+            best_race, best_cov = race, cov
+    return {
+        "comp": best_race,
+        "comp_score": round(best_cov if best_race else 0.0, 4),
+        "position_score": round(position_score(board), 4),
+    }
+
 
 T0_HERO = {
     "BG30_HERO_304": "marin",
