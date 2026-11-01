@@ -32,7 +32,7 @@ RACE_SCORE = {
 
 # One S-comp core per race, taken from tavern-arena/STRATEGY_GUIDE.md. NAGA has
 # only two cross-race cards and cannot form a comp, so it is omitted. The
-# terminal comp bonus is distinct-core coverage over these sets.
+# terminal comp bonus grades core coverage together with race concentration.
 GUIDE_CORE_NAMES = {
     "BEAST": ("狼宝宝", "香蕉猛猿", "巨狼戈德林", "阴森巨蟒", "嗡鸣害虫",
               "提图斯·瑞文戴尔"),
@@ -56,9 +56,8 @@ GUIDE_CORE_NAMES = {
                    "预言者阿菲拉斯", "巴琳达·斯通赫尔斯"),
 }
 
-# A board counts as committed to a comp once it holds this share of that comp's
-# core; below the gate the comp pays nothing, above it the coverage is graded.
-COMP_MIN_COVERAGE = 1 / 3
+# Split of the graded comp score: S-core coverage versus same-race concentration.
+COMP_CORE_WEIGHT = 0.6
 
 # Guide placement rule: amplifiers belong at position 5 (second from the right),
 # rush / start-of-combat openers at position 0, deathrattle summons at the end.
@@ -139,27 +138,36 @@ def position_score(board):
 
 
 def lineup_guide(board):
-    """Comp coverage + placement score for one visible final board.
+    """Comp score + placement score for one visible final board.
 
-    Coverage below COMP_MIN_COVERAGE means the board is not committed to that
-    comp and pays nothing; the best committed comp wins. The gate sits at one
-    third of the core so a board that is visibly building a comp still earns a
-    graded signal instead of an all-or-nothing bonus. Only board fields exposed
-    by player_view() are read (cid / name / text), never hidden state.
+    The comp score is graded every game instead of gated on a coverage
+    threshold: it blends how many of a comp's S-cores the board holds with how
+    concentrated the board is in that comp's race (the guide's "don't spread
+    across races" rule). Neutral minions such as Titus or Brann do not dilute
+    the race share, because they are core to the comp too. Only board fields
+    exposed by player_view() are read (cid / races / name / text), never hidden
+    state.
     """
-    board = board or []
-    cids = {m.get("cid") for m in board if m.get("cid") is not None}
-    best_race, best_cov = None, 0.0
+    minions = board or []
+    cids = {m.get("cid") for m in minions if m.get("cid") is not None}
+    raced = [m for m in minions if set(m.get("races") or []) - {"ALL"}]
+    total = len(raced)
+    best_race, best_score = None, 0.0
     for race, core in _CORE_CIDS.items():
         if not core:
             continue
-        cov = len(core & cids) / len(core)
-        if cov >= COMP_MIN_COVERAGE and cov > best_cov:
-            best_race, best_cov = race, cov
+        hits = len(core & cids)
+        if not hits:
+            continue
+        coverage = hits / len(core)
+        share = (sum(1 for m in raced if race in (m.get("races") or [])) / total) if total else 0.0
+        score = COMP_CORE_WEIGHT * coverage + (1.0 - COMP_CORE_WEIGHT) * share
+        if score > best_score:
+            best_race, best_score = race, score
     return {
         "comp": best_race,
-        "comp_score": round(best_cov if best_race else 0.0, 4),
-        "position_score": round(position_score(board), 4),
+        "comp_score": round(best_score, 4),
+        "position_score": round(position_score(minions), 4),
     }
 
 
