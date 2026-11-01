@@ -28,6 +28,7 @@ DEFAULTS = {
     "games": "32",
     "device": "cpu",
     "upload-every": "40",
+    "library": "real_games/opponent_library.jsonl",
     "board-coef": "1.8",
     "board-soft": "1",
     "guide-coef": "0.6",
@@ -58,7 +59,7 @@ TRAINER_FLAGS = {
     "eval-games", "eval-every", "eval-seed", "target-top4", "snapshot-every",
     "max-snapshots", "ppo-epochs", "batch-size", "lr", "entropy-coef", "gae-lambda",
     "clip", "grad-clip", "kl-stop", "init-kl", "board-coef", "board-soft",
-    "guide-coef",
+    "guide-coef", "library",
 }
 # device/threads/init/out/pool-manifest are owned by this entry, never forwarded.
 

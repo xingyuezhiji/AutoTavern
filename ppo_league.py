@@ -236,12 +236,15 @@ def shape_logits(game, seat, mask, logits, ctx):
 
 
 class Opponent:
-    def __init__(self, name, category, kind, model=None, guided=False):
+    def __init__(self, name, category, kind, model=None, guided=False,
+                 library=None, quantile=0.5):
         self.name = name
         self.category = category
-        self.kind = kind              # bot | end | policy
+        self.kind = kind              # bot | end | policy | lib
         self.model = model
         self.guided = guided
+        self.library = library        # real-human board library for kind == "lib"
+        self.quantile = quantile
         self.games = 0
         self.top4 = 0
         self.sum_place = 0
@@ -316,10 +319,14 @@ def warn_empty_categories(pool, mix, label):
               "their weight is redistributed", flush=True)
 
 
-def build_pool(payload, device, *, guided=True, pool_snapshots=(), pool_manifest=None):
+def build_pool(payload, device, *, guided=True, pool_snapshots=(), pool_manifest=None,
+               library=None):
     pool = Pool()
     pool.add(Opponent("bot", "bot", "bot"))
     pool.add(Opponent("end", "end", "end"))
+    if library is not None:
+        for name, quantile in (("lib:aligned", 0.45), ("lib:hard", 0.80), ("lib:top", 0.95)):
+            pool.add(Opponent(name, "lib", "lib", library=library, quantile=quantile))
     frozen, _ = load_policy_from_payload(payload, device)
     pool.add(Opponent("bc3m", "bc3m", "policy", model=frozen))
     if guided:
@@ -387,14 +394,42 @@ def _single_opponent_action(opp, game, seat, obs, ctx_map):
     return int(np.argmax(logits))
 
 
+def _debug(game, command):
+    """Apply one debug command; an unsupported card must not abort a game."""
+    try:
+        game.debug(json.dumps(command))
+        return True
+    except Exception:
+        return False
+
+
+def sync_library_seat(game, seat, opponent, turn, rng, split):
+    """Give a library seat the real board a human had on this turn."""
+    wanted = opponent.library.sample(turn, rng, opponent.quantile, split=split)
+    me = (json.loads(game.player_view(seat)) or {}).get("me") or {}
+    current = me.get("board") or []
+    if [(m.get("id"), int(m.get("atk") or 0), int(m.get("hp") or 0)) for m in current] == \
+       [(m["card"], m["atk"], m["hp"]) for m in wanted]:
+        return
+    for index in range(len(current) - 1, -1, -1):
+        _debug(game, {"cmd": "remove", "p": seat, "zone": "board", "index": index})
+    for minion in wanted:
+        _debug(game, {"cmd": "add_minion", "p": seat, "zone": "board",
+                      "card": minion["card"], "atk": minion["atk"], "hp": minion["hp"]})
+    # Keep library seats alive long enough for their late boards to be seen.
+    if turn < 12 and int(me.get("health") or 0) < 15:
+        _debug(game, {"cmd": "set_player", "p": seat, "health": 15})
+
+
 def rollout(learner, critic, pool, games, seed, device, *, stochastic, mix, rules,
-            record=True, fixed_lineups=None):
+            record=True, fixed_lineups=None, library_split="train"):
     active = [taverngym.Game(seed + i) for i in range(games)]
     learner_seats = [i % NUM_SEATS for i in range(games)]
     rng = np.random.default_rng(seed ^ 0x5EED)
     lineups = fixed_lineups or [pool.sample_lineup(rng, mix) for _ in range(games)]
     rows = [[] for _ in range(games)]
     guards = [0] * games
+    synced = {}
     ctx_map = {}
     learner.eval()
     critic.eval()
@@ -415,6 +450,14 @@ def rollout(learner, critic, pool, games, seed, device, *, stochastic, mix, rule
                 opp = lineups[i][seat if seat < learner_seats[i] else seat - 1]
                 if opp.kind == "bot":
                     game.step(seat, int(game.bot_action(seat)))
+                elif opp.kind == "lib":
+                    key = (i, seat)
+                    turn = int(game.turn)
+                    if synced.get(key) != turn:
+                        sync_library_seat(game, seat, opp, turn, rng, library_split)
+                        synced[key] = turn
+                    mask = np.frombuffer(game.legal_mask(seat), dtype=np.uint8)
+                    game.step(seat, 0 if mask[0] else int(np.argmax(mask)))
                 elif opp.kind == "end":
                     mask = np.frombuffer(game.legal_mask(seat), dtype=np.uint8)
                     game.step(seat, 0 if mask[0] else int(np.argmax(mask)))
@@ -590,7 +633,7 @@ def evaluate(learner, critic, pool, games, seed, device, mix, args, rules):
     lineups = [pool.sample_lineup(rng, mix) for _ in range(games)]
     _, placements, profiles, audit = rollout(
         learner, critic, pool, games, seed, device, stochastic=False, mix=mix, rules=rules,
-        record=False, fixed_lineups=lineups)
+        record=False, fixed_lineups=lineups, library_split="evaluation")
     arr = np.asarray(placements)
     return {
         "games": games, "seed": seed, "mix": mix,
@@ -683,8 +726,15 @@ def cmd_train(args):
     snapshots = ([p.strip() for p in args.pool_snapshots.split(",") if p.strip()]
                  if args.pool_snapshots else
                  sorted(str(p) for p in (out / "snapshots").glob("snap_*.pt"))[-args.max_snapshots:])
+    library = None
+    if getattr(args, "library", ""):
+        from real_library import Library
+        library = Library(args.library)
+        print(f"[league] real-human library {args.library}: "
+              f"{len(library.rows)} split/turn buckets", flush=True)
     pool = build_pool(base_payload, device, guided=not args.no_guided_opponent,
-                      pool_snapshots=snapshots, pool_manifest=args.pool_manifest)
+                      pool_snapshots=snapshots, pool_manifest=args.pool_manifest,
+                      library=library)
     critic = ValueNet().to(device)
     if args.resume and (out / "critic_last.pt").exists():
         critic.load_state_dict(torch.load(out / "critic_last.pt", map_location=device))
@@ -843,6 +893,8 @@ def add_common(parser):
     parser.add_argument("--no-guided-opponent", action="store_true")
     parser.add_argument("--pool-snapshots", default="")
     parser.add_argument("--pool-manifest", default=None)
+    parser.add_argument("--library", default="",
+                        help="real-human opponent library (JSONL) for kind=lib seats")
     parser.add_argument("--stat-500", type=int, default=500)
     parser.add_argument("--stat-1000", type=int, default=1000)
     parser.add_argument("--beetle-min", type=int, default=2)
