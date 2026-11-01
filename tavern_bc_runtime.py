@@ -29,12 +29,22 @@ class ModelConfig:
     hidden: int = 512
     dropout: float = 0.05
     action_identity: bool = False
+    architecture: str = "mlp"
+    transformer_dim: int = 384
+    transformer_layers: int = 8
+    transformer_heads: int = 8
 
 
 class TavernBCPolicy(nn.Module):
     def __init__(self, cfg: ModelConfig):
         super().__init__()
         self.cfg = cfg
+        if cfg.architecture == "entity_transformer":
+            from entity_policy import build_entity_policy
+            self.entity = build_entity_policy(nn, torch, cfg)
+            return
+        if cfg.architecture != "mlp":
+            raise ValueError("unsupported policy architecture")
         self.card_emb = nn.Embedding(cfg.card_vocab, cfg.card_emb, padding_idx=0)
         self.feature_net = nn.Sequential(
             nn.LayerNorm(cfg.feature_dim),
@@ -55,6 +65,8 @@ class TavernBCPolicy(nn.Module):
             self.identity_head = build_identity_head(nn, torch, cfg)
 
     def forward(self, features, cards):
+        if self.cfg.architecture == "entity_transformer":
+            return self.entity(features, cards)
         cards = cards.clamp(min=0, max=self.cfg.card_vocab - 1)
         emb = self.card_emb(cards)
         present = (cards != 0).float().unsqueeze(-1)
