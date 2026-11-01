@@ -110,6 +110,12 @@ class Library:
         nearest = min(rows, key=lambda row: abs(row["total"] - target_total))
         return nearest["board"]
 
+    def value_at(self, turn: int, quantile: float, split: str = "train") -> float:
+        """Total warband strength at a fixed quantile for this turn."""
+        rows = self._turn_rows(split, turn)
+        q = min(0.999, max(0.0, float(quantile)))
+        return float(rows[min(len(rows) - 1, int(q * len(rows)))]["total"])
+
     def stats(self):
         return {f"{split}@{turn}": len(rows) for (split, turn), rows in sorted(self.rows.items())}
 

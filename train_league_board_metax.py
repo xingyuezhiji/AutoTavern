@@ -34,7 +34,7 @@ DEFAULTS = {
     "board-soft": "1",
     "guide-coef": "0.6",
     "ladder-coef": "1.0",
-    "synth-board": "1",
+    "synth-board": "0",
     "turn-bonus-coef": "0.15",
     "top4-bonus": "0.5",
     "mix": "bot:0.15,end:0.05,bc3m:0.1,guided:0.15,snap:0.35,frozen:0.2",
@@ -53,7 +53,7 @@ DEFAULTS = {
     "threads": "8",
     "run-name": "league_board_stage4_self_evolve",
 }
-FLAGS = {"resume"}
+FLAGS = {"resume", "fixed-ladder-band"}
 WARM_START_NAMES = ("tavern_bc_policy.pt", "tavern_league_board_best.pt",
                     "tavern_ppo_final.pt", "best.pt")
 TRAINER_FLAGS = {

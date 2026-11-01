@@ -144,6 +144,17 @@ LADDER_TARGET_TOTAL = {
     11: 2412, 12: 4873, 13: 10176, 14: 22513, 15: 32620, 16: 23270, 17: 22403,
 }
 
+# Strength quantiles used when the simulator injects real ladder boards into
+# library seats. The spread matters: a real 8-player lobby is not seven clones
+# of one strength band. One or two seats are dangerous, most sit in the middle,
+# a couple lag behind; the order is shuffled per game.
+#
+# The band widens over training: round 1 sits near p03..p55 (the learner can
+# still win the early and mid turns), the final round spans p10..p95 (the real
+# 10k+ ladder spread). Without the curriculum the learner loses every game from
+# round 1 and PPO only sees negative advantages.
+QUANTILE_CURRICULUM = (0.03, 0.55, 0.10, 0.95)  # lo_start, hi_start, lo_end, hi_end
+
 
 def board_profile(game, seat, rules: BoardRules):
     """Final-board size profile used for the terminal size and guide bonuses."""
@@ -427,15 +438,28 @@ def _debug(game, command):
         return False
 
 
-def sync_library_seat(game, seat, opponent, turn, rng, split, strength=None, difficulty=1.0):
+def sync_library_seat(game, seat, opponent, turn, rng, split, strength=None, difficulty=1.0,
+                      quantile=None):
     """Give a library seat the real board a human had on this turn.
 
-    With a strength table the board is matched to the learner's own warband on
-    that turn times `difficulty`, so the ladder tracks the learner instead of
-    always fielding the median 10k+ human.
+    Three modes:
+    - quantile: pick the real board at a fixed strength quantile for this turn.
+    - anchored (quantile + strength): the target is the learner's own warband
+      on that turn times `difficulty`, but never weaker than the ladder's
+      `quantile` floor. This keeps a real-ladder anchor while still letting
+      the opponent scale with the learner, so the game stays winnable enough
+      for PPO to see positive advantages.
+    - strength matching only (no quantile): match the learner.
     """
     target = float((strength or {}).get(turn) or 0.0) * difficulty
-    if target > 0:
+    if quantile is not None:
+        if target > 0:
+            floor = opponent.library.value_at(turn, quantile, split=split)
+            target = max(target, floor)
+            wanted = opponent.library.sample_near(turn, target, rng, split=split)
+        else:
+            wanted = opponent.library.sample(turn, rng, quantile, split=split)
+    elif target > 0:
         wanted = opponent.library.sample_near(turn, target, rng, split=split)
     else:
         wanted = opponent.library.sample(turn, rng, opponent.quantile, split=split)
@@ -464,11 +488,18 @@ def _average_strength(seen):
 
 def rollout(learner, critic, pool, games, seed, device, *, stochastic, mix, rules,
             record=True, fixed_lineups=None, library_split="train",
-            strength=None, difficulty=1.0, synth_board=True, turn_bonus_coef=0.0):
+            strength=None, difficulty=1.0, synth_board=True, turn_bonus_coef=0.0,
+            quantile_lo=0.10, quantile_hi=0.95):
     active = [taverngym.Game(seed + i) for i in range(games)]
     learner_seats = [i % NUM_SEATS for i in range(games)]
     rng = np.random.default_rng(seed ^ 0x5EED)
     lineups = fixed_lineups or [pool.sample_lineup(rng, mix) for _ in range(games)]
+    # Per-game strength ladder for the library seats. Shuffled so a lobbied
+    # seat is not always the dangerous one. The lo/hi band is the curriculum:
+    # early rounds stay near the learner's reachable range and later rounds
+    # span the real ladder distribution.
+    ladder_qs = np.linspace(float(quantile_lo), float(quantile_hi), NUM_SEATS - 1)
+    seat_quantiles = [list(rng.permutation(ladder_qs)) for _ in range(games)]
     rows = [[] for _ in range(games)]
     guards = [0] * games
     synced = {}
@@ -492,16 +523,20 @@ def rollout(learner, critic, pool, games, seed, device, *, stochastic, mix, rule
                 if seat == learner_seats[i] or not game.needs_action(seat):
                     continue
                 opp = lineups[i][seat if seat < learner_seats[i] else seat - 1]
-                # Inject real-human warbands into every opponent seat at the start
-                # of each turn (lib seats already do this; for bot/end/policy the
-                # injection overwrites the synthetic board so the learner always
-                # faces a ladder-calibrated opponent).
-                if opp.library is not None and (opp.kind == "lib" or synth_board):
+                # Every non-bot/end seat gets real ladder boards so the gym
+                # reproduces the live ladder's strength spread instead of
+                # "everyone is as strong as the learner" (which inflates top4).
+                # bot/end stay weak on purpose: they are the safety floor.
+                if opp.library is not None and opp.kind in ("lib", "policy"):
                     key = (i, seat)
                     if synced.get(key) != turn:
-                        sync_library_seat(game, seat, opp, turn, rng, library_split,
-                                          strength, difficulty)
-                        synced[key] = turn
+                        idx = seat if seat < learner_seats[i] else seat - 1
+                        if opp.kind == "lib" or synth_board:
+                            sync_library_seat(game, seat, opp, turn, rng, library_split,
+                                              strength=strength,
+                                              difficulty=difficulty,
+                                              quantile=float(seat_quantiles[i][idx]))
+                            synced[key] = turn
                 if opp.kind == "bot":
                     game.step(seat, int(game.bot_action(seat)))
                 elif opp.kind == "lib":
@@ -710,8 +745,12 @@ def evaluate(learner, critic, pool, games, seed, device, mix, args, rules,
     _, placements, profiles, audit = rollout(
         learner, critic, pool, games, seed, device, stochastic=False, mix=mix, rules=rules,
         record=False, fixed_lineups=lineups, library_split="evaluation",
-        strength=strength, difficulty=difficulty,
-        synth_board=bool(getattr(args, "synth_board", 1)) if args is not None else True,
+        # Exam opponents are a fixed real-ladder median (p50) human, independent
+        # of the learner. That makes "top4" mean "places top 4 against a median
+        # 10k+ player", which is comparable across runs; matching opponents to
+        # the learner instead inflates the number.
+        strength=None, difficulty=1.0,
+        synth_board=False, quantile_lo=0.5, quantile_hi=0.5,
     )
     arr = np.asarray(placements)
     return {
@@ -854,12 +893,15 @@ def cmd_train(args):
     if library is not None:
         # One short warm-up pass measures the learner's own warband so the very
         # first exam already matches opponents to its level.
+        # Measure the learner's own per-turn curve with no real pressure: all
+        # bots, so the game reaches the late turns. Real ladder boards would
+        # end it around turn 7 and leave the tail of the table empty.
         _, _, _, warm = rollout(
             learner, critic, pool, min(16, max(8, args.games // 2)),
-            args.seed + 777, device, stochastic=False, mix=mix, rules=rules,
+            args.seed + 777, device, stochastic=False, mix={"bot": 1.0}, rules=rules,
             record=False, library_split="train", strength={},
             difficulty=library_difficulty,
-            synth_board=bool(getattr(args, "synth_board", 1)))
+            synth_board=False)
         strength.update(warm.get("learner_strength") or {})
         print(f"[league] warm-up warband by turn: "
               f"{ {t: round(v) for t, v in strength.items()} }", flush=True)
@@ -870,14 +912,26 @@ def cmd_train(args):
 
     for round_index in range(start_round, args.rounds):
         round_no = round_index + 1
+        # Widen the real-ladder strength band as the learner improves.
+        progress = min(1.0, round_no / max(1, args.rounds))
+        q_lo, q_hi = QUANTILE_CURRICULUM[0], QUANTILE_CURRICULUM[1]
+        if not getattr(args, "fixed_ladder_band", False):
+            q_lo = QUANTILE_CURRICULUM[0] + (QUANTILE_CURRICULUM[2] - QUANTILE_CURRICULUM[0]) * progress
+            q_hi = QUANTILE_CURRICULUM[1] + (QUANTILE_CURRICULUM[3] - QUANTILE_CURRICULUM[1]) * progress
         rows, placements, profiles, audit = rollout(
             learner, critic, pool, args.games, args.seed + 1000000 + round_no * args.games,
             device, stochastic=True, mix=mix, rules=rules,
             strength=strength, difficulty=library_difficulty,
             synth_board=bool(getattr(args, "synth_board", 1)),
-            turn_bonus_coef=float(getattr(args, "turn_bonus_coef", 0.0)))
+            turn_bonus_coef=float(getattr(args, "turn_bonus_coef", 0.0)),
+            quantile_lo=q_lo, quantile_hi=q_hi)
         for names, place in zip(audit["lineups"], placements):
             pool.record_episode([pool.by_name[n] for n in names], place)
+        # Track the learner's current warband so strength-matched seats stay at
+        # its level instead of freezing at the warm-up measurement.
+        for turn_key, total in (audit.get("learner_strength") or {}).items():
+            prev = strength.get(turn_key)
+            strength[turn_key] = float(total) if prev is None else 0.7 * float(prev) + 0.3 * float(total)
         stats = ppo_update(learner, critic, optimizer, rows, placements, profiles, args, ref_model)
         arr = np.asarray(placements)
         record = {
@@ -886,6 +940,7 @@ def cmd_train(args):
             "first": float((arr == 1).mean()),
             "board": summarize_profiles(profiles),
             "mix": {k: round(v, 4) for k, v in mix.items()},
+            "ladder_band": [round(q_lo, 3), round(q_hi, 3)],
             **stats,
         }
         history.append(record)
@@ -1047,16 +1102,19 @@ def add_train_args(parser):
     parser.add_argument("--ladder-coef", type=float, default=1.0,
                         help="weight of the turn-aware ladder-size bonus "
                              "(tracks the 10k+ human median final-board size)")
-    parser.add_argument("--synth-board", type=int, default=1,
-                        help="1 = inject the real-human board from the library into "
-                             "every non-lib opponent seat at the start of each turn, "
-                             "so the learner always faces ladder-calibrated warbands; "
-                             "0 keeps the bot/end/policy opponents self-playing")
+    parser.add_argument("--synth-board", type=int, default=0,
+                        help="1 = also replace policy seats (bc3m/guided/snap/frozen) "
+                             "with real-ladder boards. Off by default: it removes the "
+                             "league's self-play gradient (beating your own past snapshots) "
+                             "and leaves the learner with almost no winnable seats.")
     parser.add_argument("--turn-bonus-coef", type=float, default=0.15,
                         help="per-turn intermediate reward weight: on every turn the "
                              "learner gets this coef * ladder_score(its current board) "
                              "so the policy is nudged toward the ladder curve every turn "
                              "instead of only being graded at game end")
+    parser.add_argument("--fixed-ladder-band", action="store_true",
+                        help="disable the strength curriculum and always field the full "
+                             "p10..p95 ladder spread from round 1")
 
 
 def main():
