@@ -81,6 +81,7 @@ TRAINER_FLAGS = {
     "library-difficulty",
     "library-difficulty-min", "library-difficulty-max",
     "synth-board", "turn-bonus-coef", "core-turn-bonus-coef",
+    "fixed-ladder-band", "real-build",
 }
 # device/threads/init/out/pool-manifest are owned by this entry, never forwarded.
 
