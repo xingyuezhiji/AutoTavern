@@ -227,6 +227,9 @@ def main():
     real_build = int(params.pop("real-build", "254477"))
     threads = metax_environment(params.pop("threads", None))
     device = params.pop("device", "cpu") or os.environ.get("TAVERN_LEAGUE_DEVICE", "cpu")
+    # The MetaX template exposes the accelerator as "metax"; torch still calls it
+    # cuda, so accept the platform's name without leaking it into torch.device.
+    device = {"metax": "cuda", "gpu": "cuda", "c500": "cuda"}.get(str(device).lower(), device)
     os.environ["TAVERN_LEAGUE_DEVICE"] = device
     os.environ["TAVERN_UPLOAD_EVERY"] = str(params.pop("upload-every", "0"))
     if device != "cpu":
