@@ -23,7 +23,9 @@ from pathlib import Path
 SPLITS = ("train", "calibration", "evaluation")
 
 
-def build(observations_glob: str, out_path: str, catalog_ids: set[str] | None = None):
+def build(observations_glob: str, out_path: str, catalog_ids: set[str] | None = None,
+          game_ids: set[str] | None = None, perspective: str | None = None,
+          stage: str | None = None):
     entries = []
     skipped = 0
     for path in sorted(glob.glob(observations_glob)):
@@ -32,6 +34,12 @@ def build(observations_glob: str, out_path: str, catalog_ids: set[str] | None = 
             if not line:
                 continue
             record = json.loads(line)
+            if game_ids is not None and record.get("game_id") not in game_ids:
+                continue
+            if perspective is not None and record.get("perspective") != perspective:
+                continue
+            if stage is not None and record.get("stage") != stage:
+                continue
             board = []
             for minion in record.get("board") or []:
                 card = minion.get("card_id")
@@ -54,6 +62,8 @@ def build(observations_glob: str, out_path: str, catalog_ids: set[str] | None = 
                 "total": total,
                 "board": board,
             })
+    if not entries:
+        raise ValueError("no observations survived library filters")
     out = Path(out_path)
     out.parent.mkdir(parents=True, exist_ok=True)
     with out.open("w", encoding="utf-8") as fh:
@@ -126,12 +136,33 @@ def main():
     ap.add_argument("--out", default="opponent_library.jsonl")
     ap.add_argument("--catalog", action="store_true",
                     help="drop cards missing from the taverngym catalog")
+    ap.add_argument("--matches", default="",
+                    help="optional matches.jsonl; restrict source games by build and mode")
+    ap.add_argument("--build", type=int, default=0,
+                    help="with --matches, retain only this client build")
+    ap.add_argument("--perspective", default="",
+                    help="retain one observation perspective, for example self")
+    ap.add_argument("--stage", default="",
+                    help="retain one state stage, for example recruitment_end_at_phase_switch")
     args = ap.parse_args()
     ids = None
     if args.catalog:
         import taverngym
         ids = {c.get("id") for c in json.loads(taverngym.catalog_json())}
-    build(args.observations, args.out, ids)
+    game_ids = None
+    if args.matches:
+        game_ids = set()
+        for line in Path(args.matches).open(encoding="utf-8"):
+            row = json.loads(line)
+            if row.get("gameMode") != "battlegrounds":
+                continue
+            if args.build and int(row.get("buildNumber") or 0) != args.build:
+                continue
+            game_ids.add(row["game_id"])
+        if not game_ids:
+            raise ValueError("no matches survived build/mode filters")
+    build(args.observations, args.out, ids, game_ids,
+          args.perspective or None, args.stage or None)
 
 
 if __name__ == "__main__":

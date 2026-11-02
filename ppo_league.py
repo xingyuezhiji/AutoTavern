@@ -778,23 +778,49 @@ def parse_mix(text):
     return {k: v / total for k, v in mix.items() if v > 0}
 
 
-def calibrate_mix(mix, recent_top4, target_top4):
-    """Shift the easy/hard mixture so the learner's top-4 rate tracks the target."""
+def calibrate_mix(mix, recent_top4, target_top4, library_min_mix=0.0):
+    """Shift easy and hard seats while retaining the real-ladder anchor.
+
+    ``lib`` is deliberately outside the adaptive pool.  A calibration loop
+    which normalises bot/end and policy seats to 100% silently drives every
+    other category toward zero; that made the real-human library fall from
+    45% to 0.33% in the first library run.  Keeping its initial mass (or an
+    explicit floor) makes a ladder run continue to train against its intended
+    distribution throughout the job.
+    """
     mix = dict(mix)
     hard_cats = [c for c in ("frozen", "snap", "guided", "bc3m") if c in mix]
     easy_cats = [c for c in ("bot", "end") if c in mix]
     if not hard_cats or not easy_cats:
         return mix
+    anchor_cats = [c for c in mix if c not in hard_cats and c not in easy_cats]
+    anchors = sum(mix[c] for c in anchor_cats)
+    if "lib" in mix:
+        anchors = max(anchors, float(library_min_mix))
+    anchors = float(np.clip(anchors, 0.0, 0.95))
+    dynamic = 1.0 - anchors
+    if dynamic <= 0:
+        return mix
     hard = sum(mix[c] for c in hard_cats)
+    easy = sum(mix[c] for c in easy_cats)
+    if hard + easy <= 0:
+        return mix
+    hard_share = hard / (hard + easy)
     shift = float(np.clip((recent_top4 - target_top4) * 0.6, -0.04, 0.04))
-    new_hard = float(np.clip(hard + shift, 0.25, 0.85))
+    new_hard = dynamic * float(np.clip(hard_share + shift, 0.25, 0.85))
     if hard > 0:
         for c in hard_cats:
             mix[c] *= new_hard / hard
-    easy = sum(mix[c] for c in easy_cats)
     if easy > 0:
         for c in easy_cats:
-            mix[c] *= (1.0 - new_hard) / easy
+            mix[c] *= (dynamic - new_hard) / easy
+    # Retain relative weights among non-adaptive categories.  ``lib`` is the
+    # only such category in the standard ladder configuration.
+    if anchor_cats:
+        original = sum(mix[c] for c in anchor_cats)
+        if original > 0:
+            for c in anchor_cats:
+                mix[c] *= anchors / original
     total = sum(mix.values())
     return {k: v / total for k, v in mix.items()}
 
@@ -946,7 +972,8 @@ def cmd_train(args):
         history.append(record)
         if args.target_top4 > 0:
             recent = [r["top4"] for r in history[-3:]]
-            mix = calibrate_mix(mix, float(np.mean(recent)), args.target_top4)
+            mix = calibrate_mix(mix, float(np.mean(recent)), args.target_top4,
+                                args.library_min_mix)
             record["mix_after_calibration"] = {k: round(v, 4) for k, v in mix.items()}
             # Same closed loop for the library ladder: keep the real opponents at
             # the learner's level instead of freezing them at the population median.
@@ -1084,6 +1111,9 @@ def add_train_args(parser):
     parser.add_argument("--eval-seed", type=int, default=500000)
     parser.add_argument("--target-top4", type=float, default=0.0,
                         help="closed-loop mixture target; 0 keeps the mix fixed")
+    parser.add_argument("--library-min-mix", type=float, default=0.0,
+                        help="minimum mass reserved for real-human library seats while "
+                             "the opponent curriculum is calibrated")
     parser.add_argument("--snapshot-every", type=int, default=4)
     parser.add_argument("--max-snapshots", type=int, default=6)
     parser.add_argument("--ppo-epochs", type=int, default=2)

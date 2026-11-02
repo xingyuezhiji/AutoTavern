@@ -19,10 +19,12 @@ import os
 import shutil
 import subprocess
 import sys
+import tempfile
+import zipfile
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent
-ENTRY_ONLY = {"run-name", "device", "upload-every"}
+ENTRY_ONLY = {"run-name", "device", "upload-every", "real-build"}
 DEFAULTS = {
     "rounds": "300",
     "games": "32",
@@ -49,6 +51,8 @@ DEFAULTS = {
     "lr": "4e-6",
     "entropy-coef": "0.003",
     "target-top4": "0.55",
+    "library-min-mix": "0.50",
+    "real-build": "254477",
     "seed": "20261104",
     "threads": "8",
     "run-name": "ladder_anchor_r300",
@@ -61,6 +65,7 @@ TRAINER_FLAGS = {
     "stat-500", "stat-1000", "beetle-min", "poison-min",
     "resume", "rounds", "games", "mix", "eval-mix",
     "eval-games", "eval-every", "eval-seed", "target-top4", "snapshot-every",
+    "library-min-mix",
     "max-snapshots", "ppo-epochs", "batch-size", "lr", "entropy-coef", "gae-lambda",
     "clip", "grad-clip", "kl-stop", "init-kl", "board-coef", "board-soft",
     "guide-coef", "ladder-coef", "library", "library-difficulty",
@@ -157,7 +162,41 @@ def openi_paths(run_name):
     if not manifests:
         print("[entry] no opponent_pool.json in the attached model: running self-play only; "
               "the 'frozen' mix weight is redistributed by the trainer", flush=True)
-    return init, (str(manifests[0]) if manifests else None), output, upload_output
+    return init, (str(manifests[0]) if manifests else None), output, upload_output, ctx.dataset_path
+
+
+def prepare_real_library(dataset_path, build_number):
+    """Rebuild a compatible opponent library from the uploaded raw replay zip.
+
+    The supplied library artifact has an intentionally incompatible simulator
+    contract.  Raw observations are the source of truth: select only the 57
+    latest same-build solo games and current catalog cards, then keep self
+    recruitment-end boards.  The result stays under /tmp and is not uploaded
+    as an unnecessary duplicate of the input dataset.
+    """
+    roots = [Path(dataset_path)]
+    source = next((p.parent for root in roots for p in root.rglob("matches.jsonl")
+                   if (p.parent / "observations").is_dir()), None)
+    if source is None:
+        archive = next((p for root in roots for p in root.rglob("*.zip")
+                        if "10000" in p.name), None)
+        if archive is None:
+            return None
+        source = Path(tempfile.mkdtemp(prefix="autotavern-ladder-"))
+        with zipfile.ZipFile(archive) as bundle:
+            for name in bundle.namelist():
+                if name == "matches.jsonl" or (name.startswith("observations/") and name.endswith(".jsonl")):
+                    bundle.extract(name, source)
+    from real_library import build
+    import taverngym
+    catalog = {card.get("id") for card in json.loads(taverngym.catalog_json())}
+    out = Path(tempfile.gettempdir()) / f"autotavern-ladder-{build_number}.jsonl"
+    build(str(source / "observations" / "*.jsonl"), str(out), catalog,
+          game_ids={json.loads(line)["game_id"] for line in (source / "matches.jsonl").open()
+                    if (json.loads(line).get("gameMode") == "battlegrounds" and
+                        int(json.loads(line).get("buildNumber") or 0) == build_number)},
+          perspective="self", stage="recruitment_end_at_phase_switch")
+    return str(out)
 
 
 def run(command):
@@ -168,6 +207,7 @@ def run(command):
 def main():
     params = {**DEFAULTS, **parse_pairs(sys.argv[1:])}
     run_name = params.pop("run-name")
+    real_build = int(params.pop("real-build", "254477"))
     threads = metax_environment(params.pop("threads", None))
     device = params.pop("device", "cpu") or os.environ.get("TAVERN_LEAGUE_DEVICE", "cpu")
     os.environ["TAVERN_LEAGUE_DEVICE"] = device
@@ -177,7 +217,18 @@ def main():
 
         gpu_preflight()
 
-    init, manifest, output, upload = openi_paths(run_name)
+    init, manifest, output, upload, dataset_path = openi_paths(run_name)
+    # Installation exposes taverngym's exact current card catalog, so rebuild
+    # after it completes rather than trusting a stale prebuilt library.
+    run([sys.executable, "-u", "-c",
+         "import sys; sys.path.insert(0, sys.argv[1]);"
+         "import train; train.install_environment()", str(REPO_ROOT)])
+    rebuilt_library = prepare_real_library(dataset_path, real_build)
+    if rebuilt_library:
+        params["library"] = rebuilt_library
+        print(f"[entry] rebuilt real-human library from build {real_build}: {rebuilt_library}", flush=True)
+    else:
+        print("[entry] no raw real-ladder dataset found; using configured library", flush=True)
     forwarded = []
     for key, value in params.items():
         if key not in TRAINER_FLAGS:
@@ -189,9 +240,6 @@ def main():
             continue
         forwarded += [f"--{key}", value]
 
-    run([sys.executable, "-u", "-c",
-         "import sys; sys.path.insert(0, sys.argv[1]);"
-         "import train; train.install_environment()", str(REPO_ROOT)])
     league = [sys.executable, "-u", "ppo_league.py", "train",
               "--init", init, "--out", str(output),
               "--device", device, "--threads", threads]
