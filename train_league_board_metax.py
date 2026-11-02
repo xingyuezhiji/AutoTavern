@@ -174,7 +174,9 @@ def prepare_real_library(dataset_path, build_number):
     recruitment-end boards.  The result stays under /tmp and is not uploaded
     as an unnecessary duplicate of the input dataset.
     """
-    roots = [Path(dataset_path)]
+    # Keep the replay bundle in the repository as the reproducible default;
+    # an OpenI dataset mount remains a compatible override/fallback.
+    roots = [REPO_ROOT / "real_games", Path(dataset_path)]
     source = next((p.parent for root in roots for p in root.rglob("matches.jsonl")
                    if (p.parent / "observations").is_dir()), None)
     if source is None:
@@ -191,10 +193,15 @@ def prepare_real_library(dataset_path, build_number):
     import taverngym
     catalog = {card.get("id") for card in json.loads(taverngym.catalog_json())}
     out = Path(tempfile.gettempdir()) / f"autotavern-ladder-{build_number}.jsonl"
+    game_ids = set()
+    with (source / "matches.jsonl").open() as matches:
+        for line in matches:
+            match = json.loads(line)
+            if (match.get("gameMode") == "battlegrounds" and
+                    int(match.get("buildNumber") or 0) == build_number):
+                game_ids.add(match["game_id"])
     build(str(source / "observations" / "*.jsonl"), str(out), catalog,
-          game_ids={json.loads(line)["game_id"] for line in (source / "matches.jsonl").open()
-                    if (json.loads(line).get("gameMode") == "battlegrounds" and
-                        int(json.loads(line).get("buildNumber") or 0) == build_number)},
+          game_ids=game_ids,
           perspective="self", stage="recruitment_end_at_phase_switch")
     return str(out)
 
