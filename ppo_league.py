@@ -64,8 +64,8 @@ if str(REPO_ROOT) not in sys.path:
 import taverngym  # noqa: E402
 
 from action_limits import limit_action_mask  # noqa: E402
-from league_guide import (GuideContext, article_shaping, guide_shapings,  # noqa: E402
-                          hsreplay_composition, lineup_guide)
+from league_guide import (GuideContext, article_shaping, core_cids,  # noqa: E402
+                          guide_shapings, hsreplay_composition, lineup_guide)
 from tavern_bc_runtime import ModelConfig, TavernBCPolicy  # noqa: E402
 
 FEATURE_DIM = 4017
@@ -512,6 +512,43 @@ def sync_library_seat(game, seat, opponent, turn, rng, split, strength=None, dif
         _debug(game, {"cmd": "set_player", "p": seat, "health": 15})
 
 
+def commitment_shaping(view, turn, state, commit_coef, switch_penalty, econ_bonus):
+    """Early comp choice, anti flip-flop and the "spend health to level" curve.
+
+    Turns 4-6 are where a human commits to a comp; the reward follows the same
+    logic: score the available pieces of every published comp, pay for the best
+    one, and charge for changing your mind after the commit window.  Level
+    checkpoints pay only when the board survives them, so selling health early
+    is allowed but not free.
+    """
+    me = (view or {}).get("me") or {}
+    board = me.get("board") or []
+    hand = me.get("hand") or []
+    owned = {m.get("cid") for m in board + hand if m.get("cid") is not None}
+    best_race, best_potential = None, 0.0
+    for race, core in core_cids().items():
+        if not core:
+            continue
+        potential = len(core & owned) / len(core)
+        if potential > best_potential:
+            best_race, best_potential = race, potential
+    bonus = 0.0
+    if 4 <= turn <= 7 and best_race is not None:
+        bonus += commit_coef * best_potential
+        previous = state.get("comp")
+        if turn >= 5 and previous not in (None, best_race):
+            bonus -= switch_penalty
+        state["comp"] = best_race
+    tier = int(me.get("tier") or 0)
+    health = int(me.get("health") or 0)
+    if econ_bonus:
+        if turn == 7 and tier >= 4 and health > 0:
+            bonus += econ_bonus
+        if turn == 9 and tier >= 5 and health > 0:
+            bonus += econ_bonus
+    return bonus
+
+
 def _average_strength(seen):
     """Mean learner warband total per turn, used to match library opponents."""
     buckets = defaultdict(list)
@@ -524,7 +561,7 @@ def rollout(learner, critic, pool, games, seed, device, *, stochastic, mix, rule
             record=True, fixed_lineups=None, library_split="train",
             strength=None, difficulty=1.0, synth_board=True, turn_bonus_coef=0.0,
             core_turn_bonus_coef=0.0,
-            quantile_lo=0.10, quantile_hi=0.95):
+            quantile_lo=0.10, quantile_hi=0.95, commit_args=None):
     active = [taverngym.Game(seed + i) for i in range(games)]
     learner_seats = [i % NUM_SEATS for i in range(games)]
     rng = np.random.default_rng(seed ^ 0x5EED)
@@ -539,6 +576,10 @@ def rollout(learner, critic, pool, games, seed, device, *, stochastic, mix, rule
     guards = [0] * games
     synced = {}
     seen_strength = {}
+    commit_coef = float(getattr(commit_args, "commit_coef", 0.0)) if commit_args else 0.0
+    switch_penalty = float(getattr(commit_args, "switch_penalty", 0.0)) if commit_args else 0.0
+    econ_bonus = float(getattr(commit_args, "econ_bonus", 0.0)) if commit_args else 0.0
+    commit_state = [{} for _ in range(games)]
     best_core_progress = [0.0] * games
     ctx_map = {}
     learner.eval()
@@ -660,6 +701,12 @@ def rollout(learner, critic, pool, games, seed, device, *, stochastic, mix, rule
                     delta = max(0.0, current - best_core_progress[i])
                     best_core_progress[i] = max(best_core_progress[i], current)
                     intermediate += core_turn_bonus_coef * delta
+                if commit_coef > 0 or econ_bonus > 0:
+                    if view is None:
+                        view = json.loads(active[i].player_view(learner_seats[i]))
+                    intermediate += commitment_shaping(
+                        view, turn_now, commit_state[i], commit_coef,
+                        switch_penalty, econ_bonus)
                 rows[i].append((observations[j][0], observations[j][1], observations[j][2],
                                 a, float(logp[j]), float(values[j]), intermediate))
             active[i].step(learner_seats[i], a)
@@ -802,7 +849,7 @@ def ppo_update(learner, critic, optimizer, rows, placements, profiles, args, ref
 
 
 def evaluate(learner, critic, pool, games, seed, device, mix, args, rules,
-             strength=None, difficulty=1.0):
+             strength=None, difficulty=1.0, commit_args=None):
     if "snap" in mix and mix["snap"] > 0:
         raise ValueError("the evaluation mixture must not depend on snapshots")
     rng = np.random.default_rng(seed ^ 0xE7A1)
@@ -1159,6 +1206,12 @@ def add_common(parser):
     parser.add_argument("--threads", type=int, default=4)
     parser.add_argument("--seed", type=int, default=20261101)
     parser.add_argument("--top4-bonus", type=float, default=0.5)
+    parser.add_argument("--commit-coef", type=float, default=0.0,
+                        help="early comp-choice reward from the pieces already owned (turns 4-7)")
+    parser.add_argument("--switch-penalty", type=float, default=0.0,
+                        help="charge for changing the committed comp after turn 4")
+    parser.add_argument("--econ-bonus", type=float, default=0.0,
+                        help="pay for reaching tier 4 by turn 7 and tier 5 by turn 9 alive")
     parser.add_argument("--first-bonus", type=float, default=0.5,
                         help="additional terminal reward for first place")
     parser.add_argument("--no-guided-opponent", action="store_true")

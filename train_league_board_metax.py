@@ -46,6 +46,9 @@ DEFAULTS = {
     "synth-board": "0",
     "turn-bonus-coef": "0.08",
     "core-turn-bonus-coef": "0.45",
+    "commit-coef": "0.6",
+    "switch-penalty": "0.3",
+    "econ-bonus": "0.4",
     "top4-bonus": "0.4",
     "first-bonus": "3.0",
     "mix": "bot:0.1,end:0.05,bc3m:0.15,guided:0.2,lib:0.5",
@@ -81,7 +84,7 @@ TRAINER_FLAGS = {
     "library-difficulty",
     "library-difficulty-min", "library-difficulty-max",
     "synth-board", "turn-bonus-coef", "core-turn-bonus-coef",
-    "fixed-ladder-band",
+    "fixed-ladder-band", "commit-coef", "switch-penalty", "econ-bonus",
 }
 # device/threads/init/out/pool-manifest are owned by this entry, never forwarded.
 

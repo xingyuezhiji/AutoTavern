@@ -280,6 +280,11 @@ def lineup_guide(board):
     }
 
 
+def core_cids():
+    """Race -> frozenset of in-pool core cids from STRATEGY_GUIDE."""
+    return _CORE_CIDS
+
+
 T0_HERO = {
     "BG30_HERO_304": "marin",
     "BG31_HERO_005": "zerek",
