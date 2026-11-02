@@ -32,13 +32,22 @@ DEFAULTS = {
     "upload-every": "40",
     "library": "real_games/opponent_library.jsonl",
     "library-difficulty": "0.9",
-    "board-coef": "1.8",
+    # Comp-first reward mix. A pure stat pile on low-tier minions is now worth
+    # very little (board-coef 0.5 on aligned stats plus stray-coef 0.25 on stray
+    # stats), while the HSReplay core term dominates and first place pays double
+    # the top4 bonus. This is what pushes the 10k+ ladder seat toward a real
+    # composition instead of growing random low-tier minions.
+    "board-coef": "0.5",
+    "stray-coef": "0.25",
     "board-soft": "1",
-    "guide-coef": "0.6",
-    "ladder-coef": "0.3",
+    "guide-coef": "0.5",
+    "core-coef": "2.8",
+    "ladder-coef": "0.25",
     "synth-board": "0",
     "turn-bonus-coef": "0.08",
-    "top4-bonus": "0.5",
+    "core-turn-bonus-coef": "0.45",
+    "top4-bonus": "0.4",
+    "first-bonus": "3.0",
     "mix": "bot:0.1,end:0.05,bc3m:0.15,guided:0.2,lib:0.5",
     "eval-mix": "bot:0.1,end:0.05,bc3m:0.15,guided:0.2,lib:0.5",
     "eval-games": "96",
@@ -61,16 +70,17 @@ FLAGS = {"resume", "fixed-ladder-band"}
 WARM_START_NAMES = ("tavern_bc_policy.pt", "tavern_league_board_best.pt",
                     "tavern_ppo_final.pt", "best.pt")
 TRAINER_FLAGS = {
-    "checkpoint", "seed", "top4-bonus", "no-guided-opponent", "pool-snapshots",
+    "checkpoint", "seed", "top4-bonus", "first-bonus", "no-guided-opponent", "pool-snapshots",
     "stat-500", "stat-1000", "beetle-min", "poison-min",
     "resume", "rounds", "games", "mix", "eval-mix",
     "eval-games", "eval-every", "eval-seed", "target-top4", "snapshot-every",
     "library-min-mix",
     "max-snapshots", "ppo-epochs", "batch-size", "lr", "entropy-coef", "gae-lambda",
-    "clip", "grad-clip", "kl-stop", "init-kl", "board-coef", "board-soft",
-    "guide-coef", "ladder-coef", "library", "library-difficulty",
+    "clip", "grad-clip", "kl-stop", "init-kl", "board-coef", "stray-coef",
+    "board-soft", "guide-coef", "core-coef", "ladder-coef", "library",
+    "library-difficulty",
     "library-difficulty-min", "library-difficulty-max",
-    "synth-board", "turn-bonus-coef",
+    "synth-board", "turn-bonus-coef", "core-turn-bonus-coef",
 }
 # device/threads/init/out/pool-manifest are owned by this entry, never forwarded.
 

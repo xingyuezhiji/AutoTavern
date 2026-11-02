@@ -126,15 +126,38 @@ Only after practice succeeds should we consider arena matching.
 and the attached frozen pool), rotating the learner seat, and optimises
 
 ```text
-reward = (4.5-placement)/3.5 + 0.5*(placement==1) + top4_bonus*(placement<=4)
-       + board_coef * board_score
+reward = (4.5-placement)/3.5 + first_bonus*(placement==1) + top4_bonus*(placement<=4)
+       + board_coef * aligned_score + stray_coef * stray_score
+       + core_coef * hsreplay_core_score
+       + guide_coef * (0.6*comp_score + 0.4*position_score)
+       + ladder_coef * ladder_score
 ```
 
-`board_score` is the final-board size term: `0.6*min(#500+,4)/4 + 0.4*min(#1000+,2)/2`,
+The reward is composition-first, not stat-first:
+
+- `hsreplay_core_score` is the best published HSReplay composition on the final
+  board: `0.65 * core coverage + 0.35 * board commitment`, where coverage is
+  distinct core pieces / core size and commitment is the share of the board that
+  is core pieces or belongs to that comp's races. A board earns **zero** until at
+  least two distinct core pieces are present, so a lone upgraded low-tier minion
+  is never treated as a finished build. The cores come from the pinned snapshot
+  `data/recommendation-20261030.json`.
+- `aligned_score` is the board-size term computed only on comp-aligned minions;
+  `stray_score` is the remaining size and pays only `stray_coef`. This is what
+  stops a pile of overgrown low-tier minions from out-earning a real comp.
+- `ladder_score` also uses the comp-aligned stats, so the turn-15/16 ladder bar
+  has to be met inside the chosen comp.
+
+`aligned_score`/`stray_score` use `0.6*min(#500+,4)/4 + 0.4*min(#1000+,2)/2`,
 beetle comps count only 甲虫 minions, and a venomous comp scores 0 (poison wins
 without big stats). `--board-soft 1` (default) pays `stat/threshold` per minion
 instead of a literal headcount, because hard 500+/1000+ boards occurred in 1 of 20
 league games for the warm start and produced no gradient.
+
+For the 10k+ ladder the defaults weight first place heavily (`--first-bonus 3.0`
+versus `--top4-bonus 0.4`), and the best checkpoint is selected on
+`top4_rate + first_rate` rather than `top4` alone, so the run cannot win the
+checkpoint by settling for safe 2nd-4th boards.
 
 CloudBrains template settings:
 
@@ -145,8 +168,15 @@ resource     MetaX C500, 1 GPU / 20 CPU / 50GB
 startup file train_league_board_metax.py
 attached     zhong180/autotavern-frozen-pool-1030
              (exactly one tavern_bc_policy.pt + one opponent_pool.json)
-run params   --rounds 120 --games 24 --board-coef 0.6 --eval-every 10 --eval-games 64
+run params   --rounds 300 --games 32 --eval-every 10 --eval-games 96
 ```
+
+The entry's defaults already carry the comp-first mix (`--board-coef 0.5
+--stray-coef 0.25 --core-coef 2.8 --guide-coef 0.5 --ladder-coef 0.25
+--core-turn-bonus-coef 0.45 --top4-bonus 0.4 --first-bonus 3.0`), so an older
+template that still forwards `--board-coef 1.8` must drop that parameter, or it
+will override the new mix.
+
 
 The entry resolves `--init`/`--pool-manifest` from the attached model, installs the
 bundled Linux wheel through `train.install_environment()` in a separate interpreter,

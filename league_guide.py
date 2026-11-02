@@ -10,6 +10,7 @@ guide bonus in ppo_league.py (visible final board only).
 from __future__ import annotations
 
 import json
+from pathlib import Path
 
 ACT_END_TURN = 0
 ACT_REFRESH = 1
@@ -57,7 +58,14 @@ GUIDE_CORE_NAMES = {
 }
 
 # Split of the graded comp score: S-core coverage versus same-race concentration.
-COMP_CORE_WEIGHT = 0.6
+# Race concentration alone is not a comp; a board only earns the guide term after
+# at least two distinct core pieces are present.
+COMP_CORE_WEIGHT = 0.8
+
+# HSReplay comp score = core coverage + how much of the board actually belongs
+# to that comp.  A pile of upgraded low-tier minions earns no comp credit.
+CORE_PROGRESS_WEIGHT = 0.65
+CORE_COMMITMENT_WEIGHT = 0.35
 
 # Guide placement rule: amplifiers belong at position 5 (second from the right),
 # rush / start-of-combat openers at position 0, deathrattle summons at the end.
@@ -65,17 +73,28 @@ _AMPLIFIER_NAMES = ("提图斯·瑞文戴尔", "布莱恩·铜须", "达卡莱�
                     "巴琳达·斯通赫尔斯", "小瞎眼")
 
 _CORE_CIDS = {}
+_NORMAL_CIDS = {}
+_ID_TO_CID = {}
+_CARD_META = {}
+_HSREPLAY_CORES = None
+_HSREPLAY_SNAPSHOT = Path(__file__).with_name("data") / "recommendation-20261030.json"
 
 
 def _validate_core_cards():
     """Resolve every core name to a real in-pool cid; fail loudly on a stale name."""
-    global _CORE_CIDS
+    global _CORE_CIDS, _NORMAL_CIDS, _ID_TO_CID, _CARD_META
     try:
         import taverngym
     except Exception as exc:  # the guide only exists to drive taverngym games
         raise RuntimeError(f"guide core validation needs taverngym: {exc}") from exc
     by_name = {}
-    for entry in json.loads(taverngym.catalog_json()):
+    entries = json.loads(taverngym.catalog_json())
+    _NORMAL_CIDS = {entry["cid"]: entry.get("normal_id") or entry["cid"] for entry in entries}
+    _ID_TO_CID = {entry["id"]: entry["cid"] for entry in entries}
+    _CARD_META = {entry["cid"]: {"races": frozenset(entry.get("races") or []),
+                                 "tier": int(entry.get("tier") or 0)}
+                  for entry in entries}
+    for entry in entries:
         if entry.get("in_pool") and entry.get("implemented", True):
             by_name.setdefault(entry.get("name_zh"), set()).add(entry.get("cid"))
     missing, cores = [], {}
@@ -94,6 +113,94 @@ def _validate_core_cards():
 
 
 _validate_core_cards()
+
+
+def _hsreplay_cores():
+    """Validated current-patch composition cores exported from HSReplay.
+
+    The snapshot is intentionally identity-only: it does not import an online
+    tier list during a run.  Golden copies are normalised before matching, and
+    a composition earns no credit until at least two distinct core pieces are
+    on the visible board.  This prevents a lone low-tier minion from being
+    treated as a finished build.
+    """
+    global _HSREPLAY_CORES
+    if _HSREPLAY_CORES is None:
+        data = json.loads(_HSREPLAY_SNAPSHOT.read_text(encoding="utf-8"))
+        cores = []
+        for guide in data["compositions"]:
+            raw = set()
+            for card_id in guide["core_ids"]:
+                cid = _ID_TO_CID.get(card_id)
+                if cid is None:
+                    raise ValueError(f"stale HSReplay core card id: {card_id}")
+                raw.add(cid)
+            ids = frozenset(_NORMAL_CIDS.get(cid, cid) for cid in raw)
+            if len(ids) < 2 or not ids.issubset(_NORMAL_CIDS):
+                raise ValueError(f"stale HSReplay core: {guide['title']}")
+            races = frozenset(
+                race for cid in ids for race in (_CARD_META.get(cid, {}).get("races") or ())
+                if race != "ALL"
+            )
+            cores.append((guide["title"], ids, races))
+        if not cores:
+            raise ValueError("HSReplay composition snapshot has no usable cores")
+        _HSREPLAY_CORES = tuple(cores)
+    return _HSREPLAY_CORES
+
+
+def hsreplay_composition(board):
+    """Best published comp on a visible board, including board commitment.
+
+    ``hsreplay_core_score`` blends two signals:
+    - core coverage: how much of the published core is actually on the board;
+    - commitment: how much of the *whole* board belongs to that comp (core
+      pieces or minions of the comp's races).
+    A board with one or two random core pieces surrounded by unrelated
+    stat-stick minions scores low, and a board with no core pair scores zero.
+    """
+    minions = list(board or [])
+    identities = {_NORMAL_CIDS.get(m.get("cid"), m.get("cid")) for m in minions}
+    empty = {"hsreplay_comp": "", "hsreplay_core_score": 0.0,
+             "hsreplay_core_progress": 0.0, "hsreplay_core_hits": 0,
+             "hsreplay_core_size": 0, "hsreplay_commitment": 0.0,
+             "hsreplay_aligned": 0,
+             "hsreplay_aligned_mask": tuple(False for _ in minions)}
+    best = None
+    for title, core, races in _hsreplay_cores():
+        hits = len(identities & core)
+        if hits < 2:
+            continue
+        progress = hits / len(core)
+        mask = tuple(
+            _NORMAL_CIDS.get(m.get("cid"), m.get("cid")) in core
+            or bool(set(m.get("races") or ()) - {"ALL"} & races)
+            for m in minions
+        )
+        aligned = sum(mask)
+        commitment = aligned / len(minions) if minions else 0.0
+        score = (CORE_PROGRESS_WEIGHT * progress
+                 + CORE_COMMITMENT_WEIGHT * commitment)
+        candidate = (score, hits, progress, commitment)
+        if best is None or candidate > best[0]:
+            best = (candidate, title, len(core), mask, aligned)
+    if best is None:
+        return empty
+    (score, hits, progress, commitment), title, size, mask, aligned = best
+    return {"hsreplay_comp": title,
+            "hsreplay_core_score": round(score, 4),
+            "hsreplay_core_progress": round(progress, 4),
+            "hsreplay_core_hits": hits, "hsreplay_core_size": size,
+            "hsreplay_commitment": round(commitment, 4),
+            "hsreplay_aligned": aligned,
+            "hsreplay_aligned_mask": mask}
+
+
+def hsreplay_core_score(board):
+    """Return the best verified core-composition progress on a visible board."""
+    profile = hsreplay_composition(board)
+    profile.pop("hsreplay_aligned_mask", None)
+    return profile
 
 
 def _minion_text(minion):
@@ -157,7 +264,9 @@ def lineup_guide(board):
         if not core:
             continue
         hits = len(core & cids)
-        if not hits:
+        # Same commitment threshold as the HSReplay term: a single core piece
+        # or a pure same-race pile is not a finished comp.
+        if hits < 2:
             continue
         coverage = hits / len(core)
         share = (sum(1 for m in raced if race in (m.get("races") or [])) / total) if total else 0.0

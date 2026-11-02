@@ -11,18 +11,26 @@ Opponent pool (one lineup of 7 per game, learner seat rotates):
 Opponent weights inside a category use PFSP (harder opponents get sampled more);
 --target-top4 adds a closed loop that shifts the easy/hard mixture.
 
-Terminal reward is placement plus a final-board size bonus plus a guide bonus:
-  reward = (4.5-place)/3.5 + 0.5*(place==1) + top4_bonus*(place<=4)
-         + board_coef * board_score
+Terminal reward is placement plus a composition-first board bonus:
+  reward = (4.5-place)/3.5 + first_bonus*(place==1) + top4_bonus*(place<=4)
+         + board_coef * aligned_score + stray_coef * stray_score
+         + core_coef * hsreplay_core_score
          + guide_coef * (0.6*comp_score + 0.4*position_score)
-  board_score = 0.6*min(#minions >= 500 stats, 4)/4 + 0.4*min(#>= 1000, 2)/2
+         + ladder_coef * ladder_score
+  hsreplay_core_score = 0.65*core coverage + 0.35*board commitment for the best
+  published HSReplay comp; zero unless >= 2 distinct core pieces are present
+  aligned_score = size score over comp-aligned minions only
+  stray_score   = max(0, size score over the whole board - aligned_score)
+  size score = 0.6*min(#minions >= 500 stats, 4)/4 + 0.4*min(#>= 1000, 2)/2
   with --board-soft 1 the headcounts are soft (each minion pays stat/threshold, capped),
   which keeps the same 500+/1000+ ceiling while still grading smaller boards
   beetle comp (>= beetle_min 甲虫 on board): only beetle minions are counted
-  poison comp (>= poison_min venomous minions): board_score = 0, no size bonus
+  poison comp (>= poison_min venomous minions): size score = 0, no size bonus
+  ladder_score = comp-aligned board total vs the 10k+ human median for the turn
   comp_score = best S-comp core coverage (distinct core cids / core size), 0 below 0.5
   position_score = guide placement bands (rush front, amplifiers 2nd-to-last,
   deathrattle summons last) on the learner's visible final board
+  checkpoint selection uses top4 + first, so 吃鸡 is not traded away for safety
   guide_coef defaults to 0.6 and --guide-coef 0 disables the guide bonus
 
   python ppo_league.py smoke --init /path/to/tavern_ppo_final.pt --out league_runs/smoke
@@ -57,7 +65,7 @@ import taverngym  # noqa: E402
 
 from action_limits import limit_action_mask  # noqa: E402
 from league_guide import (GuideContext, article_shaping, guide_shapings,  # noqa: E402
-                          lineup_guide)
+                          hsreplay_composition, lineup_guide)
 from tavern_bc_runtime import ModelConfig, TavernBCPolicy  # noqa: E402
 
 FEATURE_DIM = 4017
@@ -88,10 +96,11 @@ def decode_obs(raw_obs, raw_mask):
     return features, cards, limit_action_mask(features, mask)
 
 
-def placement_reward(place, top4_bonus=0.0):
+def placement_reward(place, top4_bonus=0.0, first_bonus=0.5):
     if not 1 <= place <= NUM_SEATS:
         raise ValueError(f"invalid placement {place}")
-    return (4.5 - place) / 3.5 + 0.5 * (place == 1) + top4_bonus * (place <= 4)
+    return ((4.5 - place) / 3.5 + first_bonus * (place == 1)
+            + top4_bonus * (place <= 4))
 
 
 @dataclass
@@ -161,34 +170,52 @@ def board_profile(game, seat, rules: BoardRules):
     view = json.loads(game.player_view(seat))
     board = ((view or {}).get("me") or {}).get("board") or []
     guide = lineup_guide(board)
+    hsreplay = hsreplay_composition(board)
+    aligned_mask = hsreplay.pop("hsreplay_aligned_mask")
     stats = [int(m.get("atk") or 0) + int(m.get("hp") or 0) for m in board]
+    aligned_stats = [s for s, flag in zip(stats, aligned_mask) if flag]
+    aligned_total = sum(aligned_stats)
     beetles = [m for m, s in zip(board, stats) if s and _is_beetle(m)]
     poison = [m for m, s in zip(board, stats) if s and _is_poison(m)]
     if len(poison) >= rules.poison_min:
-        comp, counted = "poison", []
+        comp, counted, aligned_counted = "poison", [], []
     elif len(beetles) >= rules.beetle_min:
         comp, counted = "beetle", [int(m.get("atk") or 0) + int(m.get("hp") or 0) for m in beetles]
+        aligned_counted = [s for m, s, flag in zip(board, stats, aligned_mask)
+                           if flag and s and _is_beetle(m)]
     else:
-        comp, counted = "standard", stats
+        comp, counted, aligned_counted = "standard", stats, aligned_stats
     n500 = sum(s >= rules.stat_500 for s in counted)
     n1000 = sum(s >= rules.stat_1000 for s in counted)
     soft500, soft1000 = rules.counts(counted)
     total = sum(stats)
+    raw_score = 0.0 if comp == "poison" else rules.score(counted)
+    aligned_score = 0.0 if comp == "poison" else rules.score(aligned_counted)
+    # Stats earned outside the committed comp are still visible but only pay a
+    # fraction of the aligned board score; this is what stops a low-tier stat
+    # stick pile from out-earning a real composition.
+    stray_score = max(0.0, raw_score - aligned_score)
     turn = int(getattr(game, "turn", 0) or 0)
     target = LADDER_TARGET_TOTAL.get(turn)
     # log-ratio score: 0.5 at half the ladder target, 1.0 at or above it,
-    # clamped so a single overgrown board does not runaway-reward.
-    ladder = (min(total / target, 2.0) / 2.0) if target else 0.0
+    # clamped so a single overgrown board does not runaway-reward.  The
+    # terminal ladder term only sees comp-aligned stats; the per-turn tempo
+    # shaping still tracks the whole board.
+    ladder = (min(aligned_total / target, 2.0) / 2.0) if target else 0.0
     return {
         "comp": comp, "minions": len(stats), "sum_stats": total,
+        "aligned_sum_stats": aligned_total,
         "max_stats": max(stats, default=0), "beetles": len(beetles), "poison": len(poison),
         "minions_500": n500, "minions_1000": n1000,
         "soft_500": round(soft500, 3), "soft_1000": round(soft1000, 3),
-        "score": 0.0 if comp == "poison" else round(rules.score(counted), 4),
+        "score": round(raw_score, 4),
+        "aligned_score": round(aligned_score, 4),
+        "stray_score": round(stray_score, 4),
         "ladder_turn": turn, "ladder_target": target,
         "ladder_score": round(ladder, 4),
         "guide_comp": guide["comp"], "comp_score": guide["comp_score"],
         "position_score": guide["position_score"],
+        **hsreplay,
     }
 
 
@@ -198,11 +225,18 @@ def summarize_profiles(profiles):
     n = len(profiles)
     return {
         "avg_score": round(sum(p["score"] for p in profiles) / n, 4),
+        "avg_aligned_score": round(sum(p["aligned_score"] for p in profiles) / n, 4),
+        "avg_stray_score": round(sum(p["stray_score"] for p in profiles) / n, 4),
         "avg_minions_500": round(sum(p["minions_500"] for p in profiles) / n, 3),
         "avg_minions_1000": round(sum(p["minions_1000"] for p in profiles) / n, 3),
         "avg_soft_500": round(sum(p["soft_500"] for p in profiles) / n, 3),
         "avg_sum_stats": round(sum(p["sum_stats"] for p in profiles) / n, 1),
+        "avg_aligned_sum_stats": round(sum(p["aligned_sum_stats"] for p in profiles) / n, 1),
         "avg_max_stats": round(sum(p["max_stats"] for p in profiles) / n, 1),
+        "avg_hsreplay_core_score": round(sum(p["hsreplay_core_score"] for p in profiles) / n, 4),
+        "avg_hsreplay_core_progress": round(sum(p["hsreplay_core_progress"] for p in profiles) / n, 4),
+        "avg_hsreplay_commitment": round(sum(p["hsreplay_commitment"] for p in profiles) / n, 4),
+        "hsreplay_comps": dict(Counter(p["hsreplay_comp"] or "none" for p in profiles)),
         "comp": dict(Counter(p["comp"] for p in profiles)),
     }
 
@@ -489,6 +523,7 @@ def _average_strength(seen):
 def rollout(learner, critic, pool, games, seed, device, *, stochastic, mix, rules,
             record=True, fixed_lineups=None, library_split="train",
             strength=None, difficulty=1.0, synth_board=True, turn_bonus_coef=0.0,
+            core_turn_bonus_coef=0.0,
             quantile_lo=0.10, quantile_hi=0.95):
     active = [taverngym.Game(seed + i) for i in range(games)]
     learner_seats = [i % NUM_SEATS for i in range(games)]
@@ -504,6 +539,7 @@ def rollout(learner, critic, pool, games, seed, device, *, stochastic, mix, rule
     guards = [0] * games
     synced = {}
     seen_strength = {}
+    best_core_progress = [0.0] * games
     ctx_map = {}
     learner.eval()
     critic.eval()
@@ -592,6 +628,7 @@ def rollout(learner, critic, pool, games, seed, device, *, stochastic, mix, rule
             values = critic(feat)
         for j, i in enumerate(pending):
             turn_now = int(active[i].turn)
+            view = None
             if (i, turn_now) not in seen_strength:
                 view = json.loads(active[i].player_view(learner_seats[i]))
                 board = ((view or {}).get("me") or {}).get("board") or []
@@ -611,6 +648,18 @@ def rollout(learner, critic, pool, games, seed, device, *, stochastic, mix, rule
                     total = seen_strength[(i, turn_now)]
                     if target:
                         intermediate = turn_bonus_coef * (min(total / target, 2.0) / 2.0)
+                # Reward newly assembled published composition cores once.  The
+                # max-potential cache makes this robust to several decisions in
+                # one turn and prevents farming reward by selling/rebuying the
+                # same low-tier piece.
+                if core_turn_bonus_coef > 0:
+                    if view is None:
+                        view = json.loads(active[i].player_view(learner_seats[i]))
+                    board = ((view or {}).get("me") or {}).get("board") or []
+                    current = hsreplay_composition(board)["hsreplay_core_score"]
+                    delta = max(0.0, current - best_core_progress[i])
+                    best_core_progress[i] = max(best_core_progress[i], current)
+                    intermediate += core_turn_bonus_coef * delta
                 rows[i].append((observations[j][0], observations[j][1], observations[j][2],
                                 a, float(logp[j]), float(values[j]), intermediate))
             active[i].step(learner_seats[i], a)
@@ -625,6 +674,7 @@ def rollout(learner, critic, pool, games, seed, device, *, stochastic, mix, rule
         "lineups": [[o.name for o in lineup] for lineup in lineups],
         "decisions": sum(len(r) for r in rows),
         "learner_strength": _average_strength(seen_strength),
+        "peak_hsreplay_core_score": [round(score, 4) for score in best_core_progress],
     }
     return rows, placements, profiles, audit
 
@@ -639,8 +689,11 @@ def ppo_update(learner, critic, optimizer, rows, placements, profiles, args, ref
         guide_bonus = args.guide_coef * (0.6 * profile["comp_score"]
                                         + 0.4 * profile["position_score"])
         ladder_bonus = args.ladder_coef * profile["ladder_score"]
-        terminal = (placement_reward(place, args.top4_bonus)
-                    + args.board_coef * profile["score"] + guide_bonus + ladder_bonus)
+        core_bonus = args.core_coef * profile["hsreplay_core_score"]
+        board_bonus = (args.board_coef * profile["aligned_score"]
+                       + getattr(args, "stray_coef", 0.25) * profile["stray_score"])
+        terminal = (placement_reward(place, args.top4_bonus, args.first_bonus)
+                    + board_bonus + guide_bonus + ladder_bonus + core_bonus)
         # Optional intermediate per-turn shaping reward stored per decision (7th tuple).
         intermediates = [float(step[6]) if len(step) > 6 else 0.0 for step in episode]
         shaping_total = float(sum(intermediates))
@@ -722,13 +775,25 @@ def ppo_update(learner, critic, optimizer, rows, placements, profiles, args, ref
         "optimizer_steps": steps,
         "kl_stopped": stopped,
         "mean_reward": float(np.mean(episode_rewards)),
-        "mean_placement_reward": float(np.mean([placement_reward(p, args.top4_bonus)
+        "mean_placement_reward": float(np.mean([placement_reward(p, args.top4_bonus, args.first_bonus)
                                                 for p in placements])),
-        "mean_board_bonus": float(np.mean([args.board_coef * pr["score"] for pr in profiles])),
+        "mean_board_bonus": float(np.mean(
+            [args.board_coef * pr["aligned_score"]
+             + getattr(args, "stray_coef", 0.25) * pr["stray_score"]
+             for pr in profiles])),
         "mean_guide_bonus": float(np.mean(
             [args.guide_coef * (0.6 * pr["comp_score"] + 0.4 * pr["position_score"])
              for pr in profiles])),
         "mean_comp_score": float(np.mean([pr["comp_score"] for pr in profiles])),
+        "mean_hsreplay_core_bonus": float(np.mean(
+            [args.core_coef * pr["hsreplay_core_score"] for pr in profiles])),
+        "mean_hsreplay_core_score": float(np.mean([pr["hsreplay_core_score"] for pr in profiles])),
+        "mean_hsreplay_core_progress": float(np.mean(
+            [pr["hsreplay_core_progress"] for pr in profiles])),
+        "mean_hsreplay_commitment": float(np.mean(
+            [pr["hsreplay_commitment"] for pr in profiles])),
+        "mean_aligned_score": float(np.mean([pr["aligned_score"] for pr in profiles])),
+        "mean_stray_score": float(np.mean([pr["stray_score"] for pr in profiles])),
         "mean_position_score": float(np.mean([pr["position_score"] for pr in profiles])),
         "mean_ladder_score": float(np.mean([pr["ladder_score"] for pr in profiles])),
         "mean_ladder_total": float(np.mean([pr["sum_stats"] for pr in profiles])),
@@ -842,6 +907,17 @@ def upload_checkpoint(round_no):
         print(f"[league] periodic upload skipped: {exc}", flush=True)
 
 
+def selection_key(result):
+    """Checkpoint choice: first-place rate is weighted as heavily as top4.
+
+    The old key was (top4, -avg_place), which systematically selected the safest
+    board and suppressed 吃鸡.  A 10k+ ladder seat needs both a high top4 and a
+    real first-place conversion, so the two rates are summed before average
+    placement breaks ties.
+    """
+    return (result["top4"] + result["first"], -result["avg_place"])
+
+
 def rules_for(args):
     return BoardRules(stat_500=args.stat_500, stat_1000=args.stat_1000,
                       beetle_min=args.beetle_min, poison_min=args.poison_min,
@@ -911,7 +987,10 @@ def cmd_train(args):
         print(f"[league] eval {tag}: avg={result['avg_place']:.3f} top4={result['top4']:.3f} "
               f"first={result['first']:.3f} 500+={board['avg_minions_500']:.2f} "
               f"1000+={board['avg_minions_1000']:.2f} score={board['avg_score']:.3f} "
-              f"comps={board['comp']} ({result['seconds']}s)", flush=True)
+              f"aligned={board['avg_aligned_score']:.3f} stray={board['avg_stray_score']:.3f} "
+              f"core={board['avg_hsreplay_core_score']:.3f} "
+              f"commit={board['avg_hsreplay_commitment']:.3f} "
+              f"comps={board['hsreplay_comps']} ({result['seconds']}s)", flush=True)
         return result
 
     strength = {}
@@ -932,7 +1011,7 @@ def cmd_train(args):
         print(f"[league] warm-up warband by turn: "
               f"{ {t: round(v) for t, v in strength.items()} }", flush=True)
     baseline = run_eval("baseline")
-    best_key = (baseline["top4"], -baseline["avg_place"])
+    best_key = selection_key(baseline)
     save_policy(out / "initial_eval.pt", learner, base_payload, {"round": start_round, "eval": baseline})
     started = time.time()
 
@@ -950,6 +1029,7 @@ def cmd_train(args):
             strength=strength, difficulty=library_difficulty,
             synth_board=bool(getattr(args, "synth_board", 1)),
             turn_bonus_coef=float(getattr(args, "turn_bonus_coef", 0.0)),
+            core_turn_bonus_coef=float(getattr(args, "core_turn_bonus_coef", 0.0)),
             quantile_lo=q_lo, quantile_hi=q_hi)
         for names, place in zip(audit["lineups"], placements):
             pool.record_episode([pool.by_name[n] for n in names], place)
@@ -1000,7 +1080,7 @@ def cmd_train(args):
         if round_no % args.eval_every == 0 or round_no == args.rounds:
             result = run_eval(f"round_{round_no}")
             record["eval"] = result
-            key = (result["top4"], -result["avg_place"])
+            key = selection_key(result)
             if key > best_key:
                 best_key = key
                 save_policy(out / "best.pt", learner, base_payload,
@@ -1079,6 +1159,8 @@ def add_common(parser):
     parser.add_argument("--threads", type=int, default=4)
     parser.add_argument("--seed", type=int, default=20261101)
     parser.add_argument("--top4-bonus", type=float, default=0.5)
+    parser.add_argument("--first-bonus", type=float, default=0.5,
+                        help="additional terminal reward for first place")
     parser.add_argument("--no-guided-opponent", action="store_true")
     parser.add_argument("--pool-snapshots", default="")
     parser.add_argument("--pool-manifest", default=None)
@@ -1126,9 +1208,14 @@ def add_train_args(parser):
     parser.add_argument("--kl-stop", type=float, default=0.03)
     parser.add_argument("--init-kl", type=float, default=0.02)
     parser.add_argument("--board-coef", type=float, default=0.6,
-                        help="terminal board-size bonus weight (0 disables it)")
+                        help="terminal comp-aligned board-size bonus weight (0 disables it)")
+    parser.add_argument("--stray-coef", type=float, default=0.25,
+                        help="weight for stats outside the committed comp; keeps a small "
+                             "grade on stray stats while making a core comp dominate")
     parser.add_argument("--guide-coef", type=float, default=0.6,
                         help="STRATEGY_GUIDE comp/position bonus weight (0 disables it)")
+    parser.add_argument("--core-coef", type=float, default=0.0,
+                        help="terminal reward for assembling a HSReplay published core")
     parser.add_argument("--ladder-coef", type=float, default=1.0,
                         help="weight of the turn-aware ladder-size bonus "
                              "(tracks the 10k+ human median final-board size)")
@@ -1142,6 +1229,8 @@ def add_train_args(parser):
                              "learner gets this coef * ladder_score(its current board) "
                              "so the policy is nudged toward the ladder curve every turn "
                              "instead of only being graded at game end")
+    parser.add_argument("--core-turn-bonus-coef", type=float, default=0.0,
+                        help="one-time shaping reward when a published core gains a new piece")
     parser.add_argument("--fixed-ladder-band", action="store_true",
                         help="disable the strength curriculum and always field the full "
                              "p10..p95 ladder spread from round 1")
