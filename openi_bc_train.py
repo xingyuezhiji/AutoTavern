@@ -24,6 +24,7 @@
   TAVERN_DEVICE         默认 cuda（metax/gpu/c500 都会映射成 cuda；不可用时回退 cpu）
   TAVERN_MAX_SAMPLES    每个文件最多加载多少样本，0=全部（冒烟测试用）
   TAVERN_SEARCH_ROOTS   额外搜索根目录，os.pathsep 分隔（调试用）
+  TAVERN_DIAG=1         启动时先打印挂载目录树（排查路径用）
 """
 from __future__ import annotations
 
@@ -341,6 +342,11 @@ def resolve_device() -> str:
 def main() -> int:
     ctx, upload_output = c2net_context()
     roots = candidate_roots(ctx)
+
+    if os.environ.get("TAVERN_DIAG", "0") == "1":
+        log("diagnostic mode: dumping mount roots")
+        for root in roots[:8]:
+            describe_tree(root)
 
     data = resolve_data(ctx, roots)
     if data is None:
