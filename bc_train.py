@@ -30,8 +30,16 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 from torch.utils.data import Dataset, DataLoader, WeightedRandomSampler
-from torch.utils.tensorboard import SummaryWriter
 from tqdm import tqdm
+
+# tensorboard 可选依赖；没有就用空实现
+try:
+    from torch.utils.tensorboard import SummaryWriter
+except ImportError:
+    class SummaryWriter:
+        def __init__(self, *a, **kw): pass
+        def add_scalar(self, *a, **kw): pass
+        def close(self): pass
 
 AUTO_TAVERN = Path(os.environ.get("AUTO_TAVERN", "/Users/jusbinzhong/python_project/project/AutoTavern"))
 sys.path.insert(0, str(AUTO_TAVERN))

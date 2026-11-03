@@ -25,9 +25,6 @@ HERE = Path(__file__).resolve().parent
 os.environ["AUTO_TAVERN"] = str(HERE)
 sys.path.insert(0, str(HERE))
 
-# OpenI 镜像可能缺 tensorboard，先装上
-subprocess.run([sys.executable, "-m", "pip", "install", "tensorboard", "-q"], check=False)
-
 data = os.environ.get("TAVERN_DATA_JSONL", "/data/dataset/guided_bias_test_50_v2.jsonl")
 ckpt = os.environ.get("TAVERN_INIT_CKPT", "/data/model/tavern_guide_r0240.pt")
 out = os.environ.get("TAVERN_OUTPUT_DIR", "/output/bc_r240_hp20_no_move")
