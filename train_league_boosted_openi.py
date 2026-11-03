@@ -10,8 +10,10 @@ import sys
 sys.path.insert(0, '.')
 from train_league_board_metax import main as original_main, DEFAULTS
 
-# 覆盖所有加速参数
+# 覆盖所有加速参数（20261104：T7稳/T8升五新节奏 + best_openi 热启动 + 57场真实库重建）
 DEFAULTS.update({
+    "run-name": "ladder_hp_r150_20261104",
+    "seed": "20261104",
     "rounds": "150",
     "games": "48",
     "fixed-ladder-band": "1",

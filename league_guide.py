@@ -353,6 +353,7 @@ def guide_shapings(game, seat, mask, logits, ctx):
         tags["race_strong_pool"] = True
 
     low_hp = health <= 15
+    mid_hp_warn = health <= 28   # 中期血线分级：放缓上本节奏
     dead_gold = upgrade_price > 0 and gold - upgrade_price < 3
 
     def up(delta):
@@ -385,30 +386,71 @@ def guide_shapings(game, seat, mask, logits, ctx):
         push(1.0, "guide_T5_refresh")
 
     if turn == 5 and tier < 4:
-        up(2.0)
-        tags["guide_T6_after_trinket_upgrade"] = True
+        if low_hp:
+            up(-2.5)                           # 血线告急：先不升四，稳战力
+            tags["guide_T6_hold_low_hp"] = True
+        elif mid_hp_warn:
+            up(-1.0)                           # 血量偏低：缓一回合
+            tags["guide_T6_slow_low_hp"] = True
+        else:
+            up(2.0)
+            tags["guide_T6_after_trinket_upgrade"] = True
 
+    # ===== T7 (turn 6): 先稳战力，不急升五 =====
+    # 只有血量健康且场上已有一定战力（6 随从 + 总身材 40+）才升五，否则 T8 再升
     if turn == 6 and tier < 5:
         if low_hp:
-            up(-1.5)
+            up(-3.5)
             tags["guide_T7_hold_low_hp"] = True
+        elif mid_hp_warn:
+            up(-2.0)
+            tags["guide_T7_slow_mid_hp"] = True
         else:
-            up(1.8)
-            tags["guide_T7_push_t5"] = True
+            board = me.get("board") or []
+            total_stats = sum(c.get("atk", 0) + c.get("hp", 0) for c in board)
+            if len(board) >= 6 and total_stats >= 40:
+                up(1.0)
+                tags["guide_T7_push_t5_strong"] = True
+            else:
+                up(-1.0)
+                tags["guide_T7_stabilize"] = True
     if turn == 6:
-        push(1.0, "guide_T7_refresh")
+        push(1.8, "guide_T7_refresh_stabilize")
 
-    if 7 <= turn <= 9:
-        if tier >= 6:
-            up(-4.0)
-            tags["guide_T8_no_t6"] = True
-        elif tier >= 5:
-            up(-3.0)
-            tags["guide_T8_no_t6"] = True
-        up(-1.0)
-        push(1.5, "guide_T8_refresh_key")
+    # ===== T8 (turn 7): 升五本为主 =====
+    if turn == 7:
+        if tier < 5:
+            if low_hp:
+                up(-1.5)
+                tags["guide_T8_hold_low_hp"] = True
+            elif mid_hp_warn and gold - (upgrade_price or 0) < 3:
+                up(-1.0)
+                tags["guide_T8_slow_poor"] = True
+            else:
+                up(2.0)
+                tags["guide_T8_upgrade_t5"] = True
+        push(1.0, "guide_T8_refresh")
         if mask[ACT_DARK_GIFT]:
             l[ACT_DARK_GIFT] += 1.0
+
+    # ===== T9-T10 (turn 8-9): 五本搜 key 牌和经济，不升六 =====
+    if 8 <= turn <= 9:
+        if tier >= 6:
+            up(-4.0)
+            tags["guide_T9_no_t6"] = True
+        elif tier >= 5:
+            up(-3.0)
+            tags["guide_T9_no_t6"] = True
+        if low_hp:
+            push(2.0, "guide_T9_refresh_stabilize")
+            for bi in range(ACT_BUY_BASE, ACT_BUY_BASE + 8):
+                if mask[bi]:
+                    l[bi] += 0.6
+        else:
+            up(-0.5)
+            push(1.5, "guide_T9_refresh_key")
+        if mask[ACT_DARK_GIFT]:
+            l[ACT_DARK_GIFT] += 0.8
 
     if dead_gold and turn <= 9 and mask[ACT_UPGRADE]:
         up(-2.5)
@@ -551,8 +593,34 @@ def article_shaping(view, turn, mask, logits):
             l[ACT_UPGRADE] -= 2.5
         if turn == 3 and tier < 3:
             l[ACT_UPGRADE] += 2.0
-        if turn == 6 and tier < 5 and hp <= 26:
-            l[ACT_UPGRADE] -= 3.3
+        # 中期血线分级 + 新节奏（和 guide_shapings 对齐）：T7 稳 / T8 升五
+        low_hp = hp <= 15
+        mid_hp_warn = hp <= 28
+        board = me.get("board") or []
+        total_stats = sum(c.get("atk", 0) + c.get("hp", 0) for c in board)
+        if turn == 5 and tier < 4:
+            if low_hp:
+                l[ACT_UPGRADE] -= 2.5
+            elif mid_hp_warn:
+                l[ACT_UPGRADE] -= 1.0
+        if turn == 6 and tier < 5:
+            if low_hp:
+                l[ACT_UPGRADE] -= 3.5
+            elif mid_hp_warn:
+                l[ACT_UPGRADE] -= 2.0
+            elif len(board) >= 6 and total_stats >= 40:
+                l[ACT_UPGRADE] += 1.0
+            else:
+                l[ACT_UPGRADE] -= 1.0
+        if turn == 7 and tier < 5:
+            if low_hp:
+                l[ACT_UPGRADE] -= 1.5
+            elif mid_hp_warn and gold - upgrade_price < 3:
+                l[ACT_UPGRADE] -= 1.0
+            else:
+                l[ACT_UPGRADE] += 2.0
+        if 8 <= turn <= 9 and tier >= 5:
+            l[ACT_UPGRADE] -= 3.0
         if turn >= 10 and tier == 5 and upgrade_price and gold - upgrade_price < 3:
             l[ACT_UPGRADE] -= 2.5
         if hp <= 15 and turn < 6 and tier < 4:
