@@ -10,7 +10,7 @@ Usage with the previously created arena connector directory:
 from __future__ import annotations
 
 import os
-from dataclasses import dataclass
+from dataclasses import dataclass, fields
 
 import numpy as np
 import torch
@@ -30,6 +30,8 @@ class ModelConfig:
     dropout: float = 0.05
     action_identity: bool = False
     architecture: str = "mlp"
+    handoff_embedding: int = 16
+    handoff_hidden: tuple = (256, 256)
     transformer_dim: int = 384
     transformer_layers: int = 8
     transformer_heads: int = 8
@@ -39,6 +41,18 @@ class TavernBCPolicy(nn.Module):
     def __init__(self, cfg: ModelConfig):
         super().__init__()
         self.cfg = cfg
+        if cfg.architecture == "handoff":
+            # AutoTavern handoff checkpoint: stable observe2 prefix + 16-d card
+            # embeddings through 2x256 Tanh layers (1.53M parameters).
+            self.embedding = nn.Embedding(cfg.card_vocab, cfg.handoff_embedding, padding_idx=0)
+            width = 3227 + 124 * cfg.handoff_embedding
+            layers = []
+            for hidden in cfg.handoff_hidden:
+                layers.extend([nn.Linear(width, hidden), nn.LayerNorm(hidden), nn.Tanh()])
+                width = hidden
+            self.encoder = nn.Sequential(*layers)
+            self.actor = nn.Linear(width, cfg.action_dim)
+            return
         if cfg.architecture == "entity_transformer":
             from entity_policy import build_entity_policy
             self.entity = build_entity_policy(nn, torch, cfg)
@@ -65,6 +79,12 @@ class TavernBCPolicy(nn.Module):
             self.identity_head = build_identity_head(nn, torch, cfg)
 
     def forward(self, features, cards):
+        if self.cfg.architecture == "handoff":
+            f = features.float()[:, :3227]
+            f = f.sign() * f.abs().log1p()
+            c = cards[:, :124].clamp(0, self.cfg.card_vocab - 1)
+            x = torch.cat((f, self.embedding(c).flatten(start_dim=1)), dim=1)
+            return self.actor(self.encoder(x))
         if self.cfg.architecture == "entity_transformer":
             return self.entity(features, cards)
         cards = cards.clamp(min=0, max=self.cfg.card_vocab - 1)
@@ -82,13 +102,26 @@ _MODEL = None
 _DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
 
+def _torch_load(path: str):
+    """兼容 torch>=2.6 默认 weights_only=True：老 checkpoint 可能有非张量字段。"""
+    try:
+        return torch.load(path, map_location=_DEVICE, weights_only=False)
+    except TypeError:
+        return torch.load(path, map_location=_DEVICE)
+
+
 def _load_model():
     global _MODEL
     if _MODEL is not None:
         return _MODEL
     path = os.getenv("TAVERN_BC_CHECKPOINT", "outputs/tavern_bc_policy.pt")
-    payload = torch.load(path, map_location=_DEVICE)
-    cfg = ModelConfig(**payload["model_config"])
+    payload = _torch_load(path)
+    raw_cfg = dict(payload["model_config"])
+    known = {f.name for f in fields(ModelConfig)}
+    unknown = sorted(set(raw_cfg) - known)
+    if unknown:
+        print(f"[tavern_bc_runtime] WARN unknown model_config keys ignored: {unknown}", flush=True)
+    cfg = ModelConfig(**{k: v for k, v in raw_cfg.items() if k in known})
     model = TavernBCPolicy(cfg).to(_DEVICE)
     model.load_state_dict(payload["state_dict"])
     model.eval()

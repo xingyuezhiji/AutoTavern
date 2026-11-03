@@ -19,6 +19,7 @@ Usage:
 """
 from __future__ import annotations
 import argparse
+import glob
 import json
 import os
 import sys
@@ -58,55 +59,78 @@ class JsonlDataset(Dataset):
         self.samples: list[dict] = []
         self.weights: list[float] = []
 
+        missing: list[str] = []
         for p in jsonl_paths:
             path = Path(p)
             if not path.exists():
-                print(f"  [WARN] {path} not found, skip")
+                missing.append(str(path))
+                print(f"  [WARN] {path} not found, skip", flush=True)
                 continue
-            print(f"  Loading {path} ...")
+            print(f"  Loading {path} ...", flush=True)
             t0 = time.time()
             loaded = 0
+            bad_json = 0
+            bad_dim = 0
+            illegal_action = 0
             with open(path, "r") as f:
                 for line in tqdm(f, desc=f"  {path.name}", unit="line"):
                     if max_samples > 0 and loaded >= max_samples:
                         break
                     try:
                         entry = json.loads(line.strip())
+                    except Exception:
+                        bad_json += 1
+                        continue
+                    try:
                         feats = np.array(entry.get("features", []), dtype=np.float32)
                         cards = np.array(entry.get("cards", []), dtype=np.int32)
                         action = int(entry.get("action", 0))
                         mask = np.array(entry.get("action_mask", []), dtype=np.uint8).astype(bool)
                         placement = int(entry.get("placement", 8))
-
-                        if (feats.shape[0] != FEATURE_DIM or cards.shape[0] != CARD_DIM
-                                or mask.shape[0] != ACTION_DIM or action >= ACTION_DIM):
-                            continue
-                        if not mask[action]:
-                            continue  # 标签动作非法则跳过
-
-                        self.samples.append({
-                            "features": feats,
-                            "cards": cards,
-                            "mask": mask,
-                            "action": action,
-                            "placement": placement,
-                        })
-                        # 权重: 排名越靠前权重越大（吃鸡样本更值钱）
-                        # placement 1=吃鸡, 8=老八
-                        if placement <= 4:
-                            w = 2.0
-                        elif placement <= 6:
-                            w = 1.0
-                        else:
-                            w = 0.5
-                        self.weights.append(w)
-                        loaded += 1
                     except Exception:
+                        bad_json += 1
                         continue
-            print(f"  -> {loaded} valid samples in {time.time()-t0:.1f}s")
+
+                    if (feats.shape[0] != FEATURE_DIM or cards.shape[0] != CARD_DIM
+                            or mask.shape[0] != ACTION_DIM or action >= ACTION_DIM):
+                        bad_dim += 1
+                        continue
+                    if not mask[action]:
+                        illegal_action += 1
+                        continue  # 标签动作非法则跳过
+
+                    self.samples.append({
+                        "features": feats,
+                        "cards": cards,
+                        "mask": mask,
+                        "action": action,
+                        "placement": placement,
+                    })
+                    # 权重: 排名越靠前权重越大（吃鸡样本更值钱）
+                    # placement 1=吃鸡, 8=老八
+                    if placement <= 4:
+                        w = 2.0
+                    elif placement <= 6:
+                        w = 1.0
+                    else:
+                        w = 0.5
+                    self.weights.append(w)
+                    loaded += 1
+            print(f"  -> {loaded} valid samples in {time.time()-t0:.1f}s "
+                  f"(skipped: bad_json={bad_json}, bad_dim={bad_dim}, "
+                  f"illegal_action={illegal_action})", flush=True)
 
         if not self.samples:
-            raise RuntimeError("No valid samples loaded!")
+            detail = []
+            if missing:
+                detail.append(f"files not found: {missing}")
+            if not jsonl_paths:
+                detail.append("no --data path given")
+            detail.append(
+                f"expected per line: features[{FEATURE_DIM}], cards[{CARD_DIM}], "
+                f"action_mask[{ACTION_DIM}], action, placement"
+            )
+            raise RuntimeError("No valid samples loaded! " + "; ".join(detail))
 
         self._w_arr = np.array(self.weights, dtype=np.float64)
         print(f"✅ Total: {len(self.samples)} samples, "
@@ -148,10 +172,59 @@ def masked_cross_entropy(logits: torch.Tensor, action: torch.Tensor,
     return nll.sum() / (valid.sum() + 1e-8)
 
 
+def expand_data_paths(raw_paths: list[str]) -> list[str]:
+    """把目录/glob 展开成 jsonl 文件列表；找不到时保留原样以便报错。"""
+    out: list[str] = []
+    for raw in raw_paths:
+        p = os.path.expanduser(str(raw))
+        if any(ch in p for ch in "*?["):
+            matches = sorted(glob.glob(p, recursive=True))
+            out.extend(matches or [p])
+            continue
+        path = Path(p)
+        if path.is_dir():
+            found = sorted(str(x) for x in path.rglob("*.jsonl"))
+            out.extend(found or [p])
+            continue
+        out.append(p)
+    # 去重但保持顺序
+    seen: set[str] = set()
+    unique: list[str] = []
+    for item in out:
+        if item not in seen:
+            seen.add(item)
+            unique.append(item)
+    return unique
+
+
+def normalize_device(requested: str | None) -> str:
+    if requested:
+        name = requested.strip().lower()
+        name = {"metax": "cuda", "gpu": "cuda", "c500": "cuda", "dcu": "cuda"}.get(name, name)
+    else:
+        name = "cuda" if torch.cuda.is_available() else (
+            "mps" if torch.backends.mps.is_available() else "cpu")
+    if name == "cuda" and not torch.cuda.is_available():
+        print("[WARN] cuda 不可用，回退 cpu", flush=True)
+        name = "cpu"
+    if name == "mps" and not (hasattr(torch.backends, "mps") and torch.backends.mps.is_available()):
+        print("[WARN] mps 不可用，回退 cpu", flush=True)
+        name = "cpu"
+    return name
+
+
+def torch_load_compat(path: str, map_location="cpu"):
+    """兼容 torch>=2.6 的 weights_only 默认值变化（老 checkpoint 里可能有非张量对象）。"""
+    try:
+        return torch.load(path, map_location=map_location, weights_only=False)
+    except TypeError:
+        return torch.load(path, map_location=map_location)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", nargs="+", required=True,
-                    help="一个或多个 jsonl 文件路径（selfplay 输出）")
+                    help="一个或多个 jsonl 文件路径（也接受目录或 glob）")
     ap.add_argument("--checkpoint", type=str, default=None,
                     help="热启动 checkpoint；不指定则从头训")
     ap.add_argument("--output", type=str, default="./models/bc_il")
@@ -170,13 +243,13 @@ def main():
     out_dir.mkdir(parents=True, exist_ok=True)
     writer = SummaryWriter(out_dir / "tb_logs")
 
-    device = args.device or ("cuda" if torch.cuda.is_available()
-                             else "mps" if torch.backends.mps.is_available()
-                             else "cpu")
-    print(f"Device: {device}")
+    device = normalize_device(args.device)
+    print(f"Device: {device}", flush=True)
 
     # --- Dataset ---
-    dataset = JsonlDataset(args.data, args.max_samples)
+    data_paths = expand_data_paths(args.data)
+    print(f"Data files ({len(data_paths)}): {data_paths}", flush=True)
+    dataset = JsonlDataset(data_paths, args.max_samples)
 
     n_val = max(1, int(len(dataset) * args.val_split))
     n_train = len(dataset) - n_val
@@ -205,10 +278,10 @@ def main():
     if args.checkpoint:
         os.environ["TAVERN_BC_CHECKPOINT"] = args.checkpoint
         # 先读 checkpoint 的 model_config，确保保存时结构一致
-        raw = torch.load(args.checkpoint, map_location="cpu")
+        raw = torch_load_compat(args.checkpoint)
         saved_cfg_dict = raw.get("model_config")
         model = _load_model()  # eval mode; we'll set train() below
-        print(f"Loaded checkpoint: {args.checkpoint}")
+        print(f"Loaded checkpoint: {args.checkpoint}", flush=True)
     else:
         from tavern_bc_runtime import TavernBCPolicy, ModelConfig
         cfg = ModelConfig()
@@ -221,8 +294,6 @@ def main():
     print(f"Model: {n_params/1e6:.2f}M params")
 
     optimizer = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=1e-5)
-    use_scaler = (device == "cuda")
-    scaler = torch.cuda.amp.GradScaler(enabled=use_scaler) if hasattr(torch, "cuda") else None
 
     # 算样本权重 tensor
     train_sample_weights = None
