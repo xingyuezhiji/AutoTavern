@@ -31,7 +31,13 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 from torch.utils.data import Dataset, DataLoader, WeightedRandomSampler
-from tqdm import tqdm
+
+# tqdm 可选依赖；精简镜像里没有就直接顺序迭代
+try:
+    from tqdm import tqdm
+except ImportError:
+    def tqdm(iterable, **kwargs):
+        return iterable
 
 # tensorboard 可选依赖；没有就用空实现
 try:
