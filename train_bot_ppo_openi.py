@@ -51,8 +51,13 @@ DEFAULTS.update({
     "board-coef": "0.3",
     "stray-coef": "0.1",
     "target-top4": "0.5",
-    "lr": "1e-5",
-    "ppo-epochs": "3",
+    "lr": "6e-6",
+    "ppo-epochs": "2",
+    # 20261105: round 1-16 showed the policy drifting away from the r40 warm
+    # start (top4 0.94 -> 0.44, loss spikes to 0.42). The default init-kl 0.02
+    # was too weak; the paper's 0.1 anchor plus a lower lr keeps the strong
+    # initialization while still learning.
+    "init-kl": "0.1",
     "snapshot-every": "50",
     "max-snapshots": "4",
     "threads": "16",
