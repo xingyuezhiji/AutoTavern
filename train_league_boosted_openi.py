@@ -17,21 +17,17 @@ sys.path.insert(0, '.')
 from train_league_board_metax import main as original_main, DEFAULTS
 
 DEFAULTS.update({
-    "run-name": "ladder_12k_r500_20261104c",
+    "run-name": "ladder_12k_g32_r300_20261104d",
     "seed": "20261104",
     "device": "metax",
-    "rounds": "500",
-    "games": "64",
+    "rounds": "300",
+    "games": "32",
     "fixed-ladder-band": "1",
     "core-coef": "3.5",
     "first-bonus": "4.5",
     "core-turn-bonus-coef": "0.7",
     "ladder-coef": "1.5",
-    # 0.55 is reachable in the mixed eval pool; the closed loop then keeps the
-    # library near the learner's level instead of pegging it at max.
     "target-top4": "0.55",
-    # 12k library: real players at 12000 rating, stronger than the 10k pool.
-    # Difficulty starts at 0.75 and ramps up to 1.2 (vs 10k's 0.8->1.1).
     "library": "real_games/opponent_library_12k.jsonl",
     "library-difficulty": "0.75",
     "library-difficulty-min": "0.7",
