@@ -36,7 +36,7 @@ DEFAULTS.update({
     "mix": "bot:0.85,guided:0.15",
     "eval-mix": "bot:0.9,guided:0.1",
     "eval-every": "25",
-    "eval-games": "32",
+    "eval-games": "64",
     # Bot-only: no library means no board injection and no library rebuild.
     "library": "",
     "library-min-mix": "0",
