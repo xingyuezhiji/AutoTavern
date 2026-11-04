@@ -397,7 +397,7 @@ def guide_shapings(game, seat, mask, logits, ctx):
             tags["guide_T6_after_trinket_upgrade"] = True
 
     # ===== T7 (turn 6): 先稳战力，不急升五 =====
-    # 只有血量健康且场上已有一定战力（6 随从 + 总身材 40+）才升五，否则 T8 再升
+    # 只有血量健康且场上已有一定战力（6 随从 + 总身材 60+）才升五，否则 T8 再升
     if turn == 6 and tier < 5:
         if low_hp:
             up(-3.5)
@@ -408,8 +408,8 @@ def guide_shapings(game, seat, mask, logits, ctx):
         else:
             board = me.get("board") or []
             total_stats = sum(c.get("atk", 0) + c.get("hp", 0) for c in board)
-            if len(board) >= 6 and total_stats >= 40:
-                up(1.0)
+            if len(board) >= 6 and total_stats >= 60:
+                up(1.5)
                 tags["guide_T7_push_t5_strong"] = True
             else:
                 up(-1.0)
@@ -631,8 +631,8 @@ def article_shaping(view, turn, mask, logits):
                 l[ACT_UPGRADE] -= 3.5
             elif mid_hp_warn:
                 l[ACT_UPGRADE] -= 2.0
-            elif len(board) >= 6 and total_stats >= 40:
-                l[ACT_UPGRADE] += 1.0
+            elif len(board) >= 6 and total_stats >= 60:
+                l[ACT_UPGRADE] += 1.5
             else:
                 l[ACT_UPGRADE] -= 1.0
         if turn == 7 and tier < 5:
