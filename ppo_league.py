@@ -68,6 +68,11 @@ from league_guide import (GuideContext, article_shaping, core_cids,  # noqa: E40
                           guide_shapings, hsreplay_composition, lineup_guide)
 from tavern_bc_runtime import ModelConfig, TavernBCPolicy  # noqa: E402
 
+try:
+    from meta_reward import total_bonus as _meta_total_bonus
+except Exception:  # pragma: no cover - meta files are optional
+    _meta_total_bonus = None
+
 FEATURE_DIM = 4017
 CARD_DIM = 447
 ACTION_DIM = 245
@@ -202,6 +207,28 @@ def board_profile(game, seat, rules: BoardRules):
     # terminal ladder term only sees comp-aligned stats; the per-turn tempo
     # shaping still tracks the whole board.
     ladder = (min(aligned_total / target, 2.0) / 2.0) if target else 0.0
+    meta = {"hero": 0.0, "trinket": 0.0, "minion": 0.0, "comp": 0.0, "total": 0.0}
+    if _meta_total_bonus is not None:
+        me = view.get("me") or {}
+        def _name(value):
+            if isinstance(value, dict):
+                return value.get("name_zh") or value.get("name")
+            return value
+        trinkets = me.get("trinkets") or []
+        trinket_name = None
+        trinket_tier = "高级"
+        if trinkets:
+            first = trinkets[0]
+            if isinstance(first, dict):
+                trinket_name = first.get("name_zh") or first.get("name")
+                # bgbuddy uses 高级/次级 tier labels; the gym does not expose it yet,
+                # so default to 高级 for the shaping lookup.
+        meta = _meta_total_bonus(
+            board,
+            hero_name_zh=_name(me.get("hero_name_zh") or me.get("hero")),
+            trinket_name_zh=trinket_name,
+            trinket_tier=trinket_tier,
+        )
     return {
         "comp": comp, "minions": len(stats), "sum_stats": total,
         "aligned_sum_stats": aligned_total,
@@ -215,6 +242,11 @@ def board_profile(game, seat, rules: BoardRules):
         "ladder_score": round(ladder, 4),
         "guide_comp": guide["comp"], "comp_score": guide["comp_score"],
         "position_score": guide["position_score"],
+        "meta_total": round(meta["total"], 4),
+        "meta_hero": round(meta["hero"], 4),
+        "meta_trinket": round(meta["trinket"], 4),
+        "meta_minion": round(meta["minion"], 4),
+        "meta_comp": round(meta["comp"], 4),
         **hsreplay,
     }
 
@@ -739,8 +771,10 @@ def ppo_update(learner, critic, optimizer, rows, placements, profiles, args, ref
         core_bonus = args.core_coef * profile["hsreplay_core_score"]
         board_bonus = (args.board_coef * profile["aligned_score"]
                        + getattr(args, "stray_coef", 0.25) * profile["stray_score"])
+        meta_bonus = getattr(args, "meta_coef", 0.0) * profile["meta_total"]
         terminal = (placement_reward(place, args.top4_bonus, args.first_bonus)
-                    + board_bonus + guide_bonus + ladder_bonus + core_bonus)
+                    + board_bonus + guide_bonus + ladder_bonus + core_bonus
+                    + meta_bonus)
         # Optional intermediate per-turn shaping reward stored per decision (7th tuple).
         intermediates = [float(step[6]) if len(step) > 6 else 0.0 for step in episode]
         shaping_total = float(sum(intermediates))
@@ -776,6 +810,8 @@ def ppo_update(learner, critic, optimizer, rows, placements, profiles, args, ref
     device = next(learner.parameters()).device
     losses, kls = [], []
     steps = 0
+    skipped = 0
+    consecutive_skips = 0
     stopped = False
     for _ in range(args.ppo_epochs):
         order = np.random.permutation(len(flat))
@@ -786,7 +822,22 @@ def ppo_update(learner, critic, optimizer, rows, placements, profiles, args, ref
                 return torch.from_numpy(a).to(device)
 
             f, c, m = t(feat[idx]), t(cards[idx]), t(masks[idx])
-            dist = torch.distributions.Categorical(logits=learner(f, c).masked_fill(~m, -1e9))
+            # Skip a batch whose forward pass is non-finite instead of killing
+            # the whole run: the MetaX backend occasionally returns inf/NaN for
+            # one batch (see debug-metax-native-segfault.md); a crash here
+            # wasted a 500-round task in 922572.
+            logits = learner(f, c)
+            if not torch.isfinite(logits).all():
+                skipped += 1
+                consecutive_skips += 1
+                print(f"[ppo] non-finite logits, skipping batch (skipped={skipped})",
+                      flush=True)
+                optimizer.zero_grad(set_to_none=True)
+                if consecutive_skips > 100:
+                    raise RuntimeError("non-finite logits on 100 consecutive batches")
+                continue
+            consecutive_skips = 0
+            dist = torch.distributions.Categorical(logits=logits.masked_fill(~m, -1e9))
             lp = dist.log_prob(t(actions[idx]))
             delta = lp - t(old_logp[idx])
             ratio = delta.exp()
@@ -801,7 +852,15 @@ def ppo_update(learner, critic, optimizer, rows, placements, profiles, args, ref
                         logits=ref_model(f, c).masked_fill(~m, -1e9))
                 loss = loss + args.init_kl * (torch.distributions.kl_divergence(ref_dist, dist) * w).mean()
             if not torch.isfinite(loss):
-                raise RuntimeError("non-finite PPO loss")
+                skipped += 1
+                consecutive_skips += 1
+                print(f"[ppo] non-finite loss, skipping batch (skipped={skipped})",
+                      flush=True)
+                optimizer.zero_grad(set_to_none=True)
+                if consecutive_skips > 100:
+                    raise RuntimeError("non-finite loss on 100 consecutive batches")
+                continue
+            consecutive_skips = 0
             kl = float(((ratio - 1) - delta).mean().detach().cpu())
             if kl > args.kl_stop:
                 stopped = True
@@ -820,6 +879,7 @@ def ppo_update(learner, critic, optimizer, rows, placements, profiles, args, ref
         "loss": float(np.mean(losses)) if losses else None,
         "kl": float(np.mean(kls)) if kls else None,
         "optimizer_steps": steps,
+        "skipped_batches": skipped,
         "kl_stopped": stopped,
         "mean_reward": float(np.mean(episode_rewards)),
         "mean_placement_reward": float(np.mean([placement_reward(p, args.top4_bonus, args.first_bonus)
@@ -1269,6 +1329,9 @@ def add_train_args(parser):
                         help="STRATEGY_GUIDE comp/position bonus weight (0 disables it)")
     parser.add_argument("--core-coef", type=float, default=0.0,
                         help="terminal reward for assembling a HSReplay published core")
+    parser.add_argument("--meta-coef", type=float, default=0.0,
+                        help="terminal reward weight for bgbuddy hero/trinket/minion/comp "
+                             "shaping (0 = off); magnitude <= 0.3")
     parser.add_argument("--ladder-coef", type=float, default=1.0,
                         help="weight of the turn-aware ladder-size bonus "
                              "(tracks the 10k+ human median final-board size)")
