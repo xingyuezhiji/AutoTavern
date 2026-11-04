@@ -33,7 +33,7 @@ DEFAULTS.update({
     "compress": "0",
     "rounds": "200",
     "games": "16",
-    "mix": "bot:1.0",
+    "mix": "bot:0.85,guided:0.15",
     "eval-mix": "bot:1.0",
     "eval-every": "25",
     "eval-games": "32",
