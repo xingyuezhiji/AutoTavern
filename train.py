@@ -144,6 +144,15 @@ def install_environment() -> None:
                 print(f"Prebuilt simulator verified source_hash={fingerprint}; "
                       "vendor Torch/NumPy preserved", flush=True)
                 return
+            if os.environ.get("TAVERN_ACCEPT_STALE_SIM") == "1":
+                # A full Rust rebuild spends 20+ minutes downloading a toolchain
+                # inside the OpenI job. The prebuilt wheel only lacks the new
+                # 37.0.2 cards, while every card used by the 12k ladder library
+                # is present, so an explicit opt-in keeps the installed wheel.
+                print(f"WARNING: prebuilt simulator source_hash={fingerprint} predates "
+                      f"repo {repo_fingerprint}; TAVERN_ACCEPT_STALE_SIM=1 keeps it. "
+                      "The new 37.0.2 cards are unavailable in this engine.", flush=True)
+                return
             print(f"prebuilt simulator source_hash={fingerprint} does not match repo "
                   f"source_hash={repo_fingerprint}; building from source", flush=True)
         else:

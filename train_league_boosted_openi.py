@@ -20,8 +20,13 @@ Tavern Arena league training entry (OpenI).
 - rounds 500 x games 64 for ~4x the decisions of the previous run
 - lr 1e-5, eval every 20 rounds to cut eval overhead
 """
+import os
 import sys
 sys.path.insert(0, '.')
+# The 37.0.2 rebuild needs a full Rust toolchain download inside the job (20+
+# minutes on this image). The pinned prebuilt wheel covers every card in the
+# 12k ladder library, so this run keeps it; drop this line to force a rebuild.
+os.environ.setdefault("TAVERN_ACCEPT_STALE_SIM", "1")
 from train_league_board_metax import main as original_main, DEFAULTS
 
 DEFAULTS.update({
