@@ -45,6 +45,7 @@ DEFAULTS.update({
     "hp-guard-coef": "0.5",
     "core-coef": "3.5",
     "first-bonus": "4.5",
+    "second-bonus": "1.0",
     "core-turn-bonus-coef": "0.7",
     "ladder-coef": "1.0",
     "board-coef": "0.3",

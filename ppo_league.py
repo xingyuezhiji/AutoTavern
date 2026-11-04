@@ -12,7 +12,8 @@ Opponent weights inside a category use PFSP (harder opponents get sampled more);
 --target-top4 adds a closed loop that shifts the easy/hard mixture.
 
 Terminal reward is placement plus a composition-first board bonus:
-  reward = (4.5-place)/3.5 + first_bonus*(place==1) + top4_bonus*(place<=4)
+  reward = (4.5-place)/3.5 + first_bonus*(place==1) + second_bonus*(place==2)
+         + top4_bonus*(place<=4)
          + board_coef * aligned_score + stray_coef * stray_score
          + core_coef * hsreplay_core_score
          + guide_coef * (0.6*comp_score + 0.4*position_score)
@@ -107,10 +108,11 @@ def decode_obs(raw_obs, raw_mask):
     return features, cards, limit_action_mask(features, mask)
 
 
-def placement_reward(place, top4_bonus=0.0, first_bonus=0.5):
+def placement_reward(place, top4_bonus=0.0, first_bonus=0.5, second_bonus=0.0):
     if not 1 <= place <= NUM_SEATS:
         raise ValueError(f"invalid placement {place}")
     return ((4.5 - place) / 3.5 + first_bonus * (place == 1)
+            + second_bonus * (place == 2)
             + top4_bonus * (place <= 4))
 
 
@@ -817,7 +819,8 @@ def ppo_update(learner, critic, optimizer, rows, placements, profiles, args, ref
         board_bonus = (args.board_coef * profile["aligned_score"]
                        + getattr(args, "stray_coef", 0.25) * profile["stray_score"])
         meta_bonus = getattr(args, "meta_coef", 0.0) * profile["meta_total"]
-        terminal = (placement_reward(place, args.top4_bonus, args.first_bonus)
+        terminal = (placement_reward(place, args.top4_bonus, args.first_bonus,
+                                     args.second_bonus)
                     + board_bonus + guide_bonus + ladder_bonus + core_bonus
                     + meta_bonus)
         # Optional intermediate per-turn shaping reward stored per decision (7th tuple).
@@ -927,8 +930,9 @@ def ppo_update(learner, critic, optimizer, rows, placements, profiles, args, ref
         "skipped_batches": skipped,
         "kl_stopped": stopped,
         "mean_reward": float(np.mean(episode_rewards)),
-        "mean_placement_reward": float(np.mean([placement_reward(p, args.top4_bonus, args.first_bonus)
-                                                for p in placements])),
+        "mean_placement_reward": float(np.mean(
+            [placement_reward(p, args.top4_bonus, args.first_bonus, args.second_bonus)
+             for p in placements])),
         "mean_board_bonus": float(np.mean(
             [args.board_coef * pr["aligned_score"]
              + getattr(args, "stray_coef", 0.25) * pr["stray_score"]
@@ -1344,6 +1348,8 @@ def add_common(parser):
                         help="pay for reaching tier 4 by turn 7 and tier 5 by turn 9 alive")
     parser.add_argument("--first-bonus", type=float, default=0.5,
                         help="additional terminal reward for first place")
+    parser.add_argument("--second-bonus", type=float, default=0.0,
+                        help="additional terminal reward for second place")
     parser.add_argument("--no-guided-opponent", action="store_true")
     parser.add_argument("--pool-snapshots", default="")
     parser.add_argument("--pool-manifest", default=None)

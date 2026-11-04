@@ -73,7 +73,8 @@ FLAGS = {"resume", "fixed-ladder-band"}
 WARM_START_NAMES = ("tavern_bc_policy.pt", "tavern_league_board_best.pt",
                     "tavern_ppo_final.pt", "best.pt")
 TRAINER_FLAGS = {
-    "checkpoint", "seed", "top4-bonus", "first-bonus", "no-guided-opponent", "pool-snapshots",
+    "checkpoint", "seed", "top4-bonus", "first-bonus", "second-bonus",
+    "no-guided-opponent", "pool-snapshots",
     "stat-500", "stat-1000", "beetle-min", "poison-min",
     "resume", "rounds", "games", "mix", "eval-mix",
     "eval-games", "eval-every", "eval-seed", "early-stop-rounds", "target-top4", "snapshot-every",
