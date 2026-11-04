@@ -78,6 +78,12 @@ CARD_DIM = 447
 ACTION_DIM = 245
 NUM_SEATS = 8
 GAME_GUARD = 50000
+# 血量健康线：作为"升本 / 中期运营"奖励的开关阈值。
+ECON_MIN_HEALTH = 25
+# 中期血线守护：6-13 回合血量低于安全线时按缺口扣分，抑制卖血冲本。
+HP_GUARD_SAFE = 25
+HP_GUARD_FROM = 6
+HP_GUARD_TO = 13
 POISON_KEYWORDS = {"VENOMOUS", "POISONOUS"}
 _BEETLE_NAMES = {"Beetle", "甲虫"}
 
@@ -292,9 +298,12 @@ def load_policy_from_payload(payload, device="cpu"):
 
 
 def save_policy(path, model, base_payload, extra):
+    model_config = dict(base_payload["model_config"])
+    # 把输入是否压缩写进权重，线上 runtime 据此选择一致的预处理。
+    model_config["input_compression"] = bool(getattr(model.cfg, "input_compression", False))
     torch.save({
         "model_type": base_payload.get("model_type", "TavernBCPolicy"),
-        "model_config": base_payload["model_config"],
+        "model_config": model_config,
         "state_dict": {k: v.detach().cpu() for k, v in model.state_dict().items()},
         "ruleset_id": base_payload.get("ruleset_id"),
         "catalog_sha256": base_payload.get("catalog_sha256"),
@@ -574,10 +583,19 @@ def commitment_shaping(view, turn, state, commit_coef, switch_penalty, econ_bonu
     tier = int(me.get("tier") or 0)
     health = int(me.get("health") or 0)
     if econ_bonus:
-        if turn == 7 and tier >= 4 and health > 0:
+        # 血线约束：升本检查点只在血量健康时才付钱。此前 turn 7/9 无论剩多少血
+        # 都付 econ_bonus，等于直接奖励"卖血冲本"，与复盘里中期血线崩溃一致。
+        healthy = health >= ECON_MIN_HEALTH
+        if turn == 7 and tier >= 4 and healthy:
             bonus += econ_bonus
-        if turn == 9 and tier >= 5 and health > 0:
+        if turn == 9 and tier >= 5 and healthy:
             bonus += econ_bonus
+        # 血量告急还硬冲 5/6 本，直接倒扣。
+        if 7 <= turn <= 10 and tier >= 5 and health < ECON_MIN_HEALTH:
+            bonus -= econ_bonus
+        # 8-10 回合冲六本属于典型的高风险打法，轻微惩罚。
+        if turn <= 10 and tier >= 6:
+            bonus -= 0.5 * econ_bonus
     return bonus
 
 
@@ -589,10 +607,22 @@ def _average_strength(seen):
     return {turn: sum(values) / len(values) for turn, values in sorted(buckets.items())}
 
 
+def _turn_curve(seen_strength, seen_health):
+    """逐回合的随从总身材与血量均值，用于复盘中期血线/成长曲线。"""
+    buckets = defaultdict(lambda: {"health": [], "board": []})
+    for key, total in seen_strength.items():
+        turn = int(key[1])
+        buckets[turn]["board"].append(float(total))
+        buckets[turn]["health"].append(float(seen_health.get(key, 0)))
+    return {turn: {"health": round(sum(v["health"]) / len(v["health"]), 1),
+                   "board": round(sum(v["board"]) / len(v["board"]), 1)}
+            for turn, v in sorted(buckets.items())}
+
+
 def rollout(learner, critic, pool, games, seed, device, *, stochastic, mix, rules,
             record=True, fixed_lineups=None, library_split="train",
             strength=None, difficulty=1.0, synth_board=True, turn_bonus_coef=0.0,
-            core_turn_bonus_coef=0.0,
+            core_turn_bonus_coef=0.0, hp_guard_coef=0.0,
             quantile_lo=0.10, quantile_hi=0.95, commit_args=None):
     active = [taverngym.Game(seed + i) for i in range(games)]
     learner_seats = [i % NUM_SEATS for i in range(games)]
@@ -608,6 +638,7 @@ def rollout(learner, critic, pool, games, seed, device, *, stochastic, mix, rule
     guards = [0] * games
     synced = {}
     seen_strength = {}
+    seen_health = {}
     commit_coef = float(getattr(commit_args, "commit_coef", 0.0)) if commit_args else 0.0
     switch_penalty = float(getattr(commit_args, "switch_penalty", 0.0)) if commit_args else 0.0
     econ_bonus = float(getattr(commit_args, "econ_bonus", 0.0)) if commit_args else 0.0
@@ -702,11 +733,21 @@ def rollout(learner, critic, pool, games, seed, device, *, stochastic, mix, rule
         for j, i in enumerate(pending):
             turn_now = int(active[i].turn)
             view = None
-            if (i, turn_now) not in seen_strength:
+            hp_penalty = 0.0
+            new_turn = (i, turn_now) not in seen_strength
+            if new_turn:
                 view = json.loads(active[i].player_view(learner_seats[i]))
-                board = ((view or {}).get("me") or {}).get("board") or []
+                me = (view or {}).get("me") or {}
+                board = me.get("board") or []
+                health = int(me.get("health") or 0)
                 seen_strength[(i, turn_now)] = sum(
                     int(m.get("atk") or 0) + int(m.get("hp") or 0) for m in board)
+                seen_health[(i, turn_now)] = health
+                # 每个回合只记一次：血量低于健康线的缺口直接扣分，惩罚导致中期
+                # 掉血的决策（含卖血冲本），而不是只看终局排名。
+                if hp_guard_coef > 0 and HP_GUARD_FROM <= turn_now <= HP_GUARD_TO:
+                    hp_penalty = -hp_guard_coef * max(
+                        0.0, (HP_GUARD_SAFE - health) / float(HP_GUARD_SAFE))
             a = int(action[j])
             if not observations[j][2][a]:
                 raise RuntimeError("learner illegal action")
@@ -715,12 +756,12 @@ def rollout(learner, critic, pool, games, seed, device, *, stochastic, mix, rule
                 # for each decision on this turn equal to turn_bonus_coef * ladder_score
                 # of its current board, so PPO is nudged toward the ladder median
                 # curve on every turn, not only at game end.
-                intermediate = 0.0
+                intermediate = hp_penalty
                 if turn_bonus_coef > 0:
                     target = LADDER_TARGET_TOTAL.get(turn_now)
                     total = seen_strength[(i, turn_now)]
                     if target:
-                        intermediate = turn_bonus_coef * (min(total / target, 2.0) / 2.0)
+                        intermediate += turn_bonus_coef * (min(total / target, 2.0) / 2.0)
                 # Reward newly assembled published composition cores once.  The
                 # max-potential cache makes this robust to several decisions in
                 # one turn and prevents farming reward by selling/rebuying the
@@ -733,7 +774,10 @@ def rollout(learner, critic, pool, games, seed, device, *, stochastic, mix, rule
                     delta = max(0.0, current - best_core_progress[i])
                     best_core_progress[i] = max(best_core_progress[i], current)
                     intermediate += core_turn_bonus_coef * delta
-                if commit_coef > 0 or econ_bonus > 0:
+                # 阵容选择/升本检查点只在每回合第一个决策结算一次。此前对每个
+                # 决策都结算，相当于把 econ-bonus 放大了几十倍，把"尽早升本"
+                # 变成了唯一的最优动作（中期血线崩盘的直接原因）。
+                if (commit_coef > 0 or econ_bonus > 0) and new_turn:
                     if view is None:
                         view = json.loads(active[i].player_view(learner_seats[i]))
                     intermediate += commitment_shaping(
@@ -753,6 +797,7 @@ def rollout(learner, critic, pool, games, seed, device, *, stochastic, mix, rule
         "lineups": [[o.name for o in lineup] for lineup in lineups],
         "decisions": sum(len(r) for r in rows),
         "learner_strength": _average_strength(seen_strength),
+        "learner_curve": _turn_curve(seen_strength, seen_health),
         "peak_hsreplay_core_score": [round(score, 4) for score in best_core_progress],
     }
     return rows, placements, profiles, audit
@@ -932,6 +977,7 @@ def evaluate(learner, critic, pool, games, seed, device, mix, args, rules,
         "first": float((arr == 1).mean()),
         "placements": placements,
         "board": summarize_profiles(profiles),
+        "curve": audit["learner_curve"],
         "lineup_categories": dict(Counter(pool.by_name[name].category
                                           for lineup in audit["lineups"] for name in lineup)),
     }
@@ -1050,6 +1096,10 @@ def cmd_train(args):
     base_payload = payload
     if Path(args.init).is_file():
         base_payload = torch.load(args.init, map_location="cpu", weights_only=False)
+    if int(getattr(args, "compress", 0)):
+        # 输入压缩必须与训练时一致，故由入口显式打开并写入 model_config。
+        learner.cfg.input_compression = True
+        print("[league] symmetric-log input compression enabled", flush=True)
     snapshots = ([p.strip() for p in args.pool_snapshots.split(",") if p.strip()]
                  if args.pool_snapshots else
                  sorted(str(p) for p in (out / "snapshots").glob("snap_*.pt"))[-args.max_snapshots:])
@@ -1098,6 +1148,12 @@ def cmd_train(args):
               f"core={board['avg_hsreplay_core_score']:.3f} "
               f"commit={board['avg_hsreplay_commitment']:.3f} "
               f"comps={board['hsreplay_comps']} ({result['seconds']}s)", flush=True)
+        curve = result.get("curve") or {}
+        late = {t: curve[t] for t in (6, 8, 10, 12, 14) if t in curve}
+        if late:
+            print("[league] eval curve (turn: health/board): "
+                  + " ".join(f"T{t}:{v['health']:.0f}/{v['board']:.0f}"
+                             for t, v in late.items()), flush=True)
         return result
 
     strength = {}
@@ -1137,6 +1193,7 @@ def cmd_train(args):
             synth_board=bool(getattr(args, "synth_board", 1)),
             turn_bonus_coef=float(getattr(args, "turn_bonus_coef", 0.0)),
             core_turn_bonus_coef=float(getattr(args, "core_turn_bonus_coef", 0.0)),
+            hp_guard_coef=float(getattr(args, "hp_guard_coef", 0.0)),
             quantile_lo=q_lo, quantile_hi=q_hi)
         for names, place in zip(audit["lineups"], placements):
             pool.record_episode([pool.by_name[n] for n in names], place)
@@ -1152,6 +1209,7 @@ def cmd_train(args):
             "avg_place": float(arr.mean()), "top4": float((arr <= 4).mean()),
             "first": float((arr == 1).mean()),
             "board": summarize_profiles(profiles),
+            "hp_curve": {t: v["health"] for t, v in (audit.get("learner_curve") or {}).items()},
             "mix": {k: round(v, 4) for k, v in mix.items()},
             "ladder_band": [round(q_lo, 3), round(q_hi, 3)],
             **stats,
@@ -1166,8 +1224,11 @@ def cmd_train(args):
             # the learner's level instead of freezing them at the population median.
             if library is not None:
                 gap = args.target_top4 - float(np.mean(recent))
+                # 方向修正：top4 低于目标说明当前对手过强，difficulty 应该下调，
+                # 让真实天梯席位贴近学习者水平；此前的加号会让弱学习者面对更强
+                # 的对手（922992 就是这样一路把 difficulty 顶到上限、没有胜率梯度）。
                 library_difficulty = float(np.clip(
-                    library_difficulty * (1.0 + 0.08 * float(np.clip(gap, -2, 2))),
+                    library_difficulty * (1.0 - 0.08 * float(np.clip(gap, -2, 2))),
                     args.library_difficulty_min, args.library_difficulty_max))
                 record["library_difficulty"] = round(library_difficulty, 3)
         measured = audit.get("learner_strength") or {}
@@ -1347,6 +1408,10 @@ def add_train_args(parser):
                              "instead of only being graded at game end")
     parser.add_argument("--core-turn-bonus-coef", type=float, default=0.0,
                         help="one-time shaping reward when a published core gains a new piece")
+    parser.add_argument("--hp-guard-coef", type=float, default=0.0,
+                        help="6-13 回合血量低于 25 时按缺口扣分，抑制卖血冲本")
+    parser.add_argument("--compress", type=int, default=0,
+                        help="1 = 对 4017 维输入做对称对数压缩（需配套压缩训练的权重）")
     parser.add_argument("--fixed-ladder-band", action="store_true",
                         help="disable the strength curriculum and always field the full "
                              "p10..p95 ladder spread from round 1")

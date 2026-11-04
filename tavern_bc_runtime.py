@@ -35,6 +35,7 @@ class ModelConfig:
     transformer_dim: int = 384
     transformer_layers: int = 8
     transformer_heads: int = 8
+    input_compression: bool = False
 
 
 class TavernBCPolicy(nn.Module):
@@ -91,7 +92,13 @@ class TavernBCPolicy(nn.Module):
         emb = self.card_emb(cards)
         present = (cards != 0).float().unsqueeze(-1)
         pooled = (emb * present).sum(dim=1) / present.sum(dim=1).clamp_min(1.0)
-        x = self.feature_net(features.float())
+        f = features.float()
+        if self.cfg.input_compression:
+            # 对称对数压缩: sign(x) * ln(1 + |x|)，与论文 §C 一致。
+            # 仅当 checkpoint 的 model_config 显式开启时才生效，避免训练与
+            # 线上推理的输入分布不一致（r40 等旧权重保持不压缩）。
+            f = f.sign() * torch.log1p(f.abs())
+        x = self.feature_net(f)
         logits = self.head(torch.cat([x, pooled], dim=-1))
         if self.cfg.action_identity:
             logits = logits + self.identity_head(x, emb, cards, pooled)

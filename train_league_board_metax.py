@@ -24,7 +24,7 @@ import zipfile
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent
-ENTRY_ONLY = {"run-name", "device", "upload-every", "real-build"}
+ENTRY_ONLY = {"run-name", "device", "upload-every", "real-build", "require-gpu"}
 DEFAULTS = {
     "rounds": "300",
     "games": "32",
@@ -85,6 +85,7 @@ TRAINER_FLAGS = {
     "library-difficulty-min", "library-difficulty-max",
     "synth-board", "turn-bonus-coef", "core-turn-bonus-coef",
     "fixed-ladder-band", "commit-coef", "switch-penalty", "econ-bonus",
+    "hp-guard-coef", "compress",
 }
 # device/threads/init/out/pool-manifest are owned by this entry, never forwarded.
 
@@ -234,6 +235,9 @@ def main():
     # The MetaX template exposes the accelerator as "metax"; torch still calls it
     # cuda, so accept the platform's name without leaking it into torch.device.
     device = {"metax": "cuda", "gpu": "cuda", "c500": "cuda"}.get(str(device).lower(), device)
+    require_gpu = str(params.pop("require-gpu", "0")).lower() not in {"0", "false", "no", "off", ""}
+    if require_gpu and device == "cpu":
+        raise RuntimeError("require-gpu=1 但 device 解析为 cpu；请用 device=metax 提交 GPU 任务")
     os.environ["TAVERN_LEAGUE_DEVICE"] = device
     os.environ["TAVERN_UPLOAD_EVERY"] = str(params.pop("upload-every", "0"))
     if device != "cpu":

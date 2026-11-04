@@ -2,6 +2,14 @@
 """
 Tavern Arena league training entry (OpenI).
 
+20261104e changes vs 20261104d:
+- 血量健康线参与奖励：econ-bonus 只在 health >= 25 时支付，血量告急还硬冲
+  5/6 本倒扣（复盘显示中期血线是最主要掉分点）
+- 新增 hp-guard-coef: 6-13 回合血量低于 25 时按缺口扣分
+- 真实天梯难度的闭环方向修正：top4 低于目标时下调难度，让学习者重新有胜率梯度
+- 每轮/每次评估输出逐回合血量与身材曲线，方便直接看出中期崩盘点
+- require-gpu=1：device 解析为 cpu 时直接报错，避免静默跑 CPU
+
 20261104b changes vs ladder_hp_r150_20261104:
 - device defaults to metax so the C500 GPU is actually used (the previous run
   silently trained on CPU because env vars were placed in CLI args)
@@ -17,11 +25,14 @@ sys.path.insert(0, '.')
 from train_league_board_metax import main as original_main, DEFAULTS
 
 DEFAULTS.update({
-    "run-name": "ladder_12k_g32_r300_20261104d",
+    "run-name": "ladder_hp_g32_r300_20261104e",
     "seed": "20261104",
     "device": "metax",
+    "require-gpu": "1",
+    "compress": "0",
     "rounds": "300",
     "games": "32",
+    "hp-guard-coef": "0.5",
     "fixed-ladder-band": "1",
     "core-coef": "3.5",
     "first-bonus": "4.5",
