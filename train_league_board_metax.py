@@ -76,7 +76,7 @@ TRAINER_FLAGS = {
     "checkpoint", "seed", "top4-bonus", "first-bonus", "no-guided-opponent", "pool-snapshots",
     "stat-500", "stat-1000", "beetle-min", "poison-min",
     "resume", "rounds", "games", "mix", "eval-mix",
-    "eval-games", "eval-every", "eval-seed", "target-top4", "snapshot-every",
+    "eval-games", "eval-every", "eval-seed", "early-stop-rounds", "target-top4", "snapshot-every",
     "library-min-mix",
     "max-snapshots", "ppo-epochs", "batch-size", "lr", "entropy-coef", "gae-lambda",
     "clip", "grad-clip", "kl-stop", "init-kl", "board-coef", "stray-coef",

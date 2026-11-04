@@ -1175,6 +1175,7 @@ def cmd_train(args):
               f"{ {t: round(v) for t, v in strength.items()} }", flush=True)
     baseline = run_eval("baseline")
     best_key = selection_key(baseline)
+    best_round = start_round
     save_policy(out / "initial_eval.pt", learner, base_payload, {"round": start_round, "eval": baseline})
     started = time.time()
 
@@ -1251,9 +1252,16 @@ def cmd_train(args):
             key = selection_key(result)
             if key > best_key:
                 best_key = key
+                best_round = round_no
                 save_policy(out / "best.pt", learner, base_payload,
                             {"round": round_no, "eval": result, "kind": "league_best"})
                 print(f"[league] new best round={round_no}", flush=True)
+            elif args.early_stop_rounds and round_no - best_round >= args.early_stop_rounds:
+                # The learner has stopped paying for itself: no new best for the
+                # whole patience window, so spend the remaining GPU quota nowhere.
+                print(f"[league] early stop at round={round_no}: no new best for "
+                      f"{round_no - best_round} rounds (last best round={best_round})", flush=True)
+                break
         save_policy(out / "last.pt", learner, base_payload, {"round": round_no, "kind": "league_last"})
         torch.save(critic.state_dict(), out / "critic_last.pt")
         metrics["rounds_completed"] = round_no
@@ -1270,7 +1278,8 @@ def cmd_train(args):
 
     final_eval = run_eval("final")
     save_policy(out / "final.pt", learner, base_payload,
-                {"round": args.rounds, "eval": final_eval, "kind": "league_final"})
+                {"round": int(metrics.get("rounds_completed") or 0), "eval": final_eval,
+                 "kind": "league_final"})
     print(json.dumps({"best": best_key, "final": {
         "avg_place": final_eval["avg_place"], "top4": final_eval["top4"],
         "first": final_eval["first"], "board": final_eval["board"]}}, indent=2), flush=True)
@@ -1364,6 +1373,8 @@ def add_train_args(parser):
     parser.add_argument("--eval-mix", default="bot:0.35,end:0.05,bc3m:0.3,guided:0.3")
     parser.add_argument("--eval-games", type=int, default=32)
     parser.add_argument("--eval-every", type=int, default=4)
+    parser.add_argument("--early-stop-rounds", type=int, default=0,
+                        help="stop after this many rounds without a new best; 0 disables")
     parser.add_argument("--eval-seed", type=int, default=500000)
     parser.add_argument("--target-top4", type=float, default=0.0,
                         help="closed-loop mixture target; 0 keeps the mix fixed")
