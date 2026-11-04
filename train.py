@@ -105,26 +105,33 @@ def install_environment() -> None:
     linux_x86 = platform.system() == "Linux" and platform.machine() == "x86_64"
     # The wheel is committed under prebuilt/, so a task that pins its warm start
     # in the repository (and therefore attaches no model) must still take the
-    # prebuilt path instead of bootstrapping a Rust toolchain at runtime.
+    # prebuilt path instead of bootstrapping a Rust toolchain at runtime. A
+    # prebuilt wheel only wins while it was built from this exact checkout; the
+    # 37.0.2 engine update invalidated the old artifact, so a stale wheel falls
+    # through to the source build instead of aborting the whole task.
     if wheel_manifest.exists() and linux_x86:
         manifest = json.loads(wheel_manifest.read_text())
         bundled = REPO_ROOT / "prebuilt" / manifest["filename"]
         matches = [bundled] if bundled.is_file() else []
         if not matches and model_root:
             matches = list(Path(model_root).rglob(manifest["filename"]))
-        if len(matches) != 1 or sha256_file(matches[0]) != manifest["sha256"]:
-            raise RuntimeError("Simulator wheel missing or checksum mismatch")
-        if find_spec("torch") is None or find_spec("numpy") is None:
-            raise RuntimeError("Vendor image must already provide Torch and NumPy")
-        run([sys.executable, "-m", "pip", "install", "--no-deps", str(matches[0])])
-        import taverngym
+        if len(matches) == 1 and sha256_file(matches[0]) == manifest["sha256"]:
+            if find_spec("torch") is None or find_spec("numpy") is None:
+                raise RuntimeError("Vendor image must already provide Torch and NumPy")
+            run([sys.executable, "-m", "pip", "install", "--no-deps", str(matches[0])])
+            import taverngym
 
-        fingerprint = taverngym.build_info()["source_hash"]
-        if fingerprint != manifest["source_hash"] or fingerprint != taverngym.source_hash(REPO_ROOT):
-            raise RuntimeError("Prebuilt simulator source fingerprint mismatch")
-        print(f"Prebuilt simulator verified source_hash={fingerprint}; "
-              "vendor Torch/NumPy preserved", flush=True)
-        return
+            fingerprint = taverngym.build_info()["source_hash"]
+            repo_fingerprint = taverngym.source_hash(REPO_ROOT)
+            if fingerprint == manifest["source_hash"] and fingerprint == repo_fingerprint:
+                print(f"Prebuilt simulator verified source_hash={fingerprint}; "
+                      "vendor Torch/NumPy preserved", flush=True)
+                return
+            print(f"prebuilt simulator source_hash={fingerprint} does not match repo "
+                  f"source_hash={repo_fingerprint}; building from source", flush=True)
+        else:
+            print("prebuilt simulator wheel missing or checksum mismatch; "
+                  "building from source", flush=True)
     # Avoid maturin's implicit Rust bootstrap over a slow overseas connection.
     os.environ.setdefault("RUSTUP_DIST_SERVER", "https://rsproxy.cn")
     os.environ.setdefault("RUSTUP_UPDATE_ROOT", "https://rsproxy.cn/rustup")
