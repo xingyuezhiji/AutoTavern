@@ -68,6 +68,23 @@ def sha256_file(path: Path) -> str:
     return h.hexdigest()
 
 
+def default_rust_mirrors() -> list[tuple[str, str]]:
+    """Rust distribution mirrors as (dist_server, update_root) pairs.
+
+    An explicit RUSTUP_DIST_SERVER wins; otherwise try the domestic mirrors in
+    order, since a single one can truncate the rustc component download.
+    """
+    override = os.environ.get("RUSTUP_DIST_SERVER")
+    if override:
+        return [(override, os.environ.get("RUSTUP_UPDATE_ROOT") or f"{override}/rustup")]
+    return [
+        ("https://rsproxy.cn", "https://rsproxy.cn/rustup"),
+        ("https://mirrors.tuna.tsinghua.edu.cn/rustup",
+         "https://mirrors.tuna.tsinghua.edu.cn/rustup/rustup"),
+        ("https://static.rust-lang.org", "https://static.rust-lang.org/rustup"),
+    ]
+
+
 def ensure_observe2_patch() -> None:
     """Apply the arena public patch if this checkout is still the base release."""
     patched_marker = REPO_ROOT / "crates" / "taverngym" / "src" / "obs2.rs"
@@ -133,11 +150,14 @@ def install_environment() -> None:
             print("prebuilt simulator wheel missing or checksum mismatch; "
                   "building from source", flush=True)
     # Avoid maturin's implicit Rust bootstrap over a slow overseas connection.
-    os.environ.setdefault("RUSTUP_DIST_SERVER", "https://rsproxy.cn")
-    os.environ.setdefault("RUSTUP_UPDATE_ROOT", "https://rsproxy.cn/rustup")
-    os.environ.setdefault("RUSTUP_TOOLCHAIN", "1.98.1")
+    # rsproxy.cn intermittently truncates a large component download; when it
+    # does, rustup keeps the partial file and needs a rerun. Rotate through the
+    # mirrors and allow one resume attempt per mirror instead of failing the
+    # whole task on a single transport hiccup.
+    mirrors = default_rust_mirrors()
     cargo_home = Path(os.environ.get("CARGO_HOME", Path.home() / ".cargo"))
     os.environ["PATH"] = str(cargo_home / "bin") + os.pathsep + os.environ["PATH"]
+    rustup_toolchain = os.environ.setdefault("RUSTUP_TOOLCHAIN", "1.98.1")
     if shutil.which("rustup") is None:
         # Minimal BI-V100 images have neither curl nor wget. Download the
         # standalone installer with Python rather than the shell bootstrap.
@@ -146,28 +166,46 @@ def install_environment() -> None:
             raise RuntimeError("automatic Rust installation requires Linux x86_64/aarch64")
         # rustup selects installer/proxy mode from its executable filename.
         installer = Path("/tmp/rustup-init")
-        url = f"https://rsproxy.cn/rustup/dist/{architecture}-unknown-linux-gnu/rustup-init"
-        for attempt in range(1, 4):
+        for server, _ in mirrors:
+            url = f"{server}/rustup/dist/{architecture}-unknown-linux-gnu/rustup-init"
             try:
-                print(f"downloading Rust installer (attempt {attempt}): {url}", flush=True)
+                print(f"downloading Rust installer: {url}", flush=True)
                 with urllib.request.urlopen(url, timeout=120) as response, installer.open("wb") as target:
                     shutil.copyfileobj(response, target)
                 break
-            except (OSError, urllib.error.URLError):
+            except (OSError, urllib.error.URLError) as exc:
+                print(f"Rust installer download failed from {server}: {exc}", flush=True)
                 installer.unlink(missing_ok=True)
-                if attempt == 3:
-                    raise
+        else:
+            raise RuntimeError("could not download the Rust installer from any mirror")
         installer.chmod(0o755)
         run([str(installer), "-y", "--profile", "minimal", "--default-toolchain", "none"])
-    run(["rustup", "toolchain", "install", os.environ["RUSTUP_TOOLCHAIN"],
-         "--profile", "minimal"])
+    last_error = None
+    for server, update_root in mirrors:
+        os.environ["RUSTUP_DIST_SERVER"] = server
+        os.environ["RUSTUP_UPDATE_ROOT"] = update_root
+        for attempt in (1, 2):
+            print(f"installing Rust toolchain {rustup_toolchain} via {server} "
+                  f"(attempt {attempt})", flush=True)
+            try:
+                run(["rustup", "toolchain", "install", rustup_toolchain,
+                     "--profile", "minimal"])
+                last_error = None
+                break
+            except subprocess.CalledProcessError as exc:
+                last_error = exc
+                print(f"Rust toolchain download failed via {server}: {exc}", flush=True)
+        if last_error is None:
+            break
+    if last_error is not None:
+        raise RuntimeError(f"could not install Rust toolchain {rustup_toolchain}")
     cargo_home.mkdir(parents=True, exist_ok=True)
     config = cargo_home / "config.toml"
     if not config.exists():
         config.write_text(
             '[source.crates-io]\nreplace-with = "rsproxy-sparse"\n'
             '[source.rsproxy-sparse]\nregistry = "sparse+https://rsproxy.cn/index/"\n'
-            '[net]\nretry = 3\n[http]\ntimeout = 120\n', encoding="utf-8")
+            '[net]\nretry = 10\n[http]\ntimeout = 120\n', encoding="utf-8")
     run(["rustc", "--version"])
     run([sys.executable, "-m", "pip", "install", "maturin>=1.15,<2"])
     # Preserve the image's NumPy 1.x: its CoreX TensorFlow requires <1.24
