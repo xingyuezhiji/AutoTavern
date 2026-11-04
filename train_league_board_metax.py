@@ -251,12 +251,16 @@ def main():
     run([sys.executable, "-u", "-c",
          "import sys; sys.path.insert(0, sys.argv[1]);"
          "import train; train.install_environment()", str(REPO_ROOT)])
-    rebuilt_library = prepare_real_library(dataset_path, real_build)
+    # An empty --library means a bot-only run: do not spend time rebuilding
+    # the real-ladder library the trainer would never load.
+    rebuilt_library = prepare_real_library(dataset_path, real_build) if params.get("library") else None
     if rebuilt_library:
         params["library"] = rebuilt_library
         print(f"[entry] rebuilt real-human library from build {real_build}: {rebuilt_library}", flush=True)
-    else:
+    elif params.get("library"):
         print("[entry] no raw real-ladder dataset found; using configured library", flush=True)
+    else:
+        print("[entry] bot-only run: real-human library disabled", flush=True)
     forwarded = []
     for key, value in params.items():
         if key not in TRAINER_FLAGS:
@@ -277,9 +281,12 @@ def main():
 
     best = output / "best.pt"
     if best.is_file():
+        # Final validation reuses the configured eval mix and games; a fixed
+        # 128-game mixed-pool eval dominated short bot-only runs.
         run([sys.executable, "-u", "ppo_league.py", "eval",
-             "--checkpoint", str(best), "--games", "128",
-             "--eval-mix", "bot:0.35,end:0.05,bc3m:0.3,guided:0.3",
+             "--checkpoint", str(best),
+             "--games", str(min(128, int(params.get("eval-games", "128")))),
+             "--eval-mix", params.get("eval-mix", "bot:0.35,end:0.05,bc3m:0.3,guided:0.3"),
              "--device", device, "--threads", threads,
              "--out", str(output / "best_eval.json")])
         shutil.copyfile(best, output / "tavern_league_board_best.pt")
