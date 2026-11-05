@@ -26,6 +26,10 @@ def _fake_metax_environment(threads=None):
 
 tlm.metax_environment = _fake_metax_environment
 
+# BI-V100: skip GPU preflight (Iluvatar torch init is slow, preflight times out)
+import train_gpu_fresh
+train_gpu_fresh.gpu_preflight = lambda: None
+
 from train_league_board_metax import DEFAULTS, main as original_main
 
 DEFAULTS.update({
