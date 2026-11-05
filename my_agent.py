@@ -380,14 +380,14 @@ def _shape_logits(logits, context):
 
     # === 严格按攻略锁体系：锁定一个体系之后永远不换，完全跟着图片攻略走 ===
     locked_comp = None
-    # turn >=6 之后，只要持有任意体系至少1个核心，立刻永久锁定该体系
-    if turn >= 6 and len(owned_comp_titles) == 1:
+    # turn >=6 之后，必须持有同体系2~3个核心，确认体系之后才永久锁定，避免前期误锁
+    if turn >= 6 and len(owned_comp_titles) == 1 and owned_t0_count >= 2:
         locked_title = next(iter(owned_comp_titles))
         for url, comp in FULL_COMP_DEFS.items():
             if comp["title"] == locked_title:
                 locked_comp = comp
                 break
-    # 已经锁定体系之后，商店里只有该体系的过渡/核心卡允许买，其他所有卡直接-12惩罚，完全不允许乱凑
+    # 已经锁定体系之后，商店里只有该体系的过渡/核心卡允许买，其他所有卡直接-8惩罚
     if locked_comp:
         allowed_ids = set(locked_comp["cores"] + locked_comp["transitions"])
         for i, slot in enumerate(shop):
@@ -395,7 +395,7 @@ def _shape_logits(logits, context):
                 continue
             cid = _normal_id(slot)
             if cid not in allowed_ids:
-                logits[A_BUY_START + i] -= 12.0
+                logits[A_BUY_START + i] -= 8.0
 
     # 重新排序站位，自动满足规则
     if len(board) >= 2 and turn >= 5:
