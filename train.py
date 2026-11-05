@@ -240,6 +240,29 @@ def install_environment() -> None:
         print(f"keeping existing torch={torch.__version__}", flush=True)
     run([sys.executable, "-m", "pip", "install", "--no-build-isolation", "."])
 
+    # After a source build, copy the fresh wheel into prebuilt/ and update the
+    # manifest so future tasks on this branch skip the 20-min Rust build.
+    wheel_dir = REPO_ROOT / "target" / "wheels"
+    if wheel_dir.is_dir():
+        wheels = list(wheel_dir.glob("taverngym-*.whl"))
+        if wheels:
+            new_wheel = sorted(wheels)[-1]
+            prebuilt = REPO_ROOT / "prebuilt"
+            prebuilt.mkdir(exist_ok=True)
+            dest = prebuilt / new_wheel.name
+            shutil.copyfile(new_wheel, dest)
+            import taverngym
+            fp = taverngym.source_hash(REPO_ROOT)
+            manifest_path = REPO_ROOT / "openi_taverngym_wheel.json"
+            manifest = {
+                "filename": new_wheel.name,
+                "sha256": sha256_file(dest),
+                "source_hash": fp,
+            }
+            manifest_path.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+            print(f"[wheel] saved {new_wheel.name} -> prebuilt/, manifest updated "
+                  f"(source_hash={fp[:8]})", flush=True)
+
 
 def import_runtime():
     import numpy as np
