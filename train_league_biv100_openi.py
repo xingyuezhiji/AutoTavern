@@ -1,22 +1,19 @@
 #!/usr/bin/env python3
-"""OpenI entry for ILUVATAR BI-V100 (standard NVIDIA GPU, no MACA/Metax).
+"""OpenI entry for ILUVATAR BI-V100.
 
-Differences vs train_league_boosted_openi.py:
-- skips metax_environment() (no MACA_PATH on this image)
-- device = cuda directly
-- threads = 30 (BI-V100 has 30 CPU cores)
+BI-V100's Iluvatar driver is incompatible with the vendor torch 2.1 build:
+torch.cuda.init() hangs for 10+ minutes.  We run on CPU instead - the 3M MLP
+is tiny, and taverngym (the bottleneck) is already CPU-bound.
 """
 import os
 import sys
 
 sys.path.insert(0, ".")
 
-# Import the board training module but monkey-patch the metax check.
 import train_league_board_metax as tlm
 
 
 def _fake_metax_environment(threads=None):
-    """BI-V100: skip MACA check, just set thread counts."""
     threads = str(threads or os.environ.get("TAVERN_LEAGUE_THREADS", "30"))
     for v in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS",
               "NUMEXPR_NUM_THREADS", "VECLIB_MAXIMUM_THREADS"):
@@ -26,28 +23,16 @@ def _fake_metax_environment(threads=None):
 
 tlm.metax_environment = _fake_metax_environment
 
-# BI-V100: skip GPU preflight (Iluvatar torch init is slow, preflight times out)
+# Skip GPU preflight entirely.
 import train_gpu_fresh
 train_gpu_fresh.gpu_preflight = lambda: None
-
-# Warm up CUDA before training starts (Iluvatar driver init takes 60-90s,
-# training stalls silently if we let it happen mid-rollout).
-import torch
-print("[biv100] warming up CUDA...", flush=True)
-torch.cuda.init()
-_x = torch.empty(1, device="cuda")
-_x.fill_(1)
-torch.cuda.synchronize()
-assert _x.item() == 1
-print(f"[biv100] CUDA ready: {torch.cuda.get_device_name(0)}", flush=True)
 
 from train_league_board_metax import DEFAULTS, main as original_main
 
 DEFAULTS.update({
     "run-name": "ladder_biv100_r300_20261105",
     "seed": "20261105",
-    "device": "cuda",
-    "require-gpu": "1",
+    "device": "cpu",
     "compress": "0",
     "rounds": "300",
     "games": "32",
