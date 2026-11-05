@@ -59,8 +59,8 @@ DEFAULTS.update({
     # - guided 0.10（阵容攻略引导），lib 0.20（真人库别太强）
     # - bc3m/end 只留一点点防过拟合
     "early-stop-rounds": "100",
-    "mix": "bot:0.30,end:0.05,bc3m:0.05,guided:0.10,lib:0.20",
-    "eval-mix": "bot:0.30,end:0.05,bc3m:0.05,guided:0.10,lib:0.20",
+    "mix": "bot:0.45,end:0.05,bc3m:0.08,guided:0.15,lib:0.27",
+    "eval-mix": "bot:0.45,end:0.05,bc3m:0.08,guided:0.15,lib:0.27",
 })
 
 if __name__ == "__main__":
