@@ -43,30 +43,10 @@ def iluvatar_environment(threads=None):
 
 tlm.metax_environment = iluvatar_environment
 
+# Keep the CoreX preflight bounded.  The previous custom probe could hang
+# indefinitely after "empty tensor"; the shared preflight kills the probe
+# after the CoreX cold-context timeout instead.
 import train_gpu_fresh
-
-
-def iluvatar_gpu_preflight():
-    import torch
-
-    if not torch.cuda.is_available():
-        raise RuntimeError("GPU unavailable; CPU training prohibited")
-    torch.cuda.set_device(0)
-    name = torch.cuda.get_device_name(0).lower()
-    if "bi" not in name and "iluvatar" not in name:
-        raise RuntimeError(f"Allocated GPU does not match BI-V100/CoreX: {name}")
-    print("GPU allocation device: " + torch.cuda.get_device_name(0), flush=True)
-    print("GPU allocation: empty tensor", flush=True)
-    x = torch.empty(1, device="cuda")
-    print("GPU allocation: fill tensor", flush=True)
-    x.fill_(1)
-    print("GPU allocation: synchronize", flush=True)
-    torch.cuda.synchronize()
-    assert x.item() == 1
-    print("GPU allocation passed", flush=True)
-
-
-train_gpu_fresh.gpu_preflight = iluvatar_gpu_preflight
 
 from train_league_board_metax import DEFAULTS, main as original_main
 
