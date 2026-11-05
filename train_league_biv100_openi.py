@@ -30,6 +30,17 @@ tlm.metax_environment = _fake_metax_environment
 import train_gpu_fresh
 train_gpu_fresh.gpu_preflight = lambda: None
 
+# Warm up CUDA before training starts (Iluvatar driver init takes 60-90s,
+# training stalls silently if we let it happen mid-rollout).
+import torch
+print("[biv100] warming up CUDA...", flush=True)
+torch.cuda.init()
+_x = torch.empty(1, device="cuda")
+_x.fill_(1)
+torch.cuda.synchronize()
+assert _x.item() == 1
+print(f"[biv100] CUDA ready: {torch.cuda.get_device_name(0)}", flush=True)
+
 from train_league_board_metax import DEFAULTS, main as original_main
 
 DEFAULTS.update({
