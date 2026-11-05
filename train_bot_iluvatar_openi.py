@@ -26,9 +26,6 @@ if corex_bin is None or not any(
 os.environ["PATH"] = str(corex_bin) + os.pathsep + os.environ["PATH"]
 os.environ["TAVERN_ACCELERATOR"] = "iluvatar"
 
-# taverngym must use the repository's exact card catalog.
-os.environ.setdefault("TAVERN_ACCEPT_STALE_SIM", "1")
-
 import train_league_board_metax as tlm
 
 

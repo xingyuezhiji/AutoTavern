@@ -26,7 +26,7 @@ sys.path.insert(0, '.')
 # The 37.0.2 rebuild needs a full Rust toolchain download inside the job (20+
 # minutes on this image). The pinned prebuilt wheel covers every card in the
 # 12k ladder library, so this run keeps it; drop this line to force a rebuild.
-os.environ.setdefault("TAVERN_ACCEPT_STALE_SIM", "1")
+# League boosting runs source-build from the current repo.
 from train_league_board_metax import main as original_main, DEFAULTS
 
 DEFAULTS.update({

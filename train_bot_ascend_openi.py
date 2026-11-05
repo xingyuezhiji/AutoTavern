@@ -25,7 +25,6 @@ if ascend_root.is_dir():
         if libdir.is_dir():
             os.environ["LD_LIBRARY_PATH"] = str(libdir) + os.pathsep + os.environ.get("LD_LIBRARY_PATH", "")
 
-os.environ.setdefault("TAVERN_ACCEPT_STALE_SIM", "1")
 os.environ["TAVERN_ACCELERATOR"] = "ascend"
 
 # torch_npu must be imported before ppo_league imports torch.

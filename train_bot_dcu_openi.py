@@ -39,7 +39,9 @@ for root in dtk_roots:
         if path.is_dir():
             os.environ["LD_LIBRARY_PATH"] = str(path) + os.pathsep + os.environ.get("LD_LIBRARY_PATH", "")
 
-os.environ.setdefault("TAVERN_ACCEPT_STALE_SIM", "1")
+# Source build from the current repo (includes 37.0.2 cards). If a prebuilt
+# whl is present and matches source_hash, train.py will use it and skip the
+# Rust build; otherwise it builds from source and auto-saves a new whl.
 os.environ["TAVERN_ACCELERATOR"] = "dcu"
 
 import train_league_board_metax as tlm
