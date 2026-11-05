@@ -12,7 +12,6 @@
 *.egg-info/
 /dist/
 /build/
-/wheels/
 *.whl
 .venv/
 venv/
