@@ -21,8 +21,8 @@ import os
 import sys
 
 sys.path.insert(0, ".")
-# The 37.0.2 rebuild needs a full Rust toolchain download inside the job.
-os.environ.setdefault("TAVERN_ACCEPT_STALE_SIM", "1")
+# Source build from current repo (37.0.2 cards included). Prebuilt whl is
+# auto-saved by train.py after first source build.
 from train_league_board_metax import DEFAULTS, main as original_main  # noqa: E402
 
 DEFAULTS.update({

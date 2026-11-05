@@ -263,6 +263,42 @@ def install_environment() -> None:
             print(f"[wheel] saved {new_wheel.name} -> prebuilt/, manifest updated "
                   f"(source_hash={fp[:8]})", flush=True)
 
+            # Best-effort: commit the fresh wheel + manifest back to the repo
+            # so the next task skips the ~20-min Rust build. OpenI containers
+            # are typically read-only mounts without push credentials, so this
+            # failing must not abort training.
+            try:
+                subprocess_run = __import__("subprocess").run
+                git_env = os.environ.copy()
+                git_env.setdefault("GIT_AUTHOR_NAME", "openi-bot")
+                git_env.setdefault("GIT_AUTHOR_EMAIL", "openi-bot@local")
+                git_env.setdefault("GIT_COMMITTER_NAME", "openi-bot")
+                git_env.setdefault("GIT_COMMITTER_EMAIL", "openi-bot@local")
+                branch = subprocess_run(
+                    ["git", "rev-parse", "--abbrev-ref", "HEAD"],
+                    cwd=REPO_ROOT, capture_output=True, text=True, timeout=15,
+                )
+                if branch.returncode == 0:
+                    branch_name = branch.stdout.strip()
+                    subprocess_run(["git", "add", str(dest.relative_to(REPO_ROOT)),
+                                    str(manifest_path.relative_to(REPO_ROOT))],
+                                   cwd=REPO_ROOT, check=True, timeout=30)
+                    subprocess_run(["git", "commit", "-m",
+                                    f"Rebuild taverngym wheel (source_hash={fp[:8]})"],
+                                   cwd=REPO_ROOT, check=True, timeout=30,
+                                   env=git_env)
+                    push = subprocess_run(
+                        ["git", "push", "origin", branch_name],
+                        cwd=REPO_ROOT, capture_output=True, text=True, timeout=60,
+                    )
+                    if push.returncode == 0:
+                        print("[wheel] pushed fresh prebuilt wheel back to origin", flush=True)
+                    else:
+                        print(f"[wheel] git push failed (non-fatal): {push.stderr.strip()}",
+                              flush=True)
+            except Exception as exc:
+                print(f"[wheel] git commit/push skipped (non-fatal): {exc}", flush=True)
+
 
 def import_runtime():
     import numpy as np
