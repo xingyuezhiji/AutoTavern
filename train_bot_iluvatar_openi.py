@@ -43,10 +43,57 @@ def iluvatar_environment(threads=None):
 
 tlm.metax_environment = iluvatar_environment
 
-# Keep the CoreX preflight bounded.  The previous custom probe could hang
-# indefinitely after "empty tensor"; the shared preflight kills the probe
-# after the CoreX cold-context timeout instead.
+# BI-V100/CoreX cold context initialization can take several minutes.
+# Keep a bounded probe, but allow more than the generic 180s timeout.
+import subprocess
+import sys
+
 import train_gpu_fresh
+
+
+def iluvatar_gpu_preflight():
+    accelerator = os.getenv("TAVERN_ACCELERATOR", "iluvatar")
+    utilities = {"iluvatar": ("ix-smi", "ixsmi")}.get(accelerator, ("ix-smi", "ixsmi"))
+    for executable in utilities:
+        command = __import__("shutil").which(executable)
+        if command:
+            subprocess.run([command], timeout=15, check=False)
+
+    os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "max_split_size_mb:128")
+    probe = """
+import faulthandler, json, os, socket, torch
+faulthandler.enable()
+faulthandler.dump_traceback_later(30, repeat=True)
+print(json.dumps({"event":"gpu_preflight","host":socket.gethostname(),
+ "torch":torch.__version__,"torch_path":torch.__file__,
+ "cuda_visible":os.getenv("CUDA_VISIBLE_DEVICES")}), flush=True)
+if not torch.cuda.is_available():
+    raise RuntimeError("GPU unavailable; CPU training prohibited")
+torch.cuda.set_device(0)
+print("GPU allocation device: " + torch.cuda.get_device_name(0), flush=True)
+expected = "iluvatar"
+if expected not in torch.cuda.get_device_name(0).lower():
+    raise RuntimeError("Allocated GPU does not match BI-V100/CoreX")
+print("GPU allocation: empty tensor", flush=True)
+x = torch.empty(1, device="cuda")
+print("GPU allocation: fill tensor", flush=True)
+x.fill_(1)
+print("GPU allocation: synchronize", flush=True)
+torch.cuda.synchronize()
+assert x.item() == 1
+print("GPU allocation passed", flush=True)
+"""
+    child = subprocess.Popen([sys.executable, "-u", "-c", probe], start_new_session=True)
+    try:
+        result = child.wait(timeout=600)
+    except subprocess.TimeoutExpired:
+        child.kill()
+        raise RuntimeError("GPU allocation timed out after 600s; no training started")
+    if result:
+        raise RuntimeError(f"GPU preflight failed ({result}); no training started")
+
+
+train_gpu_fresh.gpu_preflight = iluvatar_gpu_preflight
 
 from train_league_board_metax import DEFAULTS, main as original_main
 
