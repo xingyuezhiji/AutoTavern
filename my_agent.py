@@ -336,6 +336,23 @@ def _shape_logits(logits, context):
             return 9
         return 5
 
+    # === 严格同种族锁体系规则：禁止跨种族乱凑非体系组合 ===
+    owned_races = Counter()
+    for c in board:
+        races = c.get("races") or []
+        for r in races:
+            owned_races[r] += 1
+    top_race, top_n = owned_races.most_common(1)[0] if owned_races else (None, 0)
+    # 场上 >=4个随从，但是top种族占比不到70%，跨种族乱堆直接触发大惩罚
+    if len(board) >=4 and top_race and top_n * 1.0 / len(board) < 0.7:
+        for i, slot in enumerate(shop):
+            if i >= 8 or not slot:
+                continue
+            races = slot.get("races") or []
+            # 不增加top种族的卡直接-10惩罚，强制锁单种族体系
+            if top_race not in races:
+                logits[A_BUY_START + i] -= 10.0
+
     # 重新排序站位，自动满足规则
     if len(board) >= 2 and turn >= 5:
         sorted_board = sorted(board, key=rank_card_priority)
