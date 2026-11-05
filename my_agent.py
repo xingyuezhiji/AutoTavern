@@ -336,7 +336,7 @@ def _shape_logits(logits, context):
             return 9
         return 5
 
-    # === 严格同种族锁体系规则：禁止跨种族乱凑非体系组合 ===
+    # === 严格单种族锁体系规则：禁止跨种族乱凑非体系组合 ===
     owned_races = Counter()
     for c in board:
         races = c.get("races") or []
@@ -352,6 +352,25 @@ def _shape_logits(logits, context):
             # 不增加top种族的卡直接-10惩罚，强制锁单种族体系
             if top_race not in races:
                 logits[A_BUY_START + i] -= 10.0
+
+    # === 严格按攻略锁体系：锁定一个体系之后永远不换，完全跟着图片攻略走 ===
+    locked_comp = None
+    # turn >=6 之后，只要持有任意体系至少1个核心，立刻永久锁定该体系
+    if turn >= 6 and len(owned_comp_titles) == 1:
+        locked_title = next(iter(owned_comp_titles))
+        for url, comp in FULL_COMP_DEFS.items():
+            if comp["title"] == locked_title:
+                locked_comp = comp
+                break
+    # 已经锁定体系之后，商店里只有该体系的过渡/核心卡允许买，其他所有卡直接-12惩罚，完全不允许乱凑
+    if locked_comp:
+        allowed_ids = set(locked_comp["cores"] + locked_comp["transitions"])
+        for i, slot in enumerate(shop):
+            if i >= 8 or not slot:
+                continue
+            cid = _normal_id(slot)
+            if cid not in allowed_ids:
+                logits[A_BUY_START + i] -= 12.0
 
     # 重新排序站位，自动满足规则
     if len(board) >= 2 and turn >= 5:
