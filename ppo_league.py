@@ -1207,6 +1207,8 @@ def cmd_train(args):
         for turn_key, total in (audit.get("learner_strength") or {}).items():
             prev = strength.get(turn_key)
             strength[turn_key] = float(total) if prev is None else 0.7 * float(prev) + 0.3 * float(total)
+        if round_no > 100:
+            args.init_kl = 0.0
         stats = ppo_update(learner, critic, optimizer, rows, placements, profiles, args, ref_model)
         arr = np.asarray(placements)
         record = {

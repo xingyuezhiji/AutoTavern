@@ -26,7 +26,7 @@ os.environ.setdefault("TAVERN_ACCEPT_STALE_SIM", "1")
 from train_league_board_metax import DEFAULTS, main as original_main  # noqa: E402
 
 DEFAULTS.update({
-    "run-name": "bot_ppo_r200_20261105",
+    "run-name": "bot_ppo_18m_t0t1_20261105",
     "seed": "20261105",
     "device": "metax",
     "require-gpu": "1",
@@ -38,29 +38,30 @@ DEFAULTS.update({
     "eval-mix": "bot:0.9,guided:0.1",
     "eval-every": "25",
     "eval-games": "64",
-    # Bot-only: no library means no board injection and no library rebuild.
     "library": "",
     "library-min-mix": "0",
     "fixed-ladder-band": "0",
-    "hp-guard-coef": "0.5",
-    "core-coef": "3.5",
+    "hp-guard-coef": "0.75",
+    "core-coef": "4.0",
     "first-bonus": "4.5",
     "second-bonus": "1.0",
-    "core-turn-bonus-coef": "0.7",
+    "core-turn-bonus-coef": "1.0",
     "ladder-coef": "1.0",
     "board-coef": "0.3",
     "stray-coef": "0.1",
     "target-top4": "0.5",
     "lr": "6e-6",
-    "ppo-epochs": "2",
-    # 20261105: round 1-16 showed the policy drifting away from the r40 warm
-    # start (top4 0.94 -> 0.44, loss spikes to 0.42). The default init-kl 0.02
-    # was too weak; the paper's 0.1 anchor plus a lower lr keeps the strong
-    # initialization while still learning.
+    "ppo-epochs": "1",
     "init-kl": "0.1",
     "snapshot-every": "50",
     "max-snapshots": "4",
     "threads": "16",
+    "guide-coef": "0.7",
+    "clip": "0.2",
+    "grad-clip": "1.0",
+    "gae-lambda": "0.995",
+    "kl-stop": "0.05",
+    "entropy-coef": "0.002",
 })
 
 if __name__ == "__main__":

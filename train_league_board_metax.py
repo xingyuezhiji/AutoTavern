@@ -146,7 +146,15 @@ def find_warm_start(model_root):
 
 
 def repo_warm_start():
-    """Warm start committed under warmstart/ when the task attaches no model."""
+    """Warm start committed under warmstart/ when the task attaches no model.
+
+    Prefer the 18M entity transformer over the legacy 3M MLP.  Keeping both
+    files preserves the old baseline for ablations while making the stronger
+    model the default for every OpenI run.
+    """
+    preferred = REPO_ROOT / "warmstart" / "tavern_entity18m_r125.pt"
+    if preferred.is_file():
+        return str(preferred)
     found = sorted((REPO_ROOT / "warmstart").rglob("*.pt"))
     return str(found[0]) if len(found) == 1 else None
 
