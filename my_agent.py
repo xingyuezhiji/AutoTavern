@@ -353,6 +353,31 @@ def _shape_logits(logits, context):
             if top_race not in races:
                 logits[A_BUY_START + i] -= 10.0
 
+    owned_comp_titles = set()
+    owned_t0_count = 0
+    for c in board + hand:
+        cid = _normal_id(c)
+        if cid in COMP_CORES:
+            for entry in COMP_CORES[cid]:
+                if isinstance(entry, dict):
+                    owned_comp_titles.add(entry["title"])
+                    if entry["is_t0"]:
+                        owned_t0_count += 1
+                else:
+                    owned_comp_titles.add(entry)
+    owned_ids = Counter(_normal_id(c) for c in board + hand)
+
+    combo_extra = 0.0
+    # 已持有2个以上T0体系核心，全局额外+8奖励，全力锁定T0
+    if owned_t0_count >= 2:
+        combo_extra += 8.0
+    if owned_ids.get("BG32_111", 0) >= 1 or owned_ids.get("BG25_008", 0) >= 1:
+        combo_extra = max(combo_extra, 6.0)
+    if owned_ids.get("TB_BaconShop_HERO_92_Buddy", 0) >= 1:
+        combo_extra = max(combo_extra, 5.0)
+    if owned_ids.get("BG34_689", 0) >= 1:
+        combo_extra = max(combo_extra, 5.0)
+
     # === 严格按攻略锁体系：锁定一个体系之后永远不换，完全跟着图片攻略走 ===
     locked_comp = None
     # turn >=6 之后，只要持有任意体系至少1个核心，立刻永久锁定该体系
@@ -382,31 +407,6 @@ def _shape_logits(logits, context):
             # 自动给移动位置动作加奖励偏置
             for i in range(min(7, len(sorted_board))):
                 logits[A_CHOOSE_START + 32 + i] += 8.0
-
-    owned_comp_titles = set()
-    owned_t0_count = 0
-    for c in board + hand:
-        cid = _normal_id(c)
-        if cid in COMP_CORES:
-            for entry in COMP_CORES[cid]:
-                if isinstance(entry, dict):
-                    owned_comp_titles.add(entry["title"])
-                    if entry["is_t0"]:
-                        owned_t0_count += 1
-                else:
-                    owned_comp_titles.add(entry)
-    owned_ids = Counter(_normal_id(c) for c in board + hand)
-
-    combo_extra = 0.0
-    # 已持有2个以上T0体系核心，全局额外+8奖励，全力锁定T0
-    if owned_t0_count >= 2:
-        combo_extra += 8.0
-    if owned_ids.get("BG32_111", 0) >= 1 or owned_ids.get("BG25_008", 0) >= 1:
-        combo_extra = max(combo_extra, 6.0)
-    if owned_ids.get("TB_BaconShop_HERO_92_Buddy", 0) >= 1:
-        combo_extra = max(combo_extra, 5.0)
-    if owned_ids.get("BG34_689", 0) >= 1:
-        combo_extra = max(combo_extra, 5.0)
 
     board_races = Counter(r for c in board for r in (c.get("races") or []))
     top_race, top_n = board_races.most_common(1)[0] if board_races else (None, 0)
