@@ -307,6 +307,46 @@ def _shape_logits(logits, context):
     turn = context.get("turn", 0)
     tier = me.get("tier", 1)
 
+    # === 自动站位排序逻辑 ===
+    def rank_card_priority(card):
+        name = card.get("name_zh", "") or ""
+        cid = _normal_id(card)
+        keywords = card.get("keywords") or []
+        # 优先级数字越小越靠左
+        # 1: 进击随从放第1位（优先攻击）
+        if any(k in keywords for k in ["CHARGE", "WINDFURY"]) and "龙虾" not in name and "狮鹫" not in name:
+            return 1
+        # T0龙虾体系：狮鹫风怒复生放最左第一位
+        if "狮鹫" in name or "狮鹫" in cid:
+            return 0
+        # 2: 加buff随从放前面
+        if any(k in keywords for k in ["AURA", "BATTLECRY"]) or "buff" in name.lower() or "加攻" in name or "buff" in name:
+            return 2
+        # 3: 龙虾放第2/3位，作为最左边的亡语
+        if "龙虾" in name or "螯击龙虾" in name or "深潜狮子鱼" in name:
+            return 3
+        # 4: 普通亡语随从放后面
+        if "REBORN" in keywords or "DEATHRATTLE" in keywords or "召唤" in name or "亡语" in name:
+            return 4
+        # 5: 瑞文戴尔（瑞文）放狮鹫和龙虾之后
+        if "瑞文" in name or "瑞文戴尔" in name or "瑞文戴尔男爵" in name:
+            return 5
+        # 6: 复仇随从放最后
+        if "VENGEANCE" in keywords or "复仇" in name:
+            return 9
+        return 5
+
+    # 重新排序站位，自动满足规则
+    if len(board) >= 2 and turn >= 5:
+        sorted_board = sorted(board, key=rank_card_priority)
+        # 如果排序后新顺序和旧顺序不同，直接触发位置重排动作偏置
+        old_ids = [_normal_id(c) for c in board]
+        new_ids = [_normal_id(c) for c in sorted_board]
+        if old_ids != new_ids:
+            # 自动给移动位置动作加奖励偏置
+            for i in range(min(7, len(sorted_board))):
+                logits[A_CHOOSE_START + 32 + i] += 8.0
+
     owned_comp_titles = set()
     owned_t0_count = 0
     for c in board + hand:
