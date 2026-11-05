@@ -123,6 +123,10 @@ def _hsreplay_cores():
     a composition earns no credit until at least two distinct core pieces are
     on the visible board.  This prevents a lone low-tier minion from being
     treated as a finished build.
+
+    Also merges the local T0/T1 tier list (from community guides), which
+    covers lineups missing from the HSReplay snapshot.  Local cores use a
+    relaxed validator: unknown card ids are skipped instead of raising.
     """
     global _HSREPLAY_CORES
     if _HSREPLAY_CORES is None:
@@ -143,6 +147,26 @@ def _hsreplay_cores():
                 if race != "ALL"
             )
             cores.append((guide["title"], ids, races))
+
+        # --- Merge local T0/T1 tier list (community guides, relaxed) ---
+        local_path = Path(__file__).with_name("data") / "recommendation-local-t0t1.json"
+        if local_path.exists():
+            local = json.loads(local_path.read_text(encoding="utf-8"))
+            for guide in local.get("compositions", []):
+                raw = set()
+                for card_id in guide.get("core_ids", []):
+                    cid = _ID_TO_CID.get(card_id, card_id)
+                    if cid in _NORMAL_CIDS:
+                        raw.add(_NORMAL_CIDS.get(cid, cid))
+                if len(raw) < 1:
+                    continue
+                ids = frozenset(raw)
+                races = frozenset(
+                    race for cid in ids for race in (_CARD_META.get(cid, {}).get("races") or ())
+                    if race != "ALL"
+                )
+                cores.append((guide["title"], ids, races))
+
         if not cores:
             raise ValueError("HSReplay composition snapshot has no usable cores")
         _HSREPLAY_CORES = tuple(cores)
