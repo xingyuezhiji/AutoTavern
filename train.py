@@ -263,6 +263,19 @@ def install_environment() -> None:
             print(f"[wheel] saved {new_wheel.name} -> prebuilt/, manifest updated "
                   f"(source_hash={fp[:8]})", flush=True)
 
+            # Also copy the wheel + manifest to the OpenI output root (/tmp/output)
+            # so it appears alongside best.pt in the task's "结果下载" page.
+            for out_root in ("/tmp/output",):
+                if Path(out_root).is_dir() or os.access("/tmp", os.W_OK):
+                    try:
+                        out_path = Path(out_root)
+                        out_path.mkdir(parents=True, exist_ok=True)
+                        shutil.copyfile(dest, out_path / new_wheel.name)
+                        shutil.copyfile(manifest_path, out_path / manifest_path.name)
+                        print(f"[wheel] copied to output: {out_path / new_wheel.name}", flush=True)
+                    except Exception as exc:
+                        print(f"[wheel] output copy failed (non-fatal): {exc}", flush=True)
+
             # Best-effort: commit the fresh wheel + manifest back to the repo
             # so the next task skips the ~20-min Rust build. OpenI containers
             # are typically read-only mounts without push credentials, so this
