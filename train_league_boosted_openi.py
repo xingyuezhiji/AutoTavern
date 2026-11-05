@@ -54,12 +54,13 @@ DEFAULTS.update({
     "lr": "1e-5",
     "ppo-epochs": "3",
     "eval-every": "20",
-    # 20261105f: 早停 + 降 guided 比例
-    # - early-stop 100 轮无新 best 就停，避免 300 轮跑到底浪费算力
-    # - guided 按阵容攻略来 2 个席（~0.25），lib 真人库降到 1 个席（~0.15）
+    # 20261105f: 早停 + mix 校准
+    # - early-stop 100 轮无新 best 就停
+    # - guided 0.10（阵容攻略引导），lib 0.20（真人库别太强）
+    # - bc3m/end 只留一点点防过拟合
     "early-stop-rounds": "100",
-    "mix": "bot:0.2,end:0.05,bc3m:0.2,guided:0.25,lib:0.15",
-    "eval-mix": "bot:0.2,end:0.05,bc3m:0.2,guided:0.25,lib:0.15",
+    "mix": "bot:0.30,end:0.05,bc3m:0.05,guided:0.10,lib:0.20",
+    "eval-mix": "bot:0.30,end:0.05,bc3m:0.05,guided:0.10,lib:0.20",
 })
 
 if __name__ == "__main__":
