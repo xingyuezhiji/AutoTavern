@@ -126,12 +126,17 @@ DEFAULTS.update({
     "snapshot-every": "50",
     "max-snapshots": "4",
     "threads": "8",
-    "guide-coef": "0.7",
+    "guide-coef": "2.5",
     "clip": "0.2",
     "grad-clip": "1.0",
     "gae-lambda": "0.995",
     "kl-stop": "0.05",
     "entropy-coef": "0.002",
+    # 29套T0/T1体系 dense reward 配置，对齐当前inference shaping强度
+    "t0t1-core-coef": "12.0",
+    "t0t1-transition-coef": "6.0",
+    "t0t1-locked-coef": "8.0",
+    "t0t1-off-comp-penalty": "6.0",
 })
 
 if __name__ == "__main__":

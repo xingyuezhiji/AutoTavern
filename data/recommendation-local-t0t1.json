@@ -2,58 +2,250 @@
   "compositions": [
     {
       "title": "T0 海盗扩音机流 第14赛季",
-      "url": "local:t0-pirate-megaphone",
-      "core_ids": ["BG36_851_G", "BG36_367_G", "BG36_853_G", "BG34_170_G", "BG26_152_G"]
+      "url": "t0-pirate-megaphone",
+      "core_ids": [
+        "BG36_851_G",
+        "BG36_367_G",
+        "BG36_853_G",
+        "BG34_170_G",
+        "BG26_152_G"
+      ]
     },
     {
       "title": "T0 恶魔吞噬流 第14赛季",
-      "url": "local:t0-demon-devour",
-      "core_ids": ["BG36_362_G", "BG21_004_G", "BG28_633_G", "BG36_731_G"]
+      "url": "t0-demon-devour",
+      "core_ids": [
+        "BG36_362_G",
+        "BG21_004_G",
+        "BG28_633_G",
+        "BG36_731_G"
+      ]
     },
     {
       "title": "T0 野猪喝茶流 第14赛季",
-      "url": "local:t0-quilboar-tea",
-      "core_ids": ["BG36_331_G", "BG34_689", "BG35_123_G", "TB_BaconShop_HERO_92_Buddy_G"]
+      "url": "t0-quilboar-tea",
+      "core_ids": [
+        "BG36_331_G",
+        "BG34_689",
+        "BG35_123_G",
+        "TB_BaconShop_HERO_92_Buddy_G"
+      ]
     },
     {
       "title": "T0 野兽龙虾流 第14赛季",
-      "url": "local:t0-beast-lobster",
-      "core_ids": ["BG36_204_G", "BG36_208_G", "BG36_202_G", "BG35_604_G"]
+      "url": "t0-beast-lobster",
+      "core_ids": [
+        "BG36_204_G",
+        "BG36_208_G",
+        "BG36_202_G",
+        "BG35_604_G"
+      ]
     },
     {
       "title": "T0 元素雷暴流 第14赛季",
-      "url": "local:t0-elemental-thunder",
-      "core_ids": ["BG34_444", "BG36_352_G", "TB_BaconUps_165"]
+      "url": "t0-elemental-thunder",
+      "core_ids": [
+        "BG34_444",
+        "BG36_352_G",
+        "TB_BaconUps_165"
+      ]
     },
     {
       "title": "T0 畸变怪亡语流 第14赛季",
-      "url": "local:t0-aberrant-deathrattle",
-      "core_ids": ["BG36_104_G", "BG36_320_G", "RLK_119", "BG35_123_G"]
+      "url": "t0-aberrant-deathrattle",
+      "core_ids": [
+        "BG36_104_G",
+        "BG36_320_G",
+        "RLK_119",
+        "BG35_123_G"
+      ]
     },
     {
       "title": "T0 亡灵宰割流 第14赛季",
-      "url": "local:t0-undead-cull",
-      "core_ids": ["ULD_205", "BG36_511_G", "BG32_324_G"]
+      "url": "t0-undead-cull",
+      "core_ids": [
+        "ULD_205",
+        "BG36_511_G",
+        "BG32_324_G"
+      ]
     },
     {
       "title": "T0 永恒骑士流 第14赛季",
-      "url": "local:t0-eternal-knight",
-      "core_ids": ["BG25_008_G"]
+      "url": "t0-eternal-knight",
+      "core_ids": [
+        "BG25_008_G"
+      ]
     },
     {
       "title": "T1 鱼人乱炖流 第14赛季",
-      "url": "local:t1-murloc-stew",
-      "core_ids": ["BG36_700_G", "BG32_336_G"]
+      "url": "t1-murloc-stew",
+      "core_ids": [
+        "BG36_700_G",
+        "BG32_336_G"
+      ]
     },
     {
       "title": "T1 蓝龙流 第14赛季",
-      "url": "local:t1-blue-dragon",
-      "core_ids": ["TB_BaconUps_109", "BG36_849_G", "BG34_Giant_314_G"]
+      "url": "t1-blue-dragon",
+      "core_ids": [
+        "TB_BaconUps_109",
+        "BG36_849_G",
+        "BG34_Giant_314_G"
+      ]
     },
     {
       "title": "T1 野兽甲虫流 第14赛季",
-      "url": "local:t1-beast-beetle",
-      "core_ids": ["BG35_604_G"]
+      "url": "t1-beast-beetle",
+      "core_ids": [
+        "BG35_604_G"
+      ]
+    },
+    {
+      "title": "T1 黑客关键词鱼",
+      "url": "t1-hack-keyword-murloc",
+      "core_ids": [
+        "BG36_700",
+        "BG31_148",
+        "BG22_403",
+        "TB_BaconUps_045"
+      ]
+    },
+    {
+      "title": "T1 永恒骑士亡语流",
+      "url": "t1-eternal-knight",
+      "core_ids": [
+        "BG25_008",
+        "BG25_009"
+      ]
+    },
+    {
+      "title": "T1 野兽白狼流",
+      "url": "t1-beast-whitewolf",
+      "core_ids": [
+        "TB_BaconUps_085",
+        "BG26_802",
+        "BG25_354"
+      ]
+    },
+    {
+      "title": "T1 手牌猪",
+      "url": "t1-hand-quilboar",
+      "core_ids": [
+        "BG36_331",
+        "BG30_121"
+      ]
+    },
+    {
+      "title": "T1 圣盾法强龙",
+      "url": "t1-divineshield-spell-dragon",
+      "core_ids": [
+        "BG36_241",
+        "BG36_364",
+        "BG32_821"
+      ]
+    },
+    {
+      "title": "T1 恶魔自伤流",
+      "url": "t1-demon-selfdamage",
+      "core_ids": [
+        "BG26_523",
+        "BG32_873",
+        "TB_BaconUps_045"
+      ]
+    },
+    {
+      "title": "T1 畸变怪弃牌流",
+      "url": "t1-aberrant-discard",
+      "core_ids": [
+        "BG36_097"
+      ]
+    },
+    {
+      "title": "T1 蓝龙战吼流",
+      "url": "t1-blue-dragon-battlecry",
+      "core_ids": [
+        "TB_BaconUps_109",
+        "TB_BaconUps_045",
+        "BG36_849"
+      ]
+    },
+    {
+      "title": "T1 手牌毒鱼",
+      "url": "t1-hand-poison-murloc",
+      "core_ids": [
+        "BG35_883",
+        "TB_BaconUps_045"
+      ]
+    },
+    {
+      "title": "T1 恶魔亡语流",
+      "url": "t1-demon-deathrattle",
+      "core_ids": [
+        "BG36_362",
+        "BG36_731",
+        "BG25_354"
+      ]
+    },
+    {
+      "title": "T1 鱼人小学生流",
+      "url": "t1-murloc-school",
+      "core_ids": [
+        "BG22_403",
+        "TB_BaconUps_045"
+      ]
+    },
+    {
+      "title": "T1 野兽频率高攻流",
+      "url": "t1-beast-attack",
+      "core_ids": [
+        "BG26_802"
+      ]
+    },
+    {
+      "title": "T1 野兽召唤叠攻流",
+      "url": "t1-beast-summon-attack",
+      "core_ids": [
+        "BG26_802"
+      ]
+    },
+    {
+      "title": "T1 元素诗心龙流",
+      "url": "t1-elemental-poetry",
+      "core_ids": [
+        "BG29_813"
+      ]
+    },
+    {
+      "title": "T1 野兽铺场叠攻流",
+      "url": "t1-beast-swarm-attack",
+      "core_ids": [
+        "TB_BaconUps_085",
+        "BG26_802"
+      ]
+    },
+    {
+      "title": "T1 小瞎眼联动流",
+      "url": "t1-smallblind-combo",
+      "core_ids": [
+        "BG22_403",
+        "TB_BaconUps_045"
+      ]
+    },
+    {
+      "title": "T1 海盗元素龙",
+      "url": "t1-pirate-elemental-dragon",
+      "core_ids": [
+        "BG36_851",
+        "BG33_823"
+      ]
+    },
+    {
+      "title": "T1 双亡语体系",
+      "url": "t1-double-deathrattle",
+      "core_ids": [
+        "BG36_362",
+        "BG36_731"
+      ]
     }
   ]
 }
