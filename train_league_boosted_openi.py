@@ -54,6 +54,12 @@ DEFAULTS.update({
     "lr": "1e-5",
     "ppo-epochs": "3",
     "eval-every": "20",
+    # 20261105f: 早停 + 降 guided 比例
+    # - early-stop 100 轮无新 best 就停，避免 300 轮跑到底浪费算力
+    # - guided 0.2 -> 0.15：guided 是旧自己，占比太高会自嗨少学新东西
+    "early-stop-rounds": "100",
+    "mix": "bot:0.15,end:0.05,bc3m:0.15,guided:0.15,lib:0.5",
+    "eval-mix": "bot:0.15,end:0.05,bc3m:0.15,guided:0.15,lib:0.5",
 })
 
 if __name__ == "__main__":
