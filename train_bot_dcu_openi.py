@@ -112,7 +112,7 @@ DEFAULTS.update({
     "library-min-mix": "0",
     "fixed-ladder-band": "0",
     "hp-guard-coef": "0.75",
-    "core-coef": "12.0",
+    "core-coef": "100.0",
     "first-bonus": "4.5",
     "second-bonus": "1.0",
     "core-turn-bonus-coef": "3.0",
@@ -133,7 +133,7 @@ DEFAULTS.update({
     "kl-stop": "0.05",
     "entropy-coef": "0.002",
     # 29套T0/T1体系 dense reward 配置，对齐当前inference shaping强度
-    "t0t1-core-coef": "12.0",
+    "t0t1-core-coef": "100.0",
     "t0t1-transition-coef": "6.0",
     "t0t1-locked-coef": "8.0",
     "t0t1-off-comp-penalty": "6.0",
