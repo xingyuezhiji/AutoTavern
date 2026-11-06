@@ -1,0 +1,348 @@
+{
+  "games": [
+    {
+      "game": "20261104_150637",
+      "rounds": 12,
+      "operations": 38,
+      "action_counts": {
+        "buy": 11,
+        "play_minion": 10,
+        "other_active": 13,
+        "cast_spell": 2,
+        "sell": 2
+      },
+      "top_cards": [
+        [
+          "TB_BaconShop_1p_Reroll_Button",
+          9
+        ],
+        [
+          "BG_CS2_065",
+          7
+        ],
+        [
+          "BGS_002",
+          6
+        ],
+        [
+          "BG21_029",
+          6
+        ],
+        [
+          "BOT_445",
+          5
+        ],
+        [
+          "BG_OG_256",
+          3
+        ],
+        [
+          "EX1_577",
+          3
+        ],
+        [
+          "BGS_021",
+          3
+        ],
+        [
+          "TB_BaconShop_Triples_01",
+          2
+        ],
+        [
+          "TB_BaconShopTechUp02_Button",
+          1
+        ],
+        [
+          "TB_BaconUps_059t",
+          1
+        ],
+        [
+          "TB_BaconShopTechUp03_Button",
+          1
+        ],
+        [
+          "TB_BaconShopLockAll_Button",
+          1
+        ],
+        [
+          "TB_BaconUps_075",
+          1
+        ],
+        [
+          "BG_EX1_534",
+          1
+        ]
+      ],
+      "races": [
+        "BEAST",
+        "DEMON",
+        "DRAENEI",
+        "MECHANICAL",
+        "MURLOC"
+      ]
+    },
+    {
+      "game": "20261104_153641",
+      "rounds": 12,
+      "operations": 215,
+      "action_counts": {
+        "buy": 35,
+        "other_active": 11,
+        "refresh": 42,
+        "play_minion": 54,
+        "cast_spell": 35,
+        "hero_power": 6,
+        "sell": 32
+      },
+      "top_cards": [
+        [
+          "TB_BaconShop_8p_Reroll_Button",
+          42
+        ],
+        [
+          "BG36_703",
+          16
+        ],
+        [
+          "BG36_884",
+          12
+        ],
+        [
+          "EBG_Spell_014",
+          12
+        ],
+        [
+          "BGS_020",
+          10
+        ],
+        [
+          "BG26_524",
+          7
+        ],
+        [
+          "BG36_704",
+          7
+        ],
+        [
+          "BG28_571",
+          6
+        ],
+        [
+          "BG20_HERO_301p",
+          6
+        ],
+        [
+          "BG28_520",
+          6
+        ],
+        [
+          "BG26_354",
+          6
+        ],
+        [
+          "BG36_356",
+          6
+        ],
+        [
+          "BG26_174",
+          5
+        ],
+        [
+          "BG22_202",
+          5
+        ],
+        [
+          "BG28_550",
+          5
+        ]
+      ],
+      "races": [
+        "DEMON",
+        "DRAGON",
+        "MECHANICAL",
+        "MURLOC",
+        "NAGA",
+        "PIRATE",
+        "QUILBOAR",
+        "UNDEAD"
+      ]
+    },
+    {
+      "game": "20261104_224936",
+      "rounds": 13,
+      "operations": 232,
+      "action_counts": {
+        "buy": 31,
+        "play_minion": 40,
+        "hero_power": 11,
+        "cast_spell": 84,
+        "other_active": 19,
+        "sell": 33,
+        "refresh": 14
+      },
+      "top_cards": [
+        [
+          "BG36_640",
+          57
+        ],
+        [
+          "BG20_GEM",
+          53
+        ],
+        [
+          "BG30_123",
+          31
+        ],
+        [
+          "BG36_330",
+          23
+        ],
+        [
+          "BG31_890",
+          14
+        ],
+        [
+          "TB_BaconShop_8p_Reroll_Button",
+          14
+        ],
+        [
+          "TB_BaconShop_HP_084",
+          11
+        ],
+        [
+          "BG33_830",
+          10
+        ],
+        [
+          "BG36_700",
+          10
+        ],
+        [
+          "BG20_100",
+          9
+        ],
+        [
+          "BG36_354",
+          8
+        ],
+        [
+          "BG28_582",
+          8
+        ],
+        [
+          "BG32_236",
+          7
+        ],
+        [
+          "BG26_963",
+          6
+        ],
+        [
+          "BG28_800",
+          6
+        ]
+      ],
+      "races": [
+        "ABERRATION",
+        "DRAGON",
+        "MURLOC",
+        "PIRATE",
+        "QUILBOAR"
+      ]
+    },
+    {
+      "game": "20261104_225059",
+      "rounds": 13,
+      "operations": 224,
+      "action_counts": {
+        "buy": 26,
+        "play_minion": 68,
+        "hero_power": 13,
+        "other_active": 15,
+        "cast_spell": 54,
+        "sell": 30,
+        "refresh": 18
+      },
+      "top_cards": [
+        [
+          "BG28_604",
+          19
+        ],
+        [
+          "TB_BaconShop_8p_Reroll_Button",
+          18
+        ],
+        [
+          "BG25_008",
+          18
+        ],
+        [
+          "BG25_009",
+          14
+        ],
+        [
+          "TB_BaconShop_HP_075",
+          13
+        ],
+        [
+          "BG36_354",
+          12
+        ],
+        [
+          "BG36_515",
+          12
+        ],
+        [
+          "BG25_001",
+          11
+        ],
+        [
+          "BG28_810",
+          10
+        ],
+        [
+          "BG36_764",
+          8
+        ],
+        [
+          "BG31_330",
+          7
+        ],
+        [
+          "BG25_011",
+          6
+        ],
+        [
+          "BG_DEEP_015",
+          6
+        ],
+        [
+          "BGS_004",
+          6
+        ],
+        [
+          "BG31_815",
+          5
+        ]
+      ],
+      "races": [
+        "BEAST",
+        "DEMON",
+        "ELEMENTAL",
+        "MECHANICAL",
+        "MURLOC",
+        "NAGA",
+        "UNDEAD"
+      ]
+    }
+  ],
+  "aggregate_action_counts": {
+    "buy": 103,
+    "play_minion": 172,
+    "other_active": 58,
+    "cast_spell": 175,
+    "sell": 97,
+    "refresh": 74,
+    "hero_power": 30
+  }
+}
