@@ -144,7 +144,7 @@ def install_environment() -> None:
                 print(f"Prebuilt simulator verified source_hash={fingerprint}; "
                       "vendor Torch/NumPy preserved", flush=True)
                 return
-            if os.environ.get("TAVERN_ACCEPT_STALE_SIM") == "1":
+            if os.environ.get("TAVERN_ACCEPT_STALE_SIM") == "1" or os.environ.get("TAVERN_SKIP_BUILD") == "1":
                 # A full Rust rebuild spends 20+ minutes downloading a toolchain
                 # inside the OpenI job. The prebuilt wheel only lacks the new
                 # 37.0.2 cards, while every card used by the 12k ladder library
@@ -156,6 +156,13 @@ def install_environment() -> None:
             print(f"prebuilt simulator source_hash={fingerprint} does not match repo "
                   f"source_hash={repo_fingerprint}; building from source", flush=True)
         else:
+            # No prebuilt wheel committed to git. Allow skipping the 20-min Rust
+            # rebuild if the user opts in (they accept stale cards).
+            if os.environ.get("TAVERN_SKIP_BUILD") == "1" or os.environ.get("TAVERN_ACCEPT_STALE_SIM") == "1":
+                print("WARNING: no prebuilt wheel in repo; TAVERN_ACCEPT_STALE_SIM=1 "
+                      "using vendor taverngym from the repo image instead of Rust build",
+                      flush=True)
+                return
             print("prebuilt simulator wheel missing or checksum mismatch; "
                   "building from source", flush=True)
     # Avoid maturin's implicit Rust bootstrap over a slow overseas connection.

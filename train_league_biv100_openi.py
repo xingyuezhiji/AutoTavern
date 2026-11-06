@@ -8,6 +8,11 @@ is tiny, and taverngym (the bottleneck) is already CPU-bound.
 import os
 import sys
 
+# Skip 20-min Rust rebuild: use the vendor taverngym wheel pre-installed in
+# the OpenI image.  New 37.0.2 cards are unavailable, but the 12k library only
+# uses cards present in the 36.6.3 wheel.
+os.environ.setdefault("TAVERN_ACCEPT_STALE_SIM", "1")
+
 sys.path.insert(0, ".")
 
 import train_league_board_metax as tlm
