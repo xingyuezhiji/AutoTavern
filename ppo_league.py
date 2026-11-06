@@ -1354,7 +1354,7 @@ def add_common(parser):
                         help="pay for reaching tier 4 by turn 7 and tier 5 by turn 9 alive")
     parser.add_argument("--first-bonus", type=float, default=0.5,
                         help="additional terminal reward for first place")
-    parser.add_argument("--second-bonus", type=float, default=0.0,
+    parser.add_argument("--second-bonus", type=float, default=1.0,
                         help="additional terminal reward for second place")
     parser.add_argument("--no-guided-opponent", action="store_true")
     parser.add_argument("--pool-snapshots", default="")
@@ -1411,7 +1411,7 @@ def add_train_args(parser):
                              "grade on stray stats while making a core comp dominate")
     parser.add_argument("--guide-coef", type=float, default=0.6,
                         help="STRATEGY_GUIDE comp/position bonus weight (0 disables it)")
-    parser.add_argument("--core-coef", type=float, default=0.0,
+    parser.add_argument("--core-coef", type=float, default=6.0,
                         help="terminal reward for assembling a HSReplay published core")
     parser.add_argument("--meta-coef", type=float, default=0.0,
                         help="terminal reward weight for bgbuddy hero/trinket/minion/comp "
@@ -1429,9 +1429,9 @@ def add_train_args(parser):
                              "learner gets this coef * ladder_score(its current board) "
                              "so the policy is nudged toward the ladder curve every turn "
                              "instead of only being graded at game end")
-    parser.add_argument("--core-turn-bonus-coef", type=float, default=0.0,
+    parser.add_argument("--core-turn-bonus-coef", type=float, default=1.5,
                         help="one-time shaping reward when a published core gains a new piece")
-    parser.add_argument("--hp-guard-coef", type=float, default=0.0,
+    parser.add_argument("--hp-guard-coef", type=float, default=0.5,
                         help="6-13 回合血量低于 25 时按缺口扣分，抑制卖血冲本")
     parser.add_argument("--compress", type=int, default=0,
                         help="1 = 对 4017 维输入做对称对数压缩（需配套压缩训练的权重）")
