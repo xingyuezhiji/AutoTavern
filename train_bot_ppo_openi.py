@@ -42,7 +42,7 @@ DEFAULTS.update({
     "library-min-mix": "0",
     "fixed-ladder-band": "0",
     "hp-guard-coef": "0.75",
-    "core-coef": "4.0",
+    "core-coef": "6.0",
     "first-bonus": "4.5",
     "second-bonus": "1.0",
     "core-turn-bonus-coef": "1.0",
