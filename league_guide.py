@@ -220,6 +220,31 @@ def hsreplay_composition(board):
             "hsreplay_aligned_mask": mask}
 
 
+def core_purchase_bonus(board_before, shop):
+    """Dense per-turn reward for buying core pieces once a comp is committed.
+
+    The terminal hsreplay_core_score only pays at end-of-game, so the policy
+    never *feels* that buying a specific shop card advances its comp.  This
+    bonus detects an already-started comp (>=2 core pieces on board) and pays
+    0.5 for each shop card that belongs to any core of that comp.
+    """
+    if not shop:
+        return 0.0
+    prof = hsreplay_composition(board_before or [])
+    if prof["hsreplay_core_hits"] < 2:
+        return 0.0
+    comp_title = prof["hsreplay_comp"]
+    for title, core, _races in _hsreplay_cores():
+        if title == comp_title:
+            bonus = 0.0
+            for card in shop:
+                cid = _NORMAL_CIDS.get(card.get("cid"), card.get("cid"))
+                if cid in core:
+                    bonus += 0.5
+            return bonus
+    return 0.0
+
+
 def hsreplay_core_score(board):
     """Return the best verified core-composition progress on a visible board."""
     profile = hsreplay_composition(board)

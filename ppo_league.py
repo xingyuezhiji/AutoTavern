@@ -826,6 +826,10 @@ def ppo_update(learner, critic, optimizer, rows, placements, profiles, args, ref
         # Optional intermediate per-turn shaping reward stored per decision (7th tuple).
         intermediates = [float(step[6]) if len(step) > 6 else 0.0 for step in episode]
         shaping_total = float(sum(intermediates))
+        # Clip the terminal+shaping total: with large coefs (e.g. core) a single
+        # comp-aligned run produces rewards that drown placement and blow up the
+        # value head. Keep placement unscaled but cap the shaping contribution.
+        shaping_total = max(-20.0, min(shaping_total, 30.0))
         episode_rewards.append(terminal + shaping_total)
         targets = [0.0] * len(episode)
         gae, next_value = 0.0, 0.0
