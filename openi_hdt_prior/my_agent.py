@@ -14,7 +14,7 @@ import torch
 REPO = Path("/tmp/openi-autotavern")
 sys.path.insert(0, str(REPO))
 
-CKPT = os.environ.get("BEST_PT", str(Path.home() / "Downloads" / "best.pt"))
+CKPT = os.environ.get("BEST_PT", str(Path(__file__).resolve().with_name("best.pt")))
 
 T0T1 = json.loads((REPO / "data" / "recommendation-local-t0t1.json").read_text())
 
