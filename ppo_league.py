@@ -626,7 +626,10 @@ def rollout(learner, critic, pool, games, seed, device, *, stochastic, mix, rule
             strength=None, difficulty=1.0, synth_board=True, turn_bonus_coef=0.0,
             core_turn_bonus_coef=0.0, hp_guard_coef=0.0,
             quantile_lo=0.10, quantile_hi=0.95, commit_args=None):
-    active = [taverngym.Game(seed + i) for i in range(games)]
+    # 37.2 规则（fork taverngym-37.2 的 {"preset": "37.2"}）：赛季黑赐关闭、Timewarp 回归、
+    # 无赛季饰品。旧引擎（无 preset 字段）会拒绝该 config——由 config 校验报错提示。
+    rules_372 = json.dumps({"preset": "37.2"})
+    active = [taverngym.Game(seed + i, rules_372) for i in range(games)]
     learner_seats = [i % NUM_SEATS for i in range(games)]
     rng = np.random.default_rng(seed ^ 0x5EED)
     lineups = fixed_lineups or [pool.sample_lineup(rng, mix) for _ in range(games)]

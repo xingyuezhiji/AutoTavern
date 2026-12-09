@@ -108,7 +108,13 @@ def _validate_core_cards():
                 ids |= found
         cores[race] = frozenset(ids)
     if missing:
-        raise ValueError(f"STRATEGY_GUIDE core cards missing from the pool: {sorted(missing)}")
+        # 37.2 fork pool differs from the 36.x names this guide was written for;
+        # degrade gracefully (empty core sets -> zero comp/guide bonus) instead of
+        # aborting the whole training run. --guide-coef 0 / --commit-coef 0 keep
+        # the reward clean.
+        print(f"[league_guide] WARNING: {len(missing)} core names missing from pool; "
+              f"guide/commit shaping degrades to 0 for those comps "
+              f"(set --guide-coef 0 to silence): {sorted(missing)[:6]}...", flush=True)
     _CORE_CIDS = cores
 
 
