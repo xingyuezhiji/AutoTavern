@@ -1,0 +1,4 @@
+dist/
+target/
+python/taverngym/__pycache__/
+python/taverngym/_core.abi3.so

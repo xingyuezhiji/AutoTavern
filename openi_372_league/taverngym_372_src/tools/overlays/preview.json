@@ -1,0 +1,4847 @@
+{
+ "meta": {
+  "preview": "37.2 patch preview (official early look 2026-11-23; values unconfirmed until release 12-01)"
+ },
+ "cards": [
+  {
+   "id": "PREVIEW_001",
+   "kind": "minion",
+   "name": "Ambitious Cannoneer",
+   "name_zh": "豪壮的火炮手",
+   "tier": 2,
+   "atk": 1,
+   "hp": 7,
+   "races": [
+    "PIRATE"
+   ],
+   "keywords": [
+    "MISSION",
+    "TRIGGER_VISUAL"
+   ],
+   "text": "Mission: End your turn with this at 7 Attack or higher to increase your maximum Gold by 1.",
+   "text_zh": "使命：在你的回合结束时本随从具有7点或以上攻击力，即可使你的铸币上限提高1枚。",
+   "pools": [
+    "minion"
+   ],
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed"
+  },
+  {
+   "id": "PREVIEW_002",
+   "kind": "minion",
+   "name": "Ambitious Recruit",
+   "name_zh": "豪壮的新兵",
+   "tier": 4,
+   "atk": 6,
+   "hp": 6,
+   "races": [
+    "MURLOC"
+   ],
+   "keywords": [
+    "BATTLECRY"
+   ],
+   "text": "Battlecry: Give a minion in your hand +6/+6. (Improved by Tavern spells you've cast this turn!)",
+   "text_zh": "战吼：使你手牌中的一张随从牌获得+6/+6。（在本回合中你每施放过一个酒馆法术都会提升！）",
+   "pools": [
+    "minion"
+   ],
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed",
+   "golden": {
+    "text": "Battlecry: Give a minion in your hand +12/+12. (Improved by Tavern spells you've cast this turn!)",
+    "text_zh": "战吼：使你手牌中的一张随从牌获得+12/+12。（在本回合中你每施放过一个酒馆法术都会提升！）"
+   }
+  },
+  {
+   "id": "PREVIEW_003",
+   "kind": "minion",
+   "name": "Bloodfin Scholar",
+   "name_zh": "血鳍智者",
+   "tier": 5,
+   "atk": 6,
+   "hp": 8,
+   "races": [
+    "MURLOC"
+   ],
+   "keywords": [
+    "END_OF_TURN_TRIGGER"
+   ],
+   "text": "At the end of your turn, cast a copy of the left-most Tavern spell in your hand (targets this if possible).",
+   "text_zh": "在你的回合结束时，施放你手牌中最左边的酒馆法术牌的一张复制（尽可能以本随从为目标）。",
+   "pools": [
+    "minion"
+   ],
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed"
+  },
+  {
+   "id": "PREVIEW_004",
+   "kind": "minion",
+   "name": "Bot Launcher",
+   "name_zh": "机器人发射机",
+   "tier": 3,
+   "atk": 3,
+   "hp": 1,
+   "races": [
+    "MECHANICAL"
+   ],
+   "keywords": [
+    "DIVINE_SHIELD",
+    "MISSION",
+    "TRIGGER_VISUAL"
+   ],
+   "text": "Divine Shield. Mission: Once 5 friendly minions lose Divine Shield, get two random Magnetic Mechs.",
+   "text_zh": "圣盾。使命：一旦5个友方随从失去圣盾，随机获取两张磁力机械牌。",
+   "pools": [
+    "minion"
+   ],
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed"
+  },
+  {
+   "id": "PREVIEW_005",
+   "kind": "minion",
+   "name": "Brutal Bristlethorn",
+   "name_zh": "残暴的刺棘野猪人",
+   "tier": 4,
+   "atk": 4,
+   "hp": 7,
+   "races": [
+    "QUILBOAR"
+   ],
+   "keywords": [
+    "TRIGGER_VISUAL"
+   ],
+   "text": "After you spend 5 Gold, gain a random Bonus Keyword until next turn. (5 left!)",
+   "text_zh": "在你花掉5枚铸币后，直到下回合，随机获得一个额外关键词。（还剩5枚！）",
+   "pools": [
+    "minion"
+   ],
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed"
+  },
+  {
+   "id": "PREVIEW_006",
+   "kind": "minion",
+   "name": "Crafty Cookfire",
+   "name_zh": "整蛊灶火",
+   "tier": 4,
+   "atk": 7,
+   "hp": 7,
+   "races": [
+    "ELEMENTAL"
+   ],
+   "keywords": [
+    "MISSION",
+    "TRIGGER_VISUAL"
+   ],
+   "text": "Mission: Once friendly minions gain Bonus Keywords 8 times, get an Elemental of Surprise. (8 left!)",
+   "text_zh": "使命：一旦友方随从获得额外关键词总计8次，获取一张惊喜元素。（还剩8次！）",
+   "pools": [
+    "minion"
+   ],
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed"
+  },
+  {
+   "id": "PREVIEW_007",
+   "kind": "minion",
+   "name": "Crooked Banker",
+   "name_zh": "违规的银行职员",
+   "tier": 4,
+   "atk": 5,
+   "hp": 6,
+   "races": [
+    "PIRATE"
+   ],
+   "keywords": [
+    "TRIGGER_VISUAL"
+   ],
+   "text": "Activate (1): Reduce the cost of cards in the Tavern by (1).",
+   "text_zh": "发动（1）：酒馆中卡牌消耗的铸币减少（1）枚。",
+   "pools": [
+    "minion"
+   ],
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed"
+  },
+  {
+   "id": "PREVIEW_008",
+   "kind": "minion",
+   "name": "Crypt Crawler",
+   "name_zh": "地穴爬行者",
+   "tier": 3,
+   "atk": 5,
+   "hp": 6,
+   "races": [
+    "UNDEAD"
+   ],
+   "keywords": [
+    "MISSION",
+    "TRIGGER_VISUAL"
+   ],
+   "text": "Mission: Once 18 friendly minions die, your Undead have +10 Attack this game, wherever they are. (18 left!)",
+   "text_zh": "使命：一旦18个友方随从死亡，在本局对战中你的亡灵拥有+10攻击力（无论它们在哪）。（还剩18个！）",
+   "pools": [
+    "minion"
+   ],
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed",
+   "golden": {
+    "text": "Mission: Once 18 friendly minions die, your Undead have +20 Attack this game, wherever they are. (18 left!)",
+    "text_zh": "使命：一旦18个友方随从死亡，在本局对战中你的亡灵拥有+20攻击力（无论它们在哪）。（还剩18个！）"
+   }
+  },
+  {
+   "id": "PREVIEW_009",
+   "kind": "minion",
+   "name": "Cunning Chameleon",
+   "name_zh": "狡诈的变色龙",
+   "tier": 4,
+   "atk": 9,
+   "hp": 3,
+   "races": [
+    "BEAST"
+   ],
+   "keywords": [
+    "DISCOVER",
+    "TRIGGER_VISUAL"
+   ],
+   "text": "Activate (2): Discover a Deathrattle minion. Copy its Deathrattle until next turn.",
+   "text_zh": "发动（2）：发现一张亡语随从牌。直到下回合，复制其亡语。",
+   "pools": [
+    "minion"
+   ],
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed"
+  },
+  {
+   "id": "PREVIEW_010",
+   "kind": "minion",
+   "name": "Cut-rate Crewman",
+   "name_zh": "廉价船员",
+   "tier": 1,
+   "atk": 2,
+   "hp": 2,
+   "races": [
+    "PIRATE"
+   ],
+   "keywords": [
+    "TAUNT",
+    "TRIGGER_VISUAL"
+   ],
+   "text": "Taunt. This costs (2).",
+   "text_zh": "嘲讽。本随从消耗的铸币为（2）枚。",
+   "pools": [
+    "minion"
+   ],
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed",
+   "cost": 2
+  },
+  {
+   "id": "PREVIEW_011",
+   "kind": "minion",
+   "name": "Dauntless Adventurer",
+   "name_zh": "无畏的冒险者",
+   "tier": 5,
+   "atk": 4,
+   "hp": 4,
+   "races": [
+    "QUILBOAR"
+   ],
+   "keywords": [
+    "BATTLECRY"
+   ],
+   "text": "Battlecry: This plays 2 Blood Gems on a friendly Quilboar. (Improved by each different Bonus Keyword in your warband!)",
+   "text_zh": "战吼：本随从对一个友方野猪人施放2张鲜血宝石。（你的战队中每有一个不同的额外关键词都会提升！）",
+   "pools": [
+    "minion"
+   ],
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed"
+  },
+  {
+   "id": "PREVIEW_012",
+   "kind": "minion",
+   "name": "Defense Mechanism",
+   "name_zh": "防御机械体",
+   "tier": 5,
+   "atk": 3,
+   "hp": 10,
+   "races": [
+    "MECHANICAL"
+   ],
+   "keywords": [
+    "TAUNT",
+    "TRIGGER_VISUAL"
+   ],
+   "text": "Taunt. Whenever this is attacked, give a different friendly minion Divine Shield.",
+   "text_zh": "嘲讽。每当本随从被攻击，使一个不同的友方随从获得圣盾。",
+   "pools": [
+    "minion"
+   ],
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed"
+  },
+  {
+   "id": "PREVIEW_013",
+   "kind": "minion",
+   "name": "Desert Duelist",
+   "name_zh": "沙漠决斗者",
+   "tier": 6,
+   "atk": 6,
+   "hp": 6,
+   "races": [
+    "ELEMENTAL"
+   ],
+   "keywords": [
+    "TRIGGER_VISUAL"
+   ],
+   "text": "Whenever a friendly minion gains a Bonus Keyword, give your minions +6/+6.",
+   "text_zh": "每当一个友方随从获得一个额外关键词，使你的随从获得+6/+6。",
+   "pools": [
+    "minion"
+   ],
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed",
+   "golden": {
+    "text": "Whenever a friendly minion gains a Bonus Keyword, give your minions +12/+12.",
+    "text_zh": "每当一个友方随从获得一个额外关键词，使你的随从获得+12/+12。"
+   }
+  },
+  {
+   "id": "PREVIEW_014",
+   "kind": "minion",
+   "name": "Driftaway Djinni",
+   "name_zh": "飘荡灯神",
+   "tier": 3,
+   "atk": 6,
+   "hp": 5,
+   "races": [
+    "ELEMENTAL"
+   ],
+   "keywords": [
+    "TRIGGER_VISUAL"
+   ],
+   "text": "Whenever a friendly minion gains a Bonus Keyword, gain +3/+4.",
+   "text_zh": "每当一个友方随从获得一个额外关键词，获得+3/+4。",
+   "pools": [
+    "minion"
+   ],
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed",
+   "golden": {
+    "text": "Whenever a friendly minion gains a Bonus Keyword, gain +6/+8.",
+    "text_zh": "每当一个友方随从获得一个额外关键词，获得+6/+8。"
+   }
+  },
+  {
+   "id": "PREVIEW_015",
+   "kind": "minion",
+   "name": "Eclectic Musician",
+   "name_zh": "多面乐师",
+   "tier": 5,
+   "atk": 6,
+   "hp": 6,
+   "races": [],
+   "keywords": [
+    "END_OF_TURN_TRIGGER"
+   ],
+   "text": "At the end of your turn, give a friendly minion of each type +3/+3 and improve this.",
+   "text_zh": "在你的回合结束时，使每个类型的各一个友方随从获得+3/+3并提升此效果。",
+   "pools": [
+    "minion"
+   ],
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed",
+   "golden": {
+    "text": "At the end of your turn, give a friendly minion of each type +6/+6 and improve this.",
+    "text_zh": "在你的回合结束时，使每个类型的各一个友方随从获得+6/+6并提升此效果。"
+   }
+  },
+  {
+   "id": "PREVIEW_016",
+   "kind": "minion",
+   "name": "Effusive Dancer",
+   "name_zh": "热火舞者",
+   "tier": 4,
+   "atk": 4,
+   "hp": 4,
+   "races": [
+    "ELEMENTAL"
+   ],
+   "keywords": [
+    "BATTLECRY",
+    "DEATHRATTLE"
+   ],
+   "text": "Battlecry and Deathrattle: Get a random Elemental Invocation.",
+   "text_zh": "战吼，亡语：随机获取一张元素祈咒。",
+   "pools": [
+    "minion"
+   ],
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed"
+  },
+  {
+   "id": "PREVIEW_017",
+   "kind": "minion",
+   "name": "Elder Moonbeast",
+   "name_zh": "年迈的枭兽",
+   "tier": 6,
+   "atk": 9,
+   "hp": 9,
+   "races": [
+    "BEAST"
+   ],
+   "keywords": [
+    "TRIGGER_VISUAL"
+   ],
+   "text": "Whenever you cast a spell on this, give your Beasts +2/+2 this game (wherever they are).",
+   "text_zh": "每当你对本随从施放法术，使你的野兽在本局对战中获得+2/+2（无论它们在哪）。",
+   "pools": [
+    "minion"
+   ],
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed",
+   "golden": {
+    "text": "Whenever you cast a spell on this, give your Beasts +4/+4 this game (wherever they are).",
+    "text_zh": "每当你对本随从施放法术，使你的野兽在本局对战中获得+4/+4（无论它们在哪）。"
+   }
+  },
+  {
+   "id": "PREVIEW_018",
+   "kind": "minion",
+   "name": "Erupting Eyestalk",
+   "name_zh": "迸裂眼柄",
+   "tier": 3,
+   "atk": 1,
+   "hp": 6,
+   "races": [
+    "ABERRATION"
+   ],
+   "keywords": [
+    "TRIGGER_VISUAL"
+   ],
+   "text": "Whenever you summon an Aberration, give this and your Deity +2/+1.",
+   "text_zh": "每当你召唤一个畸变怪，使本随从和你的神明获得+2/+1。",
+   "pools": [
+    "minion"
+   ],
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed",
+   "golden": {
+    "text": "Whenever you summon an Aberration, give this and your Deity +4/+2.",
+    "text_zh": "每当你召唤一个畸变怪，使本随从和你的神明获得+4/+2。"
+   }
+  },
+  {
+   "id": "PREVIEW_019",
+   "kind": "minion",
+   "name": "Faceless Necromancer",
+   "name_zh": "无面通灵师",
+   "tier": 3,
+   "atk": 5,
+   "hp": 1,
+   "races": [
+    "ABERRATION"
+   ],
+   "keywords": [
+    "REBORN",
+    "TRIGGER_VISUAL"
+   ],
+   "text": "Reborn. Activate (0): Discard a card to give your left-most Aberration Reborn until next turn.",
+   "text_zh": "复生。发动（0）：弃掉一张牌，使你最左边的畸变怪获得直到下回合的复生。",
+   "pools": [
+    "minion"
+   ],
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed"
+  },
+  {
+   "id": "PREVIEW_020",
+   "kind": "minion",
+   "name": "Flying Monkey",
+   "name_zh": "飞猴",
+   "tier": 3,
+   "atk": 4,
+   "hp": 4,
+   "races": [
+    "BEAST"
+   ],
+   "keywords": [
+    "DEATHRATTLE"
+   ],
+   "text": "Deathrattle: Get 2 Tavern Dish Bananas.",
+   "text_zh": "亡语：获取2张香蕉果盘。",
+   "pools": [
+    "minion"
+   ],
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed"
+  },
+  {
+   "id": "PREVIEW_021",
+   "kind": "minion",
+   "name": "Freedom Fighter",
+   "name_zh": "自由斗士",
+   "tier": 5,
+   "atk": 6,
+   "hp": 6,
+   "races": [
+    "PIRATE"
+   ],
+   "keywords": [
+    "TRIGGER_VISUAL"
+   ],
+   "text": "Whenever you buy a card that costs (2) or less, give your Pirates +4/+4.",
+   "text_zh": "每当你购买消耗为（2）或以下的牌，使你的海盗获得+4/+4。",
+   "pools": [
+    "minion"
+   ],
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed",
+   "golden": {
+    "text": "Whenever you buy a card that costs (2) or less, give your Pirates +8/+8.",
+    "text_zh": "每当你购买消耗为（2）或以下的牌，使你的海盗获得+8/+8。"
+   }
+  },
+  {
+   "id": "PREVIEW_022",
+   "kind": "minion",
+   "name": "Future Fighter",
+   "name_zh": "未来的斗士",
+   "tier": 2,
+   "atk": 2,
+   "hp": 2,
+   "races": [
+    "DRAGON"
+   ],
+   "keywords": [
+    "END_OF_TURN_TRIGGER"
+   ],
+   "text": "At the end of your turn, reduce the cost of the next Battlecry minion you buy by (1).",
+   "text_zh": "在你的回合结束时，使你购买的下一张战吼随从牌的消耗减少（1）枚。",
+   "pools": [
+    "minion"
+   ],
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed"
+  },
+  {
+   "id": "PREVIEW_023",
+   "kind": "minion",
+   "name": "Gorloc Gardener",
+   "name_zh": "鳄鱼人园丁",
+   "tier": 5,
+   "atk": 4,
+   "hp": 6,
+   "races": [
+    "MURLOC"
+   ],
+   "keywords": [
+    "TRIGGER_VISUAL"
+   ],
+   "text": "After you play 3 minions, get a random Tier 3 Tavern spell. (3 left!)",
+   "text_zh": "在你使用3张随从牌后，随机获取一张等级3的酒馆法术牌。（还剩3张！）",
+   "pools": [
+    "minion"
+   ],
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed"
+  },
+  {
+   "id": "PREVIEW_024",
+   "kind": "minion",
+   "name": "Graveyard Skulker",
+   "name_zh": "墓地潜伏者",
+   "tier": 3,
+   "atk": 5,
+   "hp": 5,
+   "races": [
+    "UNDEAD"
+   ],
+   "keywords": [
+    "TRIGGER_VISUAL"
+   ],
+   "text": "Activate (0): Destroy another friendly Undead to gain 2 Gold.",
+   "text_zh": "发动（0）：消灭一个其他友方亡灵以获得2枚铸币。",
+   "pools": [
+    "minion"
+   ],
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed"
+  },
+  {
+   "id": "PREVIEW_025",
+   "kind": "minion",
+   "name": "Great Direwolf",
+   "name_zh": "巨硕恐狼",
+   "tier": 4,
+   "atk": 6,
+   "hp": 6,
+   "races": [
+    "BEAST"
+   ],
+   "keywords": [
+    "BACON_RALLY"
+   ],
+   "text": "Rally: Get a Goldrinn's Blessing.",
+   "text_zh": "进击：获取一张戈德林的祝福。",
+   "pools": [
+    "minion"
+   ],
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed"
+  },
+  {
+   "id": "PREVIEW_026",
+   "kind": "minion",
+   "name": "Great Wolf Cub",
+   "name_zh": "巨狼幼崽",
+   "tier": 3,
+   "atk": 4,
+   "hp": 5,
+   "races": [
+    "BEAST"
+   ],
+   "keywords": [
+    "BATTLECRY"
+   ],
+   "text": "Battlecry: Get a Goldrinn's Blessing.",
+   "text_zh": "战吼：获取一张戈德林的祝福。",
+   "pools": [
+    "minion"
+   ],
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed"
+  },
+  {
+   "id": "PREVIEW_027",
+   "kind": "minion",
+   "name": "Greymist Infiltrator",
+   "name_zh": "灰雾渗透者",
+   "tier": 3,
+   "atk": 4,
+   "hp": 6,
+   "races": [
+    "MURLOC"
+   ],
+   "keywords": [
+    "MISSION",
+    "TRIGGER_VISUAL"
+   ],
+   "text": "Mission: Once this takes 20 damage, get a Big Brann Play. (20 left!)",
+   "text_zh": "使命：一旦本随从受到20点伤害，获取一张布莱恩的好戏。（还剩20点！）",
+   "pools": [
+    "minion"
+   ],
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed"
+  },
+  {
+   "id": "PREVIEW_028",
+   "kind": "minion",
+   "name": "Hammer Hero",
+   "name_zh": "硬锤英雄",
+   "tier": 4,
+   "atk": 4,
+   "hp": 4,
+   "races": [
+    "MECHANICAL"
+   ],
+   "keywords": [
+    "TRIGGER_VISUAL"
+   ],
+   "text": "After a friendly minion loses Divine Shield, give your minions +1/+1. After you Magnetize, improve this.",
+   "text_zh": "在一个友方随从失去圣盾后，使你的随从获得+1/+1。在你磁力吸附之后，提升此效果。",
+   "pools": [
+    "minion"
+   ],
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed",
+   "golden": {
+    "text": "After a friendly minion loses Divine Shield, give your minions +2/+2. After you Magnetize, improve this.",
+    "text_zh": "在一个友方随从失去圣盾后，使你的随从获得+2/+2。在你磁力吸附之后，提升此效果。"
+   }
+  },
+  {
+   "id": "PREVIEW_029",
+   "kind": "minion",
+   "name": "Hardy Felhound",
+   "name_zh": "强韧地狱犬",
+   "tier": 2,
+   "atk": 1,
+   "hp": 4,
+   "races": [
+    "DEMON"
+   ],
+   "keywords": [
+    "RESILIENT"
+   ],
+   "text": "Resilient.",
+   "text_zh": "坚韧。",
+   "pools": [
+    "minion"
+   ],
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed"
+  },
+  {
+   "id": "PREVIEW_030",
+   "kind": "minion",
+   "name": "Hostile Haggler",
+   "name_zh": "恶意砍价者",
+   "tier": 2,
+   "atk": 3,
+   "hp": 4,
+   "races": [
+    "PIRATE"
+   ],
+   "keywords": [
+    "TRIGGER_VISUAL"
+   ],
+   "text": "At the start of your turn, reduce the cost of two random cards in the Tavern by (1).",
+   "text_zh": "在你的回合开始时，随机使酒馆中两张牌的消耗减少（1）枚。",
+   "pools": [
+    "minion"
+   ],
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed"
+  },
+  {
+   "id": "PREVIEW_031",
+   "kind": "minion",
+   "name": "Imp-erial",
+   "name_zh": "小鬼大帝",
+   "tier": 3,
+   "atk": 4,
+   "hp": 6,
+   "races": [
+    "DEMON"
+   ],
+   "keywords": [
+    "TAUNT",
+    "RESILIENT",
+    "MISSION",
+    "TRIGGER_VISUAL"
+   ],
+   "text": "Taunt, Resilient. Mission: Once this is attacked 5 times, get a random Golden Demon. (5 left!)",
+   "text_zh": "嘲讽。坚韧。使命：一旦本随从被攻击5次，随机获取一张金色恶魔牌。（还剩5次！）",
+   "pools": [
+    "minion"
+   ],
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed"
+  },
+  {
+   "id": "PREVIEW_032",
+   "kind": "minion",
+   "name": "Land Upheaver",
+   "name_zh": "裂地元素",
+   "tier": 6,
+   "atk": 8,
+   "hp": 3,
+   "races": [
+    "ELEMENTAL"
+   ],
+   "keywords": [
+    "DEATHRATTLE"
+   ],
+   "text": "Deathrattle: Give your Elementals +2/+2. (Improved by each Elemental you played this game!)",
+   "text_zh": "亡语：使你的元素获得+2/+2。（在本局对战中，你每使用过一张元素牌都会提升！）",
+   "pools": [
+    "minion"
+   ],
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed",
+   "golden": {
+    "text": "Deathrattle: Give your Elementals +4/+4. (Improved by each Elemental you played this game!)",
+    "text_zh": "亡语：使你的元素获得+4/+4。（在本局对战中，你每使用过一张元素牌都会提升！）"
+   }
+  },
+  {
+   "id": "PREVIEW_033",
+   "kind": "minion",
+   "name": "Light Generator",
+   "name_zh": "明光生成机",
+   "tier": 6,
+   "atk": 6,
+   "hp": 6,
+   "races": [
+    "MECHANICAL"
+   ],
+   "keywords": [
+    "TRIGGER_VISUAL"
+   ],
+   "text": "After a friendly minion loses Divine Shield, your Tavern spells give an extra +1 Attack this game.",
+   "text_zh": "在一个友方随从失去圣盾后，你的酒馆法术在本局对战中使随从额外获得+1攻击力。",
+   "pools": [
+    "minion"
+   ],
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed",
+   "golden": {
+    "text": "After a friendly minion loses Divine Shield, your Tavern spells give an extra +2 Attack this game.",
+    "text_zh": "在一个友方随从失去圣盾后，你的酒馆法术在本局对战中使随从额外获得+2攻击力。"
+   }
+  },
+  {
+   "id": "PREVIEW_034",
+   "kind": "minion",
+   "name": "Loti, Devilsaur Form",
+   "name_zh": "罗缇，魔暴龙形态",
+   "tier": 5,
+   "atk": 10,
+   "hp": 10,
+   "races": [
+    "BEAST"
+   ],
+   "keywords": [
+    "MISSION",
+    "TRIGGER_VISUAL"
+   ],
+   "text": "Mission: Once this deals 60 damage, get a random Tier 7 minion. (60 left!)",
+   "text_zh": "使命：一旦本随从造成60点伤害，随机获取一张等级7的随从牌。（还剩60点！）",
+   "pools": [
+    "minion"
+   ],
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed"
+  },
+  {
+   "id": "PREVIEW_035",
+   "kind": "minion",
+   "name": "Merciless Warden",
+   "name_zh": "无情的看守",
+   "tier": 6,
+   "atk": 5,
+   "hp": 11,
+   "races": [
+    "ABERRATION"
+   ],
+   "keywords": [
+    "AVENGE"
+   ],
+   "text": "Avenge (4): Deal damage equal to this minion's Attack to the highest-Health enemy minion.",
+   "text_zh": "复仇（4）：对生命值最高的敌方随从造成等同于本随从攻击力的伤害。",
+   "pools": [
+    "minion"
+   ],
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed"
+  },
+  {
+   "id": "PREVIEW_036",
+   "kind": "minion",
+   "name": "Nonchalant Napper",
+   "name_zh": "散漫的睡魔",
+   "tier": 5,
+   "atk": 6,
+   "hp": 5,
+   "races": [
+    "DEMON"
+   ],
+   "keywords": [
+    "RESILIENT",
+    "TRIGGER_VISUAL"
+   ],
+   "text": "Resilient. Whenever this is attacked, get a random Tavern spell.",
+   "text_zh": "坚韧。每当本随从被攻击时，随机获取一张酒馆法术牌。",
+   "pools": [
+    "minion"
+   ],
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed"
+  },
+  {
+   "id": "PREVIEW_037",
+   "kind": "minion",
+   "name": "Obsessive Artisan",
+   "name_zh": "着魔的工匠",
+   "tier": 2,
+   "atk": 4,
+   "hp": 4,
+   "races": [],
+   "keywords": [
+    "MISSION",
+    "DISCOVER",
+    "TRIGGER_VISUAL"
+   ],
+   "text": "Mission: Buy 5 cards to Discover a Tier 4 minion. (5 left!)",
+   "text_zh": "使命：购买5张牌，即可发现一个等级4的随从。（还剩5张！）",
+   "pools": [
+    "minion"
+   ],
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed"
+  },
+  {
+   "id": "PREVIEW_038",
+   "kind": "minion",
+   "name": "Ominous Ooze",
+   "name_zh": "噩兆软泥怪",
+   "tier": 5,
+   "atk": 5,
+   "hp": 3,
+   "races": [
+    "ABERRATION"
+   ],
+   "keywords": [
+    "BATTLECRY",
+    "DEATHRATTLE"
+   ],
+   "text": "Battlecry and Deathrattle: Get a Growing Ooze.",
+   "text_zh": "战吼，亡语：获取一张成长软泥怪。",
+   "pools": [
+    "minion"
+   ],
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed"
+  },
+  {
+   "id": "PREVIEW_039",
+   "kind": "minion",
+   "name": "Ossifier",
+   "name_zh": "化骨亡灵",
+   "tier": 4,
+   "atk": 4,
+   "hp": 4,
+   "races": [
+    "UNDEAD"
+   ],
+   "keywords": [
+    "TRIGGER_VISUAL"
+   ],
+   "text": "Whenever you cast a spell on this, summon a 1/1 Skeleton. (3 times per turn.)",
+   "text_zh": "每当你对本随从施放法术，召唤一个1/1的骷髅。（每回合限3次。）",
+   "pools": [
+    "minion"
+   ],
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed; golden: two plain Skeletons (user 11-25; golden text written here, not official)",
+   "golden": {
+    "text": "Whenever you cast a spell on this, summon two 1/1 Skeletons. (3 times per turn.)",
+    "text_zh": "每当你对本随从施放法术，召唤两个1/1的骷髅。（每回合限3次。）"
+   }
+  },
+  {
+   "id": "PREVIEW_040",
+   "kind": "minion",
+   "name": "Pain Promoter",
+   "name_zh": "痛苦汇集者",
+   "tier": 4,
+   "atk": 6,
+   "hp": 3,
+   "races": [
+    "DEMON"
+   ],
+   "keywords": [
+    "TRIGGER_VISUAL"
+   ],
+   "text": "Has +1/+2 for each damage your hero has taken this game (wherever this is).",
+   "text_zh": "在本局对战中，你的英雄每受到过一点伤害，便拥有+1/+2（无论本随从在哪）。",
+   "pools": [
+    "minion"
+   ],
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed",
+   "golden": {
+    "text": "Has +2/+4 for each damage your hero has taken this game (wherever this is).",
+    "text_zh": "在本局对战中，你的英雄每受到过一点伤害，便拥有+2/+4（无论本随从在哪）。"
+   }
+  },
+  {
+   "id": "PREVIEW_041",
+   "kind": "minion",
+   "name": "Patrolling Gargoyle",
+   "name_zh": "巡逻石像鬼",
+   "tier": 2,
+   "atk": 3,
+   "hp": 3,
+   "races": [
+    "UNDEAD"
+   ],
+   "keywords": [
+    "BATTLECRY"
+   ],
+   "text": "Battlecry: Get an Unholy Ritual.",
+   "text_zh": "战吼：获取一张邪恶仪式。",
+   "pools": [
+    "minion"
+   ],
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed"
+  },
+  {
+   "id": "PREVIEW_042",
+   "kind": "minion",
+   "name": "Patron Gatherer",
+   "name_zh": "聚集的奴隶主",
+   "tier": 1,
+   "atk": 2,
+   "hp": 3,
+   "races": [],
+   "keywords": [
+    "MISSION",
+    "TRIGGER_VISUAL"
+   ],
+   "text": "Mission: Fill your warband to give your minions +2/+1 permanently.",
+   "text_zh": "使命：填满你的战队，即可使你的随从永久获得+2/+1。",
+   "pools": [
+    "minion"
+   ],
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed",
+   "golden": {
+    "text": "Mission: Fill your warband to give your minions +4/+2 permanently.",
+    "text_zh": "使命：填满你的战队，即可使你的随从永久获得+4/+2。"
+   }
+  },
+  {
+   "id": "PREVIEW_043",
+   "kind": "minion",
+   "name": "Prototype Builder",
+   "name_zh": "原型构筑机",
+   "tier": 3,
+   "atk": 1,
+   "hp": 1,
+   "races": [
+    "MECHANICAL"
+   ],
+   "keywords": [
+    "TRIGGER_VISUAL"
+   ],
+   "text": "Once you have space each combat, summon an Ancestral Automaton. Give it this minion's Bonus Keywords.",
+   "text_zh": "每场战斗中，一旦你有空位，召唤一个星元自动机。使其获得本随从的额外关键词。",
+   "pools": [
+    "minion"
+   ],
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed"
+  },
+  {
+   "id": "PREVIEW_044",
+   "kind": "minion",
+   "name": "Ribbiting Magician",
+   "name_zh": "蛙鸣魔法师",
+   "tier": 5,
+   "atk": 4,
+   "hp": 8,
+   "races": [
+    "BEAST"
+   ],
+   "keywords": [
+    "AVENGE"
+   ],
+   "text": "Avenge (4): Your Tavern spells give an extra +1/+2 this game.",
+   "text_zh": "复仇（4）：在本局对战中，你的酒馆法术使随从额外获得+1/+2。",
+   "pools": [
+    "minion"
+   ],
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed",
+   "golden": {
+    "text": "Avenge (4): Your Tavern spells give an extra +2/+4 this game.",
+    "text_zh": "复仇（4）：在本局对战中，你的酒馆法术使随从额外获得+2/+4。"
+   }
+  },
+  {
+   "id": "PREVIEW_045",
+   "kind": "minion",
+   "name": "Ruthless Pursuer",
+   "name_zh": "无情的追猎者",
+   "tier": 3,
+   "atk": 4,
+   "hp": 3,
+   "races": [
+    "PIRATE"
+   ],
+   "keywords": [
+    "TRIGGER_VISUAL"
+   ],
+   "text": "When you sell this, Refresh the Tavern with two extra Bounties that cost (1).",
+   "text_zh": "当你出售本随从时，刷新酒馆，使其中额外加入两张消耗为（1）的悬赏令。",
+   "pools": [
+    "minion"
+   ],
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed"
+  },
+  {
+   "id": "PREVIEW_046",
+   "kind": "minion",
+   "name": "Saronite Colossus",
+   "name_zh": "萨隆邪铁巨怪",
+   "tier": 4,
+   "atk": 4,
+   "hp": 6,
+   "races": [
+    "UNDEAD"
+   ],
+   "keywords": [
+    "TRIGGER_VISUAL"
+   ],
+   "text": "Whenever you would summon an excess minion, give your highest-Health minion +10/+10.",
+   "text_zh": "每当你即将召唤放不下的随从，使你生命值最高的随从获得+10/+10。",
+   "pools": [
+    "minion"
+   ],
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed",
+   "golden": {
+    "text": "Whenever you would summon an excess minion, give your highest-Health minion +20/+20.",
+    "text_zh": "每当你即将召唤放不下的随从，使你生命值最高的随从获得+20/+20。"
+   }
+  },
+  {
+   "id": "PREVIEW_047",
+   "kind": "minion",
+   "name": "Scaled Sovereign",
+   "name_zh": "鳞甲龙君",
+   "tier": 6,
+   "atk": 5,
+   "hp": 7,
+   "races": [
+    "DRAGON"
+   ],
+   "keywords": [
+    "TRIGGER_VISUAL"
+   ],
+   "text": "Activate (2): Cast Dragonstorm. After you play a Dragon, refresh this.",
+   "text_zh": "发动（2）：施放巨龙风暴。在你使用一张龙牌后，复原此效果。",
+   "pools": [
+    "minion"
+   ],
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed"
+  },
+  {
+   "id": "PREVIEW_048",
+   "kind": "minion",
+   "name": "Scaretaker",
+   "name_zh": "惊悚管理员",
+   "tier": 4,
+   "atk": 5,
+   "hp": 4,
+   "races": [
+    "UNDEAD"
+   ],
+   "keywords": [
+    "TRIGGER_VISUAL"
+   ],
+   "text": "Activate (1): Cast Unholy Ritual on another Undead.",
+   "text_zh": "发动（1）：对另一个亡灵施放邪恶仪式。",
+   "pools": [
+    "minion"
+   ],
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed"
+  },
+  {
+   "id": "PREVIEW_049",
+   "kind": "minion",
+   "name": "Shackled Shade",
+   "name_zh": "被缚的影魔",
+   "tier": 5,
+   "atk": 4,
+   "hp": 8,
+   "races": [
+    "UNDEAD"
+   ],
+   "keywords": [
+    "TRIGGER_VISUAL"
+   ],
+   "text": "Whenever a friendly Deathrattle minion dies, your Undead have +2 Attack this game (wherever they are).",
+   "text_zh": "每当一个友方亡语随从死亡，你的亡灵在本局对战中拥有+2攻击力（无论它们在哪）。",
+   "pools": [
+    "minion"
+   ],
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed",
+   "golden": {
+    "text": "Whenever a friendly Deathrattle minion dies, your Undead have +4 Attack this game (wherever they are).",
+    "text_zh": "每当一个友方亡语随从死亡，你的亡灵在本局对战中拥有+4攻击力（无论它们在哪）。"
+   }
+  },
+  {
+   "id": "PREVIEW_050",
+   "kind": "minion",
+   "name": "Shambling Shadowfiend",
+   "name_zh": "蹒跚的暗影魔",
+   "tier": 5,
+   "atk": 4,
+   "hp": 8,
+   "races": [
+    "ABERRATION"
+   ],
+   "keywords": [
+    "TRIGGER_VISUAL"
+   ],
+   "text": "Activate (0): Discard a card and its neighbors. Gain 1 Gold for each discarded.",
+   "text_zh": "发动（0）：弃一张牌以及相邻的牌。每弃掉一张，获得1枚铸币。",
+   "pools": [
+    "minion"
+   ],
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed"
+  },
+  {
+   "id": "PREVIEW_051",
+   "kind": "minion",
+   "name": "Sickly Ooze",
+   "name_zh": "粘稠软泥怪",
+   "tier": 3,
+   "atk": 2,
+   "hp": 4,
+   "races": [
+    "ABERRATION"
+   ],
+   "keywords": [
+    "BACON_RALLY"
+   ],
+   "text": "Rally: Get a Growing Ooze.",
+   "text_zh": "进击：获取一张成长软泥怪。",
+   "pools": [
+    "minion"
+   ],
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed"
+  },
+  {
+   "id": "PREVIEW_052",
+   "kind": "minion",
+   "name": "Squirky",
+   "name_zh": "滑滑",
+   "tier": 3,
+   "atk": 4,
+   "hp": 3,
+   "races": [
+    "MURLOC"
+   ],
+   "keywords": [
+    "TRIGGER_VISUAL"
+   ],
+   "text": "Activate (0): Choose a Tavern spell in your hand that gives stats. It gives an extra +3/+3.",
+   "text_zh": "发动（0）：选择你手牌中一张使随从获得属性值的酒馆法术牌，使其额外获得+3/+3。",
+   "pools": [
+    "minion"
+   ],
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed",
+   "golden": {
+    "text": "Activate (0): Choose a Tavern spell in your hand that gives stats. It gives an extra +6/+6.",
+    "text_zh": "发动（0）：选择你手牌中一张使随从获得属性值的酒馆法术牌，使其额外获得+6/+6。"
+   }
+  },
+  {
+   "id": "PREVIEW_053",
+   "kind": "minion",
+   "name": "Surging Sanctifier",
+   "name_zh": "电涌圣洁庇护机",
+   "tier": 6,
+   "atk": 4,
+   "hp": 8,
+   "races": [
+    "MECHANICAL"
+   ],
+   "keywords": [
+    "TRIGGER_VISUAL"
+   ],
+   "text": "After you cast a spell on this, cast Sanctify.",
+   "text_zh": "在你对本随从施放法术后，施放圣洁庇护。",
+   "pools": [
+    "minion"
+   ],
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed"
+  },
+  {
+   "id": "PREVIEW_054",
+   "kind": "minion",
+   "name": "Tainted Tormentor",
+   "name_zh": "污秽拷问者",
+   "tier": 5,
+   "atk": 4,
+   "hp": 9,
+   "races": [
+    "ABERRATION"
+   ],
+   "keywords": [
+    "TRIGGER_VISUAL"
+   ],
+   "text": "Whenever you summon an Aberration, give it +3 Attack. (Improved by each card you've discarded this game!)",
+   "text_zh": "每当你召唤一个畸变怪，使其获得+3攻击力。（在本局对战中你每弃掉一张牌都会提升！）",
+   "pools": [
+    "minion"
+   ],
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed",
+   "golden": {
+    "text": "Whenever you summon an Aberration, give it +6 Attack. (Improved by each card you've discarded this game!)",
+    "text_zh": "每当你召唤一个畸变怪，使其获得+6攻击力。（在本局对战中你每弃掉一张牌都会提升！）"
+   }
+  },
+  {
+   "id": "PREVIEW_055",
+   "kind": "minion",
+   "name": "Temple Keeper",
+   "name_zh": "神殿守卫",
+   "tier": 4,
+   "atk": 3,
+   "hp": 5,
+   "races": [],
+   "keywords": [
+    "TRIGGER_VISUAL"
+   ],
+   "text": "Activate (0): Give another minion 2 random Bonus Keywords until next turn.",
+   "text_zh": "发动（0）：直到下回合，使另一个随从获得2个随机额外关键词。",
+   "pools": [
+    "minion"
+   ],
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed"
+  },
+  {
+   "id": "PREVIEW_056",
+   "kind": "minion",
+   "name": "Tenacious Thorn-witch",
+   "name_zh": "顽强的棘刺女巫",
+   "tier": 3,
+   "atk": 3,
+   "hp": 3,
+   "races": [
+    "QUILBOAR"
+   ],
+   "keywords": [
+    "MISSION",
+    "TRIGGER_VISUAL"
+   ],
+   "text": "Mission: Once 8 spells are cast on this, give your Blood Gems +2/+3 this game. (8 left!)",
+   "text_zh": "使命：一旦对本随从施放8个法术，你的鲜血宝石在本局对战中使随从额外获得+2/+3。（还剩8个！）",
+   "pools": [
+    "minion"
+   ],
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed",
+   "golden": {
+    "text": "Mission: Once 8 spells are cast on this, give your Blood Gems +4/+6 this game. (8 left!)",
+    "text_zh": "使命：一旦对本随从施放8个法术，你的鲜血宝石在本局对战中使随从额外获得+4/+6。（还剩8个！）"
+   }
+  },
+  {
+   "id": "PREVIEW_057",
+   "kind": "minion",
+   "name": "Thunder Knight",
+   "name_zh": "雷霆骑士",
+   "tier": 5,
+   "atk": 5,
+   "hp": 5,
+   "races": [
+    "ELEMENTAL"
+   ],
+   "keywords": [
+    "TRIGGER_VISUAL"
+   ],
+   "text": "When you sell this, get a Command the Elements.",
+   "text_zh": "当你出售本随从时，获取一张号令元素。",
+   "pools": [
+    "minion"
+   ],
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed"
+  },
+  {
+   "id": "PREVIEW_058",
+   "kind": "minion",
+   "name": "Timeless Mount",
+   "name_zh": "越时坐骑",
+   "tier": 4,
+   "atk": 4,
+   "hp": 6,
+   "races": [
+    "DRAGON"
+   ],
+   "keywords": [
+    "DEATHRATTLE",
+    "BACON_RALLY"
+   ],
+   "text": "Deathrattle and Rally: Get an Echoing Roar.",
+   "text_zh": "亡语，进击：获取一张回响咆哮。",
+   "pools": [
+    "minion"
+   ],
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed"
+  },
+  {
+   "id": "PREVIEW_059",
+   "kind": "minion",
+   "name": "Tsunami Surfer",
+   "name_zh": "海啸冲浪者",
+   "tier": 3,
+   "atk": 3,
+   "hp": 3,
+   "races": [
+    "ELEMENTAL"
+   ],
+   "keywords": [
+    "END_OF_TURN_TRIGGER"
+   ],
+   "text": "At the end of your turn, get a random Elemental Invocation.",
+   "text_zh": "在你的回合结束时，随机获取一张元素祈咒。",
+   "pools": [
+    "minion"
+   ],
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed"
+  },
+  {
+   "id": "PREVIEW_060",
+   "kind": "minion",
+   "name": "Twilight Traverser",
+   "name_zh": "暮光截击飞龙",
+   "tier": 4,
+   "atk": 3,
+   "hp": 5,
+   "races": [
+    "DRAGON"
+   ],
+   "keywords": [
+    "END_OF_TURN_TRIGGER"
+   ],
+   "text": "At the end of your turn, get a random Chromadrake.",
+   "text_zh": "在你的回合结束时，随机获取一张多彩幼龙。",
+   "pools": [
+    "minion"
+   ],
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed"
+  },
+  {
+   "id": "PREVIEW_061",
+   "kind": "minion",
+   "name": "U'cha the Mighty",
+   "name_zh": "强大的尤尔查",
+   "tier": 4,
+   "atk": 4,
+   "hp": 4,
+   "races": [
+    "BEAST"
+   ],
+   "keywords": [
+    "DEATHRATTLE"
+   ],
+   "text": "Deathrattle: Summon a 2/2 Monkey. (Improved by each Tavern spell you've cast this game!)",
+   "text_zh": "亡语：召唤一只2/2的猿猴。（在本局对战中你每施放一个酒馆法术都会提升！）",
+   "pools": [
+    "minion"
+   ],
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed"
+  },
+  {
+   "id": "PREVIEW_062",
+   "kind": "minion",
+   "name": "Underrot Infestor",
+   "name_zh": "孢林感染者",
+   "tier": 4,
+   "atk": 6,
+   "hp": 4,
+   "races": [
+    "ABERRATION"
+   ],
+   "keywords": [
+    "DEATHRATTLE"
+   ],
+   "text": "Deathrattle: Summon two 1/1 Tentacles. Give them this minion's Attack.",
+   "text_zh": "亡语：召唤两个1/1的触手，并使其获得本随从的攻击力。",
+   "pools": [
+    "minion"
+   ],
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed"
+  },
+  {
+   "id": "PREVIEW_063",
+   "kind": "minion",
+   "name": "Vindictive Preacher",
+   "name_zh": "复仇的布道者",
+   "tier": 4,
+   "atk": 2,
+   "hp": 7,
+   "races": [
+    "ABERRATION"
+   ],
+   "keywords": [
+    "AVENGE"
+   ],
+   "text": "Avenge (3): Give your Deity +7/+7.",
+   "text_zh": "复仇（3）：使你的神明获得+7/+7。",
+   "pools": [
+    "minion"
+   ],
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed",
+   "golden": {
+    "text": "Avenge (3): Give your Deity +14/+14.",
+    "text_zh": "复仇（3）：使你的神明获得+14/+14。"
+   }
+  },
+  {
+   "id": "PREVIEW_064",
+   "kind": "minion",
+   "name": "Voidtouched Geopriestess",
+   "name_zh": "虚触大地祭司",
+   "tier": 5,
+   "atk": 5,
+   "hp": 7,
+   "races": [
+    "QUILBOAR"
+   ],
+   "keywords": [
+    "TRIGGER_VISUAL"
+   ],
+   "text": "Whenever a friendly minion gains a Bonus Keyword, this casts 2 Blood Gems on all your minions.",
+   "text_zh": "每当一个友方随从获得一个额外关键词，本随从对你的所有随从各施放2张鲜血宝石。",
+   "pools": [
+    "minion"
+   ],
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed"
+  },
+  {
+   "id": "PREVIEW_065",
+   "kind": "minion",
+   "name": "Wave Watcher",
+   "name_zh": "观潮元素",
+   "tier": 5,
+   "atk": 4,
+   "hp": 8,
+   "races": [
+    "ELEMENTAL"
+   ],
+   "keywords": [
+    "END_OF_TURN_TRIGGER"
+   ],
+   "text": "At the end of your turn, give your Elementals +3/+3. Repeat for each different Bonus Keyword in your warband.",
+   "text_zh": "在你的回合结束时，使你的元素获得+3/+3。你的战队中每有一个不同的额外关键词，重复一次。",
+   "pools": [
+    "minion"
+   ],
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed",
+   "golden": {
+    "text": "At the end of your turn, give your Elementals +6/+6. Repeat for each different Bonus Keyword in your warband.",
+    "text_zh": "在你的回合结束时，使你的元素获得+6/+6。你的战队中每有一个不同的额外关键词，重复一次。"
+   }
+  },
+  {
+   "id": "PREVIEW_066",
+   "kind": "minion",
+   "name": "Young Mukla",
+   "name_zh": "年轻的穆克拉",
+   "tier": 2,
+   "atk": 1,
+   "hp": 1,
+   "races": [
+    "BEAST"
+   ],
+   "keywords": [
+    "BATTLECRY"
+   ],
+   "text": "Battlecry: Get 2 Tavern Dish Bananas.",
+   "text_zh": "战吼：获取2张香蕉果盘。",
+   "pools": [
+    "minion"
+   ],
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed"
+  },
+  {
+   "id": "PREVIEW_067",
+   "kind": "tavern_spell",
+   "name": "Command the Elements",
+   "name_zh": "号令元素",
+   "tier": 5,
+   "cost": 3,
+   "keywords": [],
+   "assoc": [
+    "ELEMENTAL"
+   ],
+   "lobby_req": [
+    "ELEMENTAL"
+   ],
+   "text": "Get all 4 Elemental Invocations.",
+   "text_zh": "获取全部4张元素祈咒。",
+   "pools": [
+    "spell"
+   ],
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed"
+  },
+  {
+   "id": "PREVIEW_068",
+   "kind": "tavern_spell",
+   "name": "Dragonstorm",
+   "name_zh": "巨龙风暴",
+   "tier": 6,
+   "cost": 3,
+   "keywords": [],
+   "assoc": [
+    "DRAGON"
+   ],
+   "lobby_req": [
+    "DRAGON"
+   ],
+   "text": "Give your Dragons \"At the end of your turn, gain +2/+2.\"",
+   "text_zh": "使你的龙获得“在你的回合结束时，获得+2/+2。”",
+   "pools": [
+    "spell"
+   ],
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed"
+  },
+  {
+   "id": "PREVIEW_069",
+   "kind": "tavern_spell",
+   "name": "Goldrinn's Blessing",
+   "name_zh": "戈德林的祝福",
+   "tier": 4,
+   "cost": 1,
+   "keywords": [],
+   "assoc": [
+    "BEAST"
+   ],
+   "lobby_req": [
+    "BEAST"
+   ],
+   "text": "Your Beasts have +1/+1 this game (wherever they are).",
+   "text_zh": "在本局对战中，你的野兽拥有+1/+1（无论它们在哪）。",
+   "pools": [
+    "spell"
+   ],
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed"
+  },
+  {
+   "id": "PREVIEW_070",
+   "kind": "tavern_spell",
+   "name": "Invocation of Air",
+   "name_zh": "气之祈咒",
+   "tier": 4,
+   "cost": 1,
+   "keywords": [],
+   "assoc": [
+    "ELEMENTAL"
+   ],
+   "lobby_req": [
+    "ELEMENTAL"
+   ],
+   "text": "Give a minion +5/+5. If it's an Elemental, also give it Windfury until next turn.",
+   "text_zh": "使一个随从获得+5/+5。如果该随从是元素，还会使其获得直到下回合的风怒。",
+   "pools": [
+    "spell"
+   ],
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed"
+  },
+  {
+   "id": "PREVIEW_071",
+   "kind": "tavern_spell",
+   "name": "Invocation of Earth",
+   "name_zh": "土之祈咒",
+   "tier": 2,
+   "cost": 1,
+   "keywords": [],
+   "assoc": [
+    "ELEMENTAL"
+   ],
+   "lobby_req": [
+    "ELEMENTAL"
+   ],
+   "text": "Give a minion +3/+3. If it's an Elemental, also give it Taunt until next turn.",
+   "text_zh": "使一个随从获得+3/+3。如果该随从是元素，还会使其获得直到下回合的嘲讽。",
+   "pools": [
+    "spell"
+   ],
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed"
+  },
+  {
+   "id": "PREVIEW_072",
+   "kind": "tavern_spell",
+   "name": "Invocation of Fire",
+   "name_zh": "火之祈咒",
+   "tier": 3,
+   "cost": 1,
+   "keywords": [],
+   "assoc": [
+    "ELEMENTAL"
+   ],
+   "lobby_req": [
+    "ELEMENTAL"
+   ],
+   "text": "Give a minion +4/+4. If it's an Elemental, also give it Reborn until next turn.",
+   "text_zh": "使一个随从获得+4/+4。如果该随从是元素，还会使其获得直到下回合的复生。",
+   "pools": [
+    "spell"
+   ],
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed"
+  },
+  {
+   "id": "PREVIEW_073",
+   "kind": "tavern_spell",
+   "name": "Invocation of Water",
+   "name_zh": "水之祈咒",
+   "tier": 5,
+   "cost": 1,
+   "keywords": [],
+   "assoc": [
+    "ELEMENTAL"
+   ],
+   "lobby_req": [
+    "ELEMENTAL"
+   ],
+   "text": "Give a minion +6/+6. If it's an Elemental, also give it Divine Shield until next turn.",
+   "text_zh": "使一个随从获得+6/+6。如果该随从是元素，还会使其获得直到下回合的圣盾。",
+   "pools": [
+    "spell"
+   ],
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed"
+  },
+  {
+   "id": "PREVIEW_074",
+   "kind": "tavern_spell",
+   "name": "Tumultuous Growth",
+   "name_zh": "剧烈生长",
+   "tier": 4,
+   "cost": 2,
+   "keywords": [],
+   "text": "Choose a minion. Cast 2 random Tavern spells (targeting it if possible).",
+   "text_zh": "选择一个随从。随机施放2个酒馆法术（尽可能以其为目标）。",
+   "pools": [
+    "spell"
+   ],
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed"
+  },
+  {
+   "id": "PREVIEW_075",
+   "kind": "tavern_spell",
+   "name": "Unholy Ritual",
+   "name_zh": "邪恶仪式",
+   "tier": 3,
+   "cost": 1,
+   "keywords": [],
+   "assoc": [
+    "UNDEAD"
+   ],
+   "lobby_req": [
+    "UNDEAD"
+   ],
+   "text": "Give an Undead \"Deathrattle: Summon two 1/1 Skeletons.\"",
+   "text_zh": "使一个亡灵获得“亡语：召唤两个1/1的骷髅。”",
+   "pools": [
+    "spell"
+   ],
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed"
+  },
+  {
+   "id": "PREVIEW_061t",
+   "kind": "minion",
+   "name": "Monkey",
+   "name_zh": "猴子",
+   "tier": 1,
+   "atk": 2,
+   "hp": 2,
+   "races": [
+    "BEAST"
+   ],
+   "keywords": [],
+   "text": "",
+   "text_zh": "",
+   "pools": [],
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "token of U'cha the Mighty; name/type from the card text, zh name not published"
+  },
+  {
+   "id": "PREVIEW_101",
+   "name": "Power of Buttons",
+   "name_zh": "扣子之力",
+   "tier": 3,
+   "cost": 2,
+   "text": "Casts When Bought. Make 'Growing Collection' your second Hero Power.",
+   "text_zh": "购买时施放。将“藏品增生”变为你的第二英雄技能。",
+   "pools": [
+    "timewarp"
+   ],
+   "tw_types": [],
+   "tw_weight": 100,
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed; minion type not published",
+   "kind": "tavern_spell",
+   "keywords": []
+  },
+  {
+   "id": "PREVIEW_102",
+   "name": "Power of Clocksworth",
+   "name_zh": "克劳沃斯之力",
+   "tier": 3,
+   "cost": 1,
+   "text": "Casts When Bought. Make 'Double Time' your second Hero Power.",
+   "text_zh": "购买时施放。将“双倍速”变为你的第二英雄技能。",
+   "pools": [
+    "timewarp"
+   ],
+   "tw_types": [],
+   "tw_weight": 100,
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed; minion type not published",
+   "kind": "tavern_spell",
+   "keywords": []
+  },
+  {
+   "id": "PREVIEW_103",
+   "name": "Power of Murozond",
+   "name_zh": "姆诺兹多之力",
+   "tier": 3,
+   "cost": 2,
+   "text": "Casts When Bought. Make 'Alternate Timeline' your second Hero Power.",
+   "text_zh": "购买时施放。将“平行时间线”变为你的第二英雄技能。",
+   "pools": [
+    "timewarp"
+   ],
+   "tw_types": [],
+   "tw_weight": 100,
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed; minion type not published",
+   "kind": "tavern_spell",
+   "keywords": []
+  },
+  {
+   "id": "PREVIEW_104",
+   "name": "Power of Snake Eyes",
+   "name_zh": "蛇眼之力",
+   "tier": 3,
+   "cost": 1,
+   "text": "Casts When Bought. Make 'Lucky Roll' your second Hero Power.",
+   "text_zh": "购买时施放。将“好运当投”变为你的第二英雄技能。",
+   "pools": [
+    "timewarp"
+   ],
+   "tw_types": [],
+   "tw_weight": 100,
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed; minion type not published",
+   "kind": "tavern_spell",
+   "keywords": []
+  },
+  {
+   "id": "PREVIEW_105",
+   "name": "Power of Zerek",
+   "name_zh": "泽里克之力",
+   "tier": 3,
+   "cost": 2,
+   "text": "Casts When Bought. Make 'Cloning Gallery' your second Hero Power.",
+   "text_zh": "购买时施放。将“克隆展览”变为你的第二英雄技能。",
+   "pools": [
+    "timewarp"
+   ],
+   "tw_types": [],
+   "tw_weight": 100,
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed; minion type not published",
+   "kind": "tavern_spell",
+   "keywords": []
+  },
+  {
+   "id": "PREVIEW_106",
+   "name": "Timewarped Amalgam of the Deep",
+   "name_zh": "时空扭曲深海融合怪",
+   "tier": 3,
+   "cost": 2,
+   "text": "Activate (1): Choose another friendly minion. Discover a minion of the same type.",
+   "text_zh": "发动（1）：选择另一个友方随从，发现一张相同类型的随从牌。",
+   "pools": [
+    "timewarp"
+   ],
+   "tw_types": [],
+   "tw_weight": 100,
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed; minion type = user-reviewed table (not official)",
+   "kind": "minion",
+   "atk": 5,
+   "hp": 6,
+   "races": [
+    "ALL"
+   ],
+   "keywords": [
+    "DISCOVER",
+    "TRIGGER_VISUAL"
+   ]
+  },
+  {
+   "id": "PREVIEW_107",
+   "name": "Timewarped Assistant",
+   "name_zh": "时空扭曲实验室助理",
+   "tier": 3,
+   "cost": 1,
+   "text": "Battlecry and Rally: Add a Fodder to your next 3 Refreshes.",
+   "text_zh": "战吼，进击：在你的下3次刷新中各添加一个恶魔饲料。",
+   "pools": [
+    "timewarp"
+   ],
+   "tw_types": [
+    "DEMON"
+   ],
+   "tw_weight": 100,
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed; minion type = user-reviewed table (not official)",
+   "kind": "minion",
+   "atk": 5,
+   "hp": 6,
+   "races": [
+    "DEMON"
+   ],
+   "keywords": [
+    "BATTLECRY",
+    "BACON_RALLY"
+   ]
+  },
+  {
+   "id": "PREVIEW_108",
+   "name": "Timewarped Avalanche Caller",
+   "name_zh": "时空扭曲雪崩召唤者",
+   "tier": 3,
+   "cost": 1,
+   "text": "Activate (0): Sell a friendly Elemental to gain its Bonus Keywords and stats.",
+   "text_zh": "发动（0）：出售一个友方元素以获得其额外关键词和属性值。",
+   "pools": [
+    "timewarp"
+   ],
+   "tw_types": [
+    "ELEMENTAL"
+   ],
+   "tw_weight": 100,
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed; minion type = user-reviewed table (not official)",
+   "kind": "minion",
+   "atk": 4,
+   "hp": 6,
+   "races": [
+    "ELEMENTAL"
+   ],
+   "keywords": [
+    "TRIGGER_VISUAL"
+   ]
+  },
+  {
+   "id": "PREVIEW_109",
+   "name": "Timewarped Breakout",
+   "name_zh": "时空扭曲爆破手",
+   "tier": 3,
+   "cost": 1,
+   "text": "Battlecry, Deathrattle, and Rally: Get a Lockbox. If you already have one, it opens 1 turn sooner instead.",
+   "text_zh": "战吼，亡语，进击：获取一张上锁宝箱。如果你已有宝箱，改为使其提前一回合打开。",
+   "pools": [
+    "timewarp"
+   ],
+   "tw_types": [
+    "PIRATE"
+   ],
+   "tw_weight": 100,
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed; minion type = user-reviewed table (not official)",
+   "kind": "minion",
+   "atk": 5,
+   "hp": 4,
+   "races": [
+    "PIRATE"
+   ],
+   "keywords": [
+    "BATTLECRY",
+    "DEATHRATTLE",
+    "BACON_RALLY"
+   ]
+  },
+  {
+   "id": "PREVIEW_110",
+   "name": "Timewarped Clan Trainer",
+   "name_zh": "时空扭曲氏族训练官",
+   "tier": 3,
+   "cost": 2,
+   "text": "Activate (2): Double the stats of your two lowest-Attack minions.",
+   "text_zh": "发动（2）：使你攻击力最低的两个随从的属性值翻倍。",
+   "pools": [
+    "timewarp"
+   ],
+   "tw_types": [
+    "QUILBOAR"
+   ],
+   "tw_weight": 100,
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed; minion type = user-reviewed table (not official)",
+   "kind": "minion",
+   "atk": 4,
+   "hp": 4,
+   "races": [
+    "QUILBOAR"
+   ],
+   "keywords": [
+    "TRIGGER_VISUAL"
+   ]
+  },
+  {
+   "id": "PREVIEW_111",
+   "name": "Timewarped Contortionist",
+   "name_zh": "时空扭曲柔术鱼人",
+   "tier": 3,
+   "cost": 2,
+   "text": "Rally: Your Tavern spells give an extra +1/+1 this game.",
+   "text_zh": "进击：在本局对战中，你的酒馆法术使随从额外获得+1/+1。",
+   "pools": [
+    "timewarp"
+   ],
+   "tw_types": [
+    "MURLOC"
+   ],
+   "tw_weight": 100,
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed; minion type = user-reviewed table (not official)",
+   "kind": "minion",
+   "atk": 3,
+   "hp": 5,
+   "races": [
+    "MURLOC"
+   ],
+   "keywords": [
+    "BACON_RALLY"
+   ],
+   "golden": {
+    "text": "Rally: Your Tavern spells give an extra +2/+2 this game.",
+    "text_zh": "进击：在本局对战中，你的酒馆法术使随从额外获得+2/+2。"
+   }
+  },
+  {
+   "id": "PREVIEW_112",
+   "name": "Timewarped Cub",
+   "name_zh": "时空扭曲巨狼幼崽",
+   "tier": 3,
+   "cost": 2,
+   "text": "Deathrattle: Get a Goldrinn's Blessing.",
+   "text_zh": "亡语：获取一张戈德林的祝福。",
+   "pools": [
+    "timewarp"
+   ],
+   "tw_types": [
+    "BEAST"
+   ],
+   "tw_weight": 100,
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed; minion type = user-reviewed table (not official)",
+   "kind": "minion",
+   "atk": 8,
+   "hp": 5,
+   "races": [
+    "BEAST"
+   ],
+   "keywords": [
+    "DEATHRATTLE"
+   ]
+  },
+  {
+   "id": "PREVIEW_113",
+   "name": "Timewarped Cutlassier",
+   "name_zh": "时空扭曲刀客",
+   "tier": 3,
+   "cost": 2,
+   "text": "Mission: Add 15 cards to your hand for your Tavern spells to give an extra +5/+5 this game. (15 left!)",
+   "text_zh": "使命：将15张牌置入你的手牌，即可使你的酒馆法术在本局对战中使随从额外获得+5/+5。（还剩15张！）",
+   "pools": [
+    "timewarp"
+   ],
+   "tw_types": [
+    "PIRATE"
+   ],
+   "tw_weight": 100,
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed; minion type = user-reviewed table (not official)",
+   "kind": "minion",
+   "atk": 6,
+   "hp": 5,
+   "races": [
+    "PIRATE"
+   ],
+   "keywords": [
+    "MISSION",
+    "TRIGGER_VISUAL"
+   ],
+   "golden": {
+    "text": "Mission: Add 15 cards to your hand for your Tavern spells to give an extra +10/+10 this game. (15 left!)",
+    "text_zh": "使命：将15张牌置入你的手牌，即可使你的酒馆法术在本局对战中使随从额外获得+10/+10。（还剩15张！）"
+   }
+  },
+  {
+   "id": "PREVIEW_114",
+   "name": "Timewarped Duke",
+   "name_zh": "时空扭曲公爵",
+   "tier": 3,
+   "cost": 1,
+   "text": "Has +4/+4 for each card you've discarded this game (wherever this is).",
+   "text_zh": "在本局对战中，你每弃掉一张牌，便拥有+4/+4（无论本随从在哪）。",
+   "pools": [
+    "timewarp"
+   ],
+   "tw_types": [
+    "DEMON"
+   ],
+   "tw_weight": 100,
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed; minion type = user-reviewed table (not official)",
+   "kind": "minion",
+   "atk": 4,
+   "hp": 4,
+   "races": [
+    "DEMON"
+   ],
+   "keywords": [
+    "TRIGGER_VISUAL"
+   ],
+   "golden": {
+    "text": "Has +8/+8 for each card you've discarded this game (wherever this is).",
+    "text_zh": "在本局对战中，你每弃掉一张牌，便拥有+8/+8（无论本随从在哪）。"
+   }
+  },
+  {
+   "id": "PREVIEW_115",
+   "name": "Timewarped Fruit Vendor",
+   "name_zh": "时空扭曲水果商贩",
+   "tier": 3,
+   "cost": 1,
+   "text": "Activate (0): Get 3 Tavern Dish Bananas.",
+   "text_zh": "发动（0）：获取3张香蕉果盘。",
+   "pools": [
+    "timewarp"
+   ],
+   "tw_types": [],
+   "tw_weight": 100,
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed; minion type = user-reviewed table (not official)",
+   "kind": "minion",
+   "atk": 6,
+   "hp": 6,
+   "races": [],
+   "keywords": [
+    "TRIGGER_VISUAL"
+   ]
+  },
+  {
+   "id": "PREVIEW_116",
+   "name": "Timewarped Graverobber",
+   "name_zh": "时空扭曲盗墓贼",
+   "tier": 3,
+   "cost": 1,
+   "text": "Activate (0): Destroy another friendly minion to gain “Deathrattle: Summon that minion” until next turn.",
+   "text_zh": "发动（0）：消灭另一个友方随从。直到下回合，获得“亡语：召唤该随从”。",
+   "pools": [
+    "timewarp"
+   ],
+   "tw_types": [],
+   "tw_weight": 100,
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed; minion type = user-reviewed table (not official); no type, not Undead (user 11-24)",
+   "kind": "minion",
+   "atk": 4,
+   "hp": 6,
+   "races": [],
+   "keywords": [
+    "DEATHRATTLE"
+   ]
+  },
+  {
+   "id": "PREVIEW_117",
+   "name": "Timewarped Holmes",
+   "name_zh": "时空扭曲福尔摩斯",
+   "tier": 3,
+   "cost": 1,
+   "text": "Activate (0): Guess which minion is in your next opponent's warband to get a copy of it.",
+   "text_zh": "发动（0）：猜中来自你下一个对手战队的随从，获取一张该随从的复制。",
+   "pools": [
+    "timewarp"
+   ],
+   "tw_types": [],
+   "tw_weight": 100,
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed; minion type = user-reviewed table (not official)",
+   "kind": "minion",
+   "atk": 4,
+   "hp": 4,
+   "races": [],
+   "keywords": [
+    "TRIGGER_VISUAL"
+   ]
+  },
+  {
+   "id": "PREVIEW_118",
+   "name": "Timewarped Morchie",
+   "name_zh": "时空扭曲米罗克",
+   "tier": 3,
+   "cost": 2,
+   "text": "Activate (4): Discover a 2-Cost minion from the Minor Timewarp.",
+   "text_zh": "发动（4）：发现一张来自小型时空扭曲的消耗为（2）的随从牌。",
+   "pools": [
+    "timewarp"
+   ],
+   "tw_types": [
+    "DRAGON"
+   ],
+   "tw_weight": 100,
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed; minion type = user-reviewed table (not official)",
+   "kind": "minion",
+   "atk": 3,
+   "hp": 6,
+   "races": [
+    "DRAGON"
+   ],
+   "keywords": [
+    "DISCOVER",
+    "TRIGGER_VISUAL"
+   ]
+  },
+  {
+   "id": "PREVIEW_119",
+   "name": "Timewarped Muscle-o-Tron",
+   "name_zh": "时空扭曲健身肌器人",
+   "tier": 3,
+   "cost": 1,
+   "text": "Mission: Magnetize 3 Mechs to this to double this minion's stats. (3 left!)",
+   "text_zh": "使命：对本随从磁力吸附3个机械即可使本随从属性值翻倍。（还剩3张！）",
+   "pools": [
+    "timewarp"
+   ],
+   "tw_types": [
+    "MECHANICAL"
+   ],
+   "tw_weight": 100,
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed; minion type = user-reviewed table (not official)",
+   "kind": "minion",
+   "atk": 4,
+   "hp": 4,
+   "races": [
+    "MECHANICAL"
+   ],
+   "keywords": [
+    "MISSION",
+    "TRIGGER_VISUAL"
+   ]
+  },
+  {
+   "id": "PREVIEW_120",
+   "name": "Timewarped Mycologist",
+   "name_zh": "时空扭曲真菌学家",
+   "tier": 3,
+   "cost": 2,
+   "text": "Activate (1): Discover a Tavern spell and get a 1/1 Murloc to teach that spell.",
+   "text_zh": "发动（1）：发现一张酒馆法术牌，获取一张1/1的鱼人并教会它该法术。",
+   "pools": [
+    "timewarp"
+   ],
+   "tw_types": [
+    "MURLOC"
+   ],
+   "tw_weight": 100,
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed; minion type = user-reviewed table (not official)",
+   "kind": "minion",
+   "atk": 5,
+   "hp": 7,
+   "races": [
+    "MURLOC"
+   ],
+   "keywords": [
+    "DISCOVER",
+    "TRIGGER_VISUAL"
+   ]
+  },
+  {
+   "id": "PREVIEW_121",
+   "name": "Timewarped Necromancer",
+   "name_zh": "时空扭曲通灵师",
+   "tier": 3,
+   "cost": 1,
+   "text": "Reborn. Activate (0): Discard a card to give your left-most Aberration Reborn.",
+   "text_zh": "复生。发动（0）：弃掉一张牌，使你最左边的畸变怪获得复生。",
+   "pools": [
+    "timewarp"
+   ],
+   "tw_types": [
+    "ABERRATION"
+   ],
+   "tw_weight": 100,
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed; minion type = user-reviewed table (not official)",
+   "kind": "minion",
+   "atk": 4,
+   "hp": 2,
+   "races": [
+    "ABERRATION"
+   ],
+   "keywords": [
+    "REBORN",
+    "TRIGGER_VISUAL"
+   ]
+  },
+  {
+   "id": "PREVIEW_122",
+   "name": "Timewarped Outpourer",
+   "name_zh": "时空扭曲喷涌元素",
+   "tier": 3,
+   "cost": 2,
+   "text": "Whenever you play an Elemental, cast a random Elemental Invocation on it.",
+   "text_zh": "每当你使用一张元素牌，随机对其施放一个元素祈咒。",
+   "pools": [
+    "timewarp"
+   ],
+   "tw_types": [
+    "ELEMENTAL"
+   ],
+   "tw_weight": 100,
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed; minion type = user-reviewed table (not official)",
+   "kind": "minion",
+   "atk": 6,
+   "hp": 6,
+   "races": [
+    "ELEMENTAL"
+   ],
+   "keywords": [
+    "TRIGGER_VISUAL"
+   ]
+  },
+  {
+   "id": "PREVIEW_123",
+   "name": "Timewarped Picky Eater",
+   "name_zh": "时空扭曲挑食魔犬",
+   "tier": 3,
+   "cost": 2,
+   "text": "Activate (0): Choose a minion in the Tavern. Consume it to gain its Bonus Keywords and stats.",
+   "text_zh": "发动（0）：选择酒馆里的一个随从，吞食该随从并获得其额外关键词和属性值。",
+   "pools": [
+    "timewarp"
+   ],
+   "tw_types": [
+    "DEMON"
+   ],
+   "tw_weight": 100,
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed; minion type = user-reviewed table (not official)",
+   "kind": "minion",
+   "atk": 3,
+   "hp": 3,
+   "races": [
+    "DEMON"
+   ],
+   "keywords": [
+    "TRIGGER_VISUAL"
+   ]
+  },
+  {
+   "id": "PREVIEW_124",
+   "name": "Timewarped Piggy Bank",
+   "name_zh": "时空扭曲招财小猪",
+   "tier": 3,
+   "cost": 1,
+   "text": "Casts When Bought. Make 'Piggy Bank' your second Hero Power.",
+   "text_zh": "购买时施放。将“招财小猪”变为你的第二英雄技能。",
+   "pools": [
+    "timewarp"
+   ],
+   "tw_types": [],
+   "tw_weight": 100,
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed; minion type not published; gives the 'Piggy Bank' Hero Power instead of being cast for Gold (user 11-24; the preview text 'Gain 2 Gold. (Upgrades each turn!)' is that power's)",
+   "kind": "tavern_spell",
+   "keywords": []
+  },
+  {
+   "id": "PREVIEW_125",
+   "name": "Timewarped Prophet of the Boar",
+   "name_zh": "时空扭曲野猪预言者",
+   "tier": 3,
+   "cost": 1,
+   "text": "Taunt. After you play a Quilboar, get a Blood Gem and play another on this.",
+   "text_zh": "嘲讽。在你使用一张野猪人后，获取一张鲜血宝石，并对本随从使用一张。",
+   "pools": [
+    "timewarp"
+   ],
+   "tw_types": [
+    "QUILBOAR"
+   ],
+   "tw_weight": 100,
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed; minion type = user-reviewed table (not official); the card has no type (as Prophet of the Boar BG20_203) but its Timewarp tag stays Quilboar: only in Quilboar lobbies (user 11-25)",
+   "kind": "minion",
+   "atk": 4,
+   "hp": 8,
+   "races": [],
+   "keywords": [
+    "TAUNT",
+    "TRIGGER_VISUAL"
+   ]
+  },
+  {
+   "id": "PREVIEW_126",
+   "name": "Timewarped Recyclebot",
+   "name_zh": "时空扭曲清理机器人",
+   "tier": 3,
+   "cost": 2,
+   "text": "When you sell this, get a Magnetic Satellite with this minion's Bonus Keywords and stats.",
+   "text_zh": "当你出售本随从，获取一张具有本随从额外关键词和属性值的磁力卫星。",
+   "pools": [
+    "timewarp"
+   ],
+   "tw_types": [
+    "MECHANICAL"
+   ],
+   "tw_weight": 100,
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed; minion type = user-reviewed table (not official)",
+   "kind": "minion",
+   "atk": 8,
+   "hp": 10,
+   "races": [
+    "MECHANICAL"
+   ],
+   "keywords": [
+    "TRIGGER_VISUAL"
+   ]
+  },
+  {
+   "id": "PREVIEW_127",
+   "name": "Timewarped Reflector",
+   "name_zh": "时空扭曲反射工程师",
+   "tier": 3,
+   "cost": 1,
+   "text": "After you cast a Tavern spell on a friendly minion, this casts it on the minion to the left of it.",
+   "text_zh": "在你对一个友方随从施放酒馆法术后，本随从对其左边的随从施放该法术。",
+   "pools": [
+    "timewarp"
+   ],
+   "tw_types": [
+    "MECHANICAL"
+   ],
+   "tw_weight": 100,
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed; minion type = user-reviewed table (not official)",
+   "kind": "minion",
+   "atk": 7,
+   "hp": 7,
+   "races": [
+    "MECHANICAL"
+   ],
+   "keywords": [
+    "TRIGGER_VISUAL"
+   ]
+  },
+  {
+   "id": "PREVIEW_128",
+   "name": "Timewarped Reverber Drake",
+   "name_zh": "时空扭曲混响幼龙",
+   "tier": 3,
+   "cost": 2,
+   "text": "Activate (0): Cast Echoing Roar on this and another friendly minion.",
+   "text_zh": "发动（0）：对本随从和另一个友方随从施放回响咆哮。",
+   "pools": [
+    "timewarp"
+   ],
+   "tw_types": [
+    "DRAGON"
+   ],
+   "tw_weight": 100,
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed; minion type = user-reviewed table (not official)",
+   "kind": "minion",
+   "atk": 4,
+   "hp": 4,
+   "races": [
+    "DRAGON"
+   ],
+   "keywords": [
+    "TRIGGER_VISUAL"
+   ]
+  },
+  {
+   "id": "PREVIEW_129",
+   "name": "Timewarped Rot",
+   "name_zh": "时空扭曲腐质",
+   "tier": 3,
+   "cost": 2,
+   "text": "After you cast a spell on this, get a Growing Ooze. (2 times per turn.)",
+   "text_zh": "在你对本随从施放法术后，获取一张成长软泥怪。（每回合限2次。）",
+   "pools": [
+    "timewarp"
+   ],
+   "tw_types": [
+    "ABERRATION"
+   ],
+   "tw_weight": 100,
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed; minion type = user-reviewed table (not official)",
+   "kind": "minion",
+   "atk": 5,
+   "hp": 6,
+   "races": [
+    "ABERRATION"
+   ],
+   "keywords": [
+    "TRIGGER_VISUAL"
+   ]
+  },
+  {
+   "id": "PREVIEW_130",
+   "name": "Timewarped Rylak",
+   "name_zh": "时空扭曲双头飞龙",
+   "tier": 3,
+   "cost": 1,
+   "text": "Taunt. Deathrattle: Trigger adjacent minions Battlecries.",
+   "text_zh": "嘲讽。亡语：触发邻近随从的战吼。",
+   "pools": [
+    "timewarp"
+   ],
+   "tw_types": [
+    "BEAST"
+   ],
+   "tw_weight": 100,
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed; minion type = user-reviewed table (not official); Beast, not Dragon (user 11-24)",
+   "kind": "minion",
+   "atk": 6,
+   "hp": 4,
+   "races": [
+    "BEAST"
+   ],
+   "keywords": [
+    "TAUNT",
+    "DEATHRATTLE"
+   ]
+  },
+  {
+   "id": "PREVIEW_131",
+   "name": "Timewarped Scrapsmith",
+   "name_zh": "时空扭曲废料铁匠",
+   "tier": 3,
+   "cost": 1,
+   "text": "Battlecry and Deathrattle: Get a Blood Gem that gives a Quilboar Taunt, Divine Shield, or Reborn.",
+   "text_zh": "战吼，亡语：获取一张能使野猪人获得嘲讽，圣盾或复生的鲜血宝石。",
+   "pools": [
+    "timewarp"
+   ],
+   "tw_types": [
+    "QUILBOAR"
+   ],
+   "tw_weight": 100,
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed; minion type = user-reviewed table (not official)",
+   "kind": "minion",
+   "atk": 7,
+   "hp": 3,
+   "races": [
+    "QUILBOAR"
+   ],
+   "keywords": [
+    "BATTLECRY",
+    "DEATHRATTLE"
+   ]
+  },
+  {
+   "id": "PREVIEW_132",
+   "name": "Timewarped Soldier",
+   "name_zh": "时空扭曲士兵",
+   "tier": 3,
+   "cost": 1,
+   "text": "Whenever this gains stats, also give the stats to your Deity.",
+   "text_zh": "每当本随从获得属性值，使你的神明获得等量属性值。",
+   "pools": [
+    "timewarp"
+   ],
+   "tw_types": [
+    "ABERRATION"
+   ],
+   "tw_weight": 100,
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed; minion type = user-reviewed table (not official)",
+   "kind": "minion",
+   "atk": 4,
+   "hp": 6,
+   "races": [
+    "ABERRATION"
+   ],
+   "keywords": [
+    "TRIGGER_VISUAL"
+   ]
+  },
+  {
+   "id": "PREVIEW_133",
+   "name": "Timewarped Sr. Scout",
+   "name_zh": "时空扭曲高级侦查员",
+   "tier": 3,
+   "cost": 2,
+   "text": "When you sell this, Discover a Tier 2 minion with a Dark Gift. (Improves each turn!)",
+   "text_zh": "当你出售本随从时，发现一张具有黑暗之赐的等级2的随从牌。（每回合都会提升！）",
+   "pools": [
+    "timewarp"
+   ],
+   "tw_types": [],
+   "tw_weight": 100,
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed; minion type = user-reviewed table (not official)",
+   "kind": "minion",
+   "atk": 7,
+   "hp": 7,
+   "races": [],
+   "keywords": [
+    "DISCOVER",
+    "TRIGGER_VISUAL"
+   ]
+  },
+  {
+   "id": "PREVIEW_134",
+   "name": "Timewarped Telescope",
+   "name_zh": "时空扭曲位面望远镜",
+   "tier": 3,
+   "cost": 2,
+   "text": "Discover a minion of your most common type with a Dark Gift.",
+   "text_zh": "发现一张具有黑暗之赐的你多数随从的类型的随从。",
+   "pools": [
+    "timewarp"
+   ],
+   "tw_types": [],
+   "tw_weight": 100,
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed; minion type not published",
+   "kind": "tavern_spell",
+   "keywords": []
+  },
+  {
+   "id": "PREVIEW_135",
+   "name": "Timewarped Traverser",
+   "name_zh": "时空扭曲暮光截击飞龙",
+   "tier": 3,
+   "cost": 1,
+   "text": "At the end of your turn, get a random Chromadrake and trigger its Battlecry.",
+   "text_zh": "在你的回合结束时，随机获取一张多彩幼龙并触发其战吼。",
+   "pools": [
+    "timewarp"
+   ],
+   "tw_types": [
+    "DRAGON"
+   ],
+   "tw_weight": 100,
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed; minion type = user-reviewed table (not official)",
+   "kind": "minion",
+   "atk": 6,
+   "hp": 8,
+   "races": [
+    "DRAGON"
+   ],
+   "keywords": [
+    "END_OF_TURN_TRIGGER"
+   ]
+  },
+  {
+   "id": "PREVIEW_136",
+   "name": "Timewarped Tumor",
+   "name_zh": "时空扭曲增生体",
+   "tier": 3,
+   "cost": 2,
+   "text": "Whenever you discard a minion, gain its Bonus Keywords and stats.",
+   "text_zh": "每当你弃掉一张随从牌，获得其额外关键词和属性值。",
+   "pools": [
+    "timewarp"
+   ],
+   "tw_types": [
+    "ABERRATION"
+   ],
+   "tw_weight": 100,
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed; minion type = user-reviewed table (not official)",
+   "kind": "minion",
+   "atk": 2,
+   "hp": 8,
+   "races": [
+    "ABERRATION"
+   ],
+   "keywords": [
+    "TRIGGER_VISUAL"
+   ]
+  },
+  {
+   "id": "PREVIEW_137",
+   "name": "Timewarped Willbreaker",
+   "name_zh": "时空扭曲摧心怪",
+   "tier": 3,
+   "cost": 1,
+   "text": "Activate (1): Get 3 random Tavern spells. After you cast one, discard the others.",
+   "text_zh": "发动（1）：随机获取3张酒馆法术牌，在你施放其中一个后，弃掉其余的。",
+   "pools": [
+    "timewarp"
+   ],
+   "tw_types": [
+    "ABERRATION"
+   ],
+   "tw_weight": 100,
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed; minion type = user-reviewed table (not official)",
+   "kind": "minion",
+   "atk": 3,
+   "hp": 5,
+   "races": [
+    "ABERRATION"
+   ],
+   "keywords": [
+    "TRIGGER_VISUAL"
+   ]
+  },
+  {
+   "id": "PREVIEW_201",
+   "name": "Timewarped Amalgadon",
+   "name_zh": "时空扭曲融合巨怪",
+   "tier": 5,
+   "cost": 2,
+   "text": "Divine Shield. Taunt. Windfury. Venomous. Deathrattle: Summon two 1/1 Plants.",
+   "text_zh": "圣盾。嘲讽。风怒。烈毒。亡语：召唤两个1/1的植物。",
+   "pools": [
+    "timewarp"
+   ],
+   "tw_types": [],
+   "tw_weight": 100,
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed; minion type = user-reviewed table (not official)",
+   "kind": "minion",
+   "atk": 8,
+   "hp": 8,
+   "races": [
+    "ALL"
+   ],
+   "keywords": [
+    "DIVINE_SHIELD",
+    "TAUNT",
+    "WINDFURY",
+    "VENOMOUS",
+    "DEATHRATTLE"
+   ]
+  },
+  {
+   "id": "PREVIEW_202",
+   "name": "Timewarped Ball of Minions",
+   "name_zh": "时空扭曲随从滚球",
+   "tier": 5,
+   "cost": 2,
+   "text": "Activate (3): Choose a different friendly minion. Give it this minion's stats.",
+   "text_zh": "发动（3）：选择一个不同的友方随从，使其获得本随从的属性值。",
+   "pools": [
+    "timewarp"
+   ],
+   "tw_types": [],
+   "tw_weight": 100,
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed; minion type = user-reviewed table (not official); all types, as Ball of Minions BG24_017 (user 11-25)",
+   "kind": "minion",
+   "atk": 10,
+   "hp": 10,
+   "races": [
+    "ALL"
+   ],
+   "keywords": [
+    "TRIGGER_VISUAL"
+   ]
+  },
+  {
+   "id": "PREVIEW_203",
+   "name": "Timewarped Bronze Gatekeeper",
+   "name_zh": "时空扭曲青铜门卫",
+   "tier": 5,
+   "cost": 1,
+   "text": "Magnetic, Resilient",
+   "text_zh": "磁力。坚韧",
+   "pools": [
+    "timewarp"
+   ],
+   "tw_types": [
+    "MECHANICAL"
+   ],
+   "tw_weight": 100,
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed; minion type = user-reviewed table (not official)",
+   "kind": "minion",
+   "atk": 1,
+   "hp": 20,
+   "races": [
+    "MECHANICAL"
+   ],
+   "keywords": [
+    "MAGNETIC",
+    "RESILIENT"
+   ]
+  },
+  {
+   "id": "PREVIEW_204",
+   "name": "Timewarped Bubblebot",
+   "name_zh": "时空扭曲泡泡机器人",
+   "tier": 5,
+   "cost": 2,
+   "text": "Start of Combat: Give adjacent minions Divine Shield. If any already have it, it takes 2 more hits to break.",
+   "text_zh": "战斗开始时：使相邻的随从获得圣盾。如果相邻随从已有圣盾，该圣盾多承受2次伤害才会破灭。",
+   "pools": [
+    "timewarp"
+   ],
+   "tw_types": [
+    "MECHANICAL"
+   ],
+   "tw_weight": 100,
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed; minion type = user-reviewed table (not official)",
+   "kind": "minion",
+   "atk": 3,
+   "hp": 8,
+   "races": [
+    "MECHANICAL"
+   ],
+   "keywords": [
+    "START_OF_COMBAT"
+   ]
+  },
+  {
+   "id": "PREVIEW_205",
+   "name": "Timewarped Cage Gnawer",
+   "name_zh": "时空扭曲啮笼鼠",
+   "tier": 5,
+   "cost": 2,
+   "text": "Whenever another friendly Beasts attacks, cast Goldrinn's Blessing.",
+   "text_zh": "每当另一只友方野兽攻击时，施放戈德林的祝福。",
+   "pools": [
+    "timewarp"
+   ],
+   "tw_types": [
+    "BEAST"
+   ],
+   "tw_weight": 100,
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed; minion type = user-reviewed table (not official)",
+   "kind": "minion",
+   "atk": 4,
+   "hp": 12,
+   "races": [
+    "BEAST"
+   ],
+   "keywords": [
+    "TRIGGER_VISUAL"
+   ]
+  },
+  {
+   "id": "PREVIEW_206",
+   "name": "Timewarped Clunker",
+   "name_zh": "时空扭曲废铁残械",
+   "tier": 5,
+   "cost": 1,
+   "text": "Activate (2): Discover 3 Magnetic Mechs.",
+   "text_zh": "发动（2）：发现3张磁力机械牌。",
+   "pools": [
+    "timewarp"
+   ],
+   "tw_types": [
+    "MECHANICAL"
+   ],
+   "tw_weight": 100,
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed; minion type = user-reviewed table (not official)",
+   "kind": "minion",
+   "atk": 6,
+   "hp": 8,
+   "races": [
+    "MECHANICAL"
+   ],
+   "keywords": [
+    "DISCOVER",
+    "TRIGGER_VISUAL"
+   ]
+  },
+  {
+   "id": "PREVIEW_207",
+   "name": "Timewarped Concierge",
+   "name_zh": "时空扭曲前台礼宾",
+   "tier": 5,
+   "cost": 1,
+   "text": "Tavern spells that give stats cost (1) less.",
+   "text_zh": "使随从获得属性值的酒馆法术消耗的铸币减少（1）枚。",
+   "pools": [
+    "timewarp"
+   ],
+   "tw_types": [
+    "PIRATE"
+   ],
+   "tw_weight": 100,
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed; minion type = user-reviewed table (not official)",
+   "kind": "minion",
+   "atk": 5,
+   "hp": 7,
+   "races": [
+    "PIRATE"
+   ],
+   "keywords": [
+    "TRIGGER_VISUAL"
+   ]
+  },
+  {
+   "id": "PREVIEW_208",
+   "name": "Timewarped Converter",
+   "name_zh": "时空扭曲转化者",
+   "tier": 5,
+   "cost": 1,
+   "text": "Deathrattle: Give your Deity +4/+4. (Improved by each card you've discarded this game!)",
+   "text_zh": "亡语：使你的神明获得+4/+4。（在本局对战中你每弃掉一张牌都会提升！）",
+   "pools": [
+    "timewarp"
+   ],
+   "tw_types": [
+    "ABERRATION"
+   ],
+   "tw_weight": 100,
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed; minion type = user-reviewed table (not official)",
+   "kind": "minion",
+   "atk": 7,
+   "hp": 5,
+   "races": [
+    "ABERRATION"
+   ],
+   "keywords": [
+    "DEATHRATTLE"
+   ],
+   "golden": {
+    "text": "Deathrattle: Give your Deity +8/+8. (Improved by each card you've discarded this game!)",
+    "text_zh": "亡语：使你的神明获得+8/+8。（在本局对战中你每弃掉一张牌都会提升！）"
+   }
+  },
+  {
+   "id": "PREVIEW_209",
+   "name": "Timewarped Deliverer",
+   "name_zh": "时空扭曲投递员",
+   "tier": 5,
+   "cost": 1,
+   "text": "Activate (2): Discover a Golden Tier 4 minion.",
+   "text_zh": "发动（2）：发现一个等级4的金色随从。",
+   "pools": [
+    "timewarp"
+   ],
+   "tw_types": [],
+   "tw_weight": 100,
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed; minion type = user-reviewed table (not official)",
+   "kind": "minion",
+   "atk": 4,
+   "hp": 9,
+   "races": [],
+   "keywords": [
+    "DISCOVER",
+    "TRIGGER_VISUAL"
+   ]
+  },
+  {
+   "id": "PREVIEW_210",
+   "name": "Timewarped Endurer",
+   "name_zh": "时空扭曲坚忍野猪",
+   "tier": 5,
+   "cost": 2,
+   "text": "After you play a Blood Gem on a minion, give it Resilient until next turn. (3 times per turn.)",
+   "text_zh": "在你对随从使用鲜血宝石后，直到下回合，使其获得坚韧。（每回合限3次。）",
+   "pools": [
+    "timewarp"
+   ],
+   "tw_types": [
+    "QUILBOAR"
+   ],
+   "tw_weight": 100,
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed; minion type = user-reviewed table (not official)",
+   "kind": "minion",
+   "atk": 5,
+   "hp": 9,
+   "races": [
+    "QUILBOAR"
+   ],
+   "keywords": [
+    "TRIGGER_VISUAL"
+   ]
+  },
+  {
+   "id": "PREVIEW_211",
+   "name": "Timewarped Engineer",
+   "name_zh": "时空扭曲高效机师",
+   "tier": 5,
+   "cost": 2,
+   "text": "Activate (3): Trigger all friendly end of turn effects.",
+   "text_zh": "发动（3）：触发所有友方回合结束效果。",
+   "pools": [
+    "timewarp"
+   ],
+   "tw_types": [
+    "DRAGON"
+   ],
+   "tw_weight": 100,
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed; minion type = user-reviewed table (not official); Dragon (user 11-24)",
+   "kind": "minion",
+   "atk": 8,
+   "hp": 10,
+   "races": [
+    "DRAGON"
+   ],
+   "keywords": [
+    "TRIGGER_VISUAL"
+   ]
+  },
+  {
+   "id": "PREVIEW_212",
+   "name": "Timewarped Eye of Go'rath",
+   "name_zh": "时空扭曲苟拉斯之眼",
+   "tier": 5,
+   "cost": 2,
+   "text": "Start of Combat: Gain the stats of your Deity.",
+   "text_zh": "战斗开始时：获得你的神明的属性值。",
+   "pools": [
+    "timewarp"
+   ],
+   "tw_types": [
+    "ABERRATION"
+   ],
+   "tw_weight": 100,
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed; minion type = user-reviewed table (not official)",
+   "kind": "minion",
+   "atk": 1,
+   "hp": 1,
+   "races": [
+    "ABERRATION"
+   ],
+   "keywords": [
+    "START_OF_COMBAT"
+   ]
+  },
+  {
+   "id": "PREVIEW_213",
+   "name": "Timewarped Flat Tusk",
+   "name_zh": "时空扭曲獠牙队长",
+   "tier": 5,
+   "cost": 1,
+   "text": "Whenever you spend 5 Gold, this casts a Blood Gem on all your Quilboar. (5 left)",
+   "text_zh": "每当你花掉5枚铸币，本随从对你的所有野猪人各施放一张鲜血宝石。（还剩5枚！）",
+   "pools": [
+    "timewarp"
+   ],
+   "tw_types": [
+    "QUILBOAR"
+   ],
+   "tw_weight": 100,
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed; minion type = user-reviewed table (not official)",
+   "kind": "minion",
+   "atk": 9,
+   "hp": 6,
+   "races": [
+    "QUILBOAR"
+   ],
+   "keywords": [
+    "TRIGGER_VISUAL"
+   ]
+  },
+  {
+   "id": "PREVIEW_214",
+   "name": "Timewarped Fuel",
+   "name_zh": "时空扭曲梦魇供能",
+   "tier": 5,
+   "cost": 1,
+   "text": "Discover two Tier 6 minions with Dark Gifts.",
+   "text_zh": "发现两张具有黑暗之赐的等级6的随从牌。",
+   "pools": [
+    "timewarp"
+   ],
+   "tw_types": [],
+   "tw_weight": 100,
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed; minion type not published",
+   "kind": "tavern_spell",
+   "keywords": []
+  },
+  {
+   "id": "PREVIEW_215",
+   "name": "Timewarped Future Fighter",
+   "name_zh": "时空扭曲未来的斗士",
+   "tier": 5,
+   "cost": 2,
+   "text": "Battlecry minions cost (1) less.",
+   "text_zh": "战吼随从消耗的铸币减少（1）枚。",
+   "pools": [
+    "timewarp"
+   ],
+   "tw_types": [],
+   "tw_weight": 100,
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed; minion type = user-reviewed table (not official)",
+   "kind": "minion",
+   "atk": 6,
+   "hp": 6,
+   "races": [],
+   "keywords": [
+    "TRIGGER_VISUAL"
+   ]
+  },
+  {
+   "id": "PREVIEW_216",
+   "name": "Timewarped Gem Smuggler",
+   "name_zh": "时空扭曲宝石走私商",
+   "tier": 5,
+   "cost": 2,
+   "text": "Battlecry and Activate (0): This plays 2 Blood Gems on all your other minions.",
+   "text_zh": "战吼，发动（0）：本随从对你的所有其他随从各使用2张鲜血宝石。",
+   "pools": [
+    "timewarp"
+   ],
+   "tw_types": [
+    "QUILBOAR"
+   ],
+   "tw_weight": 100,
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed; minion type = user-reviewed table (not official)",
+   "kind": "minion",
+   "atk": 6,
+   "hp": 6,
+   "races": [
+    "QUILBOAR"
+   ],
+   "keywords": [
+    "BATTLECRY"
+   ]
+  },
+  {
+   "id": "PREVIEW_217",
+   "name": "Timewarped Hardlight",
+   "name_zh": "时空扭曲强光护卫",
+   "tier": 5,
+   "cost": 1,
+   "text": "Divine Shield. After a friendly Divine Shield prevents damage, gain that much Attack.",
+   "text_zh": "圣盾。在一个友方圣盾防止伤害后，获得与伤害等量的攻击力。",
+   "pools": [
+    "timewarp"
+   ],
+   "tw_types": [
+    "MECHANICAL"
+   ],
+   "tw_weight": 100,
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed; minion type = user-reviewed table (not official)",
+   "kind": "minion",
+   "atk": 7,
+   "hp": 7,
+   "races": [
+    "MECHANICAL"
+   ],
+   "keywords": [
+    "DIVINE_SHIELD",
+    "TRIGGER_VISUAL"
+   ]
+  },
+  {
+   "id": "PREVIEW_218",
+   "name": "Timewarped Huhuran",
+   "name_zh": "时空扭曲哈霍兰",
+   "tier": 5,
+   "cost": 1,
+   "text": "Whenever you play a Deathrattle or Rally minion, trigger its Deathrattles and Rallies.",
+   "text_zh": "每当你使用一张亡语或进击随从牌，触发其亡语和进击效果。",
+   "pools": [
+    "timewarp"
+   ],
+   "tw_types": [
+    "DEMON"
+   ],
+   "tw_weight": 100,
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed; minion type = user-reviewed table (not official)",
+   "kind": "minion",
+   "atk": 8,
+   "hp": 9,
+   "races": [
+    "DEMON"
+   ],
+   "keywords": [
+    "TRIGGER_VISUAL"
+   ]
+  },
+  {
+   "id": "PREVIEW_219",
+   "name": "Timewarped K'Thir",
+   "name_zh": "时空扭曲克熙尔",
+   "tier": 5,
+   "cost": 2,
+   "text": "Activate (0): Discard all cards in your hand. Give your minions +5/+5 for each discarded.",
+   "text_zh": "发动（0）：弃掉你的所有手牌。每弃掉一张，使你的随从获得+5/+5。",
+   "pools": [
+    "timewarp"
+   ],
+   "tw_types": [
+    "ABERRATION"
+   ],
+   "tw_weight": 100,
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed; minion type = user-reviewed table (not official)",
+   "kind": "minion",
+   "atk": 6,
+   "hp": 7,
+   "races": [
+    "ABERRATION"
+   ],
+   "keywords": [
+    "TRIGGER_VISUAL"
+   ],
+   "golden": {
+    "text": "Activate (0): Discard all cards in your hand. Give your minions +10/+10 for each discarded.",
+    "text_zh": "发动（0）：弃掉你的所有手牌。每弃掉一张，使你的随从获得+10/+10。"
+   }
+  },
+  {
+   "id": "PREVIEW_220",
+   "name": "Timewarped Looter",
+   "name_zh": "时空扭曲失落之城掠夺者",
+   "tier": 5,
+   "cost": 2,
+   "text": "Minions in the Tavern from Tier 2 and below are replaced by Bounties.",
+   "text_zh": "酒馆中等级2及以下的随从被替换为悬赏令。",
+   "pools": [
+    "timewarp"
+   ],
+   "tw_types": [
+    "PIRATE"
+   ],
+   "tw_weight": 100,
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed; minion type = user-reviewed table (not official)",
+   "kind": "minion",
+   "atk": 6,
+   "hp": 10,
+   "races": [
+    "PIRATE"
+   ],
+   "keywords": [
+    "TRIGGER_VISUAL"
+   ]
+  },
+  {
+   "id": "PREVIEW_221",
+   "name": "Timewarped Mecherel",
+   "name_zh": "时空扭曲机鱼圣者",
+   "tier": 5,
+   "cost": 1,
+   "text": "Divine Shield. After a different friendly minion loses Divine Shield, gain Divine Shield.",
+   "text_zh": "圣盾。在一个不同的友方随从失去圣盾后，获得圣盾。",
+   "pools": [
+    "timewarp"
+   ],
+   "tw_types": [
+    "MURLOC",
+    "MECHANICAL"
+   ],
+   "tw_weight": 100,
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed; minion type = user-reviewed table (not official)",
+   "kind": "minion",
+   "atk": 12,
+   "hp": 5,
+   "races": [
+    "MURLOC",
+    "MECHANICAL"
+   ],
+   "keywords": [
+    "DIVINE_SHIELD",
+    "TRIGGER_VISUAL"
+   ]
+  },
+  {
+   "id": "PREVIEW_222",
+   "name": "Timewarped Mirror Mage",
+   "name_zh": "时空扭曲镜像法师",
+   "tier": 5,
+   "cost": 1,
+   "text": "Activate (0): Get a plain copy of a random friendly minion (except Timewarped minions).",
+   "text_zh": "发动（0）：获取一个随机友方随从的一张原始版复制（时空扭曲随从除外）。",
+   "pools": [
+    "timewarp"
+   ],
+   "tw_types": [],
+   "tw_weight": 100,
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed; minion type = user-reviewed table (not official)",
+   "kind": "minion",
+   "atk": 9,
+   "hp": 9,
+   "races": [],
+   "keywords": [
+    "TRIGGER_VISUAL"
+   ]
+  },
+  {
+   "id": "PREVIEW_223",
+   "name": "Timewarped Mosher",
+   "name_zh": "时空扭曲摇滚堕落者",
+   "tier": 5,
+   "cost": 2,
+   "text": "Resilient. Activate (1): Give another Demon +15 Health and Resilient.",
+   "text_zh": "坚韧。发动（1）：另一个恶魔获得+15生命值和坚韧。",
+   "pools": [
+    "timewarp"
+   ],
+   "tw_types": [
+    "DEMON"
+   ],
+   "tw_weight": 100,
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed; minion type = user-reviewed table (not official)",
+   "kind": "minion",
+   "atk": 10,
+   "hp": 11,
+   "races": [
+    "DEMON"
+   ],
+   "keywords": [
+    "RESILIENT",
+    "TRIGGER_VISUAL"
+   ],
+   "golden": {
+    "text": "Resilient. Activate (1): Give another Demon +30 Health and Resilient.",
+    "text_zh": "坚韧。发动（1）：另一个恶魔获得+30生命值和坚韧。"
+   }
+  },
+  {
+   "id": "PREVIEW_224",
+   "name": "Timewarped Mount",
+   "name_zh": "时空扭曲越时坐骑",
+   "tier": 5,
+   "cost": 2,
+   "text": "Battlecry, Deathrattle, and Rally: Get a Dragonstorm.",
+   "text_zh": "战吼，亡语，进击：获取一张巨龙风暴。",
+   "pools": [
+    "timewarp"
+   ],
+   "tw_types": [
+    "DRAGON"
+   ],
+   "tw_weight": 100,
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed; minion type = user-reviewed table (not official)",
+   "kind": "minion",
+   "atk": 5,
+   "hp": 7,
+   "races": [
+    "DRAGON"
+   ],
+   "keywords": [
+    "BATTLECRY",
+    "DEATHRATTLE",
+    "BACON_RALLY"
+   ]
+  },
+  {
+   "id": "PREVIEW_225",
+   "name": "Timewarped Murozond",
+   "name_zh": "时空扭曲姆诺兹多",
+   "tier": 5,
+   "cost": 3,
+   "text": "Activate (0): Discover a 2-Cost card from the Major Timewarp.",
+   "text_zh": "发动（0）：发现一张来自大型时空扭曲的消耗为（2）的卡牌，",
+   "pools": [
+    "timewarp"
+   ],
+   "tw_types": [
+    "DRAGON"
+   ],
+   "tw_weight": 100,
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed; minion type = user-reviewed table (not official)",
+   "kind": "minion",
+   "atk": 8,
+   "hp": 8,
+   "races": [
+    "DRAGON"
+   ],
+   "keywords": [
+    "DISCOVER",
+    "TRIGGER_VISUAL"
+   ]
+  },
+  {
+   "id": "PREVIEW_226",
+   "name": "Timewarped Nether Construct",
+   "name_zh": "时空扭曲虚空构造体",
+   "tier": 5,
+   "cost": 2,
+   "text": "Activate (1): Double the stats of minions in the Tavern.",
+   "text_zh": "发动（1）：酒馆中的随从属性值翻倍。",
+   "pools": [
+    "timewarp"
+   ],
+   "tw_types": [
+    "DEMON"
+   ],
+   "tw_weight": 100,
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed; minion type = user-reviewed table (not official)",
+   "kind": "minion",
+   "atk": 8,
+   "hp": 8,
+   "races": [
+    "DEMON"
+   ],
+   "keywords": [
+    "TRIGGER_VISUAL"
+   ]
+  },
+  {
+   "id": "PREVIEW_227",
+   "name": "Timewarped Nightmare",
+   "name_zh": "时空扭曲梦魇",
+   "tier": 5,
+   "cost": 2,
+   "text": "Deathrattle: Give a different friendly Undead \"Deathrattle: Summon a Timewarped Nightmare.\"",
+   "text_zh": "亡语：使一个不同的友方亡灵获得“亡语：召唤一个时空扭曲梦魇”。",
+   "pools": [
+    "timewarp"
+   ],
+   "tw_types": [
+    "UNDEAD"
+   ],
+   "tw_weight": 100,
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed; minion type = user-reviewed table (not official)",
+   "kind": "minion",
+   "atk": 8,
+   "hp": 5,
+   "races": [
+    "UNDEAD"
+   ],
+   "keywords": [
+    "DEATHRATTLE"
+   ]
+  },
+  {
+   "id": "PREVIEW_228",
+   "name": "Timewarped Phalanx",
+   "name_zh": "时空扭曲混编战团",
+   "tier": 5,
+   "cost": 1,
+   "text": "Deathrattle: Give a friendly minion of each type +2/+2 permanently. Improves after you play a minion with no type.",
+   "text_zh": "亡语：使每个类型的各一个友方随从永久获得+2/+2。在你使用没有类型的随从牌后提升此效果。",
+   "pools": [
+    "timewarp"
+   ],
+   "tw_types": [],
+   "tw_weight": 100,
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed; minion type = user-reviewed table (not official)",
+   "kind": "minion",
+   "atk": 5,
+   "hp": 5,
+   "races": [
+    "ALL"
+   ],
+   "keywords": [
+    "DEATHRATTLE"
+   ],
+   "golden": {
+    "text": "Deathrattle: Give a friendly minion of each type +4/+4 permanently. Improves after you play a minion with no type.",
+    "text_zh": "亡语：使每个类型的各一个友方随从永久获得+4/+4。在你使用没有类型的随从牌后提升此效果。"
+   }
+  },
+  {
+   "id": "PREVIEW_229",
+   "name": "Timewarped Replicator",
+   "name_zh": "时空扭曲复制者",
+   "tier": 5,
+   "cost": 1,
+   "text": "Deathrattle: Discard your 2 right-most cards to summon a Timewarped Replicator.",
+   "text_zh": "亡语：弃掉你最右边的2张牌以召唤一个时空扭曲复制者。",
+   "pools": [
+    "timewarp"
+   ],
+   "tw_types": [
+    "ABERRATION"
+   ],
+   "tw_weight": 100,
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed; minion type = user-reviewed table (not official)",
+   "kind": "minion",
+   "atk": 12,
+   "hp": 4,
+   "races": [
+    "ABERRATION"
+   ],
+   "keywords": [
+    "DEATHRATTLE"
+   ]
+  },
+  {
+   "id": "PREVIEW_230",
+   "name": "Timewarped Rite of Atrocity",
+   "name_zh": "时空扭曲暴行祭礼",
+   "tier": 5,
+   "cost": 1,
+   "text": "Choose a minion to get a plain copy of. Then choose a Dark Gift to give it.",
+   "text_zh": "选择一个随从，获取一张该随从的原始版复制。然后选择并使其获得一项黑暗之赐。",
+   "pools": [
+    "timewarp"
+   ],
+   "tw_types": [],
+   "tw_weight": 100,
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed; minion type not published",
+   "kind": "tavern_spell",
+   "keywords": []
+  },
+  {
+   "id": "PREVIEW_231",
+   "name": "Timewarped Sabercat",
+   "name_zh": "时空扭曲刃豹",
+   "tier": 5,
+   "cost": 1,
+   "text": "Whenever a friendly Deathrattle minion dies, your Tavern spells give an extra +1 Attack this game.",
+   "text_zh": "每当一个友方亡语随从死亡，在本局对战中，你的酒馆法术使随从额外获得+1攻击力。",
+   "pools": [
+    "timewarp"
+   ],
+   "tw_types": [
+    "BEAST"
+   ],
+   "tw_weight": 100,
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed; minion type = user-reviewed table (not official)",
+   "kind": "minion",
+   "atk": 10,
+   "hp": 6,
+   "races": [
+    "BEAST"
+   ],
+   "keywords": [
+    "TRIGGER_VISUAL"
+   ],
+   "golden": {
+    "text": "Whenever a friendly Deathrattle minion dies, your Tavern spells give an extra +2 Attack this game.",
+    "text_zh": "每当一个友方亡语随从死亡，在本局对战中，你的酒馆法术使随从额外获得+2攻击力。"
+   }
+  },
+  {
+   "id": "PREVIEW_232",
+   "name": "Timewarped Sanctifier",
+   "name_zh": "时空扭曲圣洁庇护机",
+   "tier": 5,
+   "cost": 2,
+   "text": "At the end of your turn, cast Sanctify. Repeat for each friendly minion with Divine Shield.",
+   "text_zh": "在你的回合结束时，施放圣洁庇护。每有一个友方圣盾随从，重复一次。",
+   "pools": [
+    "timewarp"
+   ],
+   "tw_types": [
+    "MECHANICAL"
+   ],
+   "tw_weight": 100,
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed; minion type = user-reviewed table (not official)",
+   "kind": "minion",
+   "atk": 7,
+   "hp": 4,
+   "races": [
+    "MECHANICAL"
+   ],
+   "keywords": [
+    "END_OF_TURN_TRIGGER"
+   ]
+  },
+  {
+   "id": "PREVIEW_233",
+   "name": "Timewarped Sergeant",
+   "name_zh": "时空扭曲中士",
+   "tier": 5,
+   "cost": 1,
+   "text": "Deathrattle: Give your other minions +3 Health. (Improves permanently after this gains Attack!)",
+   "text_zh": "亡语：使你的其他随从获得+3生命值。（在本随从获得攻击力后永久提升！）",
+   "pools": [
+    "timewarp"
+   ],
+   "tw_types": [
+    "UNDEAD"
+   ],
+   "tw_weight": 100,
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed; minion type = user-reviewed table (not official)",
+   "kind": "minion",
+   "atk": 8,
+   "hp": 5,
+   "races": [
+    "UNDEAD"
+   ],
+   "keywords": [
+    "DEATHRATTLE"
+   ],
+   "golden": {
+    "text": "Deathrattle: Give your other minions +6 Health. (Improves permanently after this gains Attack!)",
+    "text_zh": "亡语：使你的其他随从获得+6生命值。（在本随从获得攻击力后永久提升！）"
+   }
+  },
+  {
+   "id": "PREVIEW_234",
+   "name": "Timewarped Slinger",
+   "name_zh": "时空扭曲投喂手",
+   "tier": 5,
+   "cost": 2,
+   "text": "Battlecry: Make another Murloc Golden.",
+   "text_zh": "战吼：使另一个鱼人变为金色。",
+   "pools": [
+    "timewarp"
+   ],
+   "tw_types": [
+    "MURLOC"
+   ],
+   "tw_weight": 100,
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed; minion type = user-reviewed table (not official)",
+   "kind": "minion",
+   "atk": 5,
+   "hp": 5,
+   "races": [
+    "MURLOC"
+   ],
+   "keywords": [
+    "BATTLECRY"
+   ]
+  },
+  {
+   "id": "PREVIEW_235",
+   "name": "Timewarped Spawn of N'Zoth",
+   "name_zh": "时空扭曲恩佐斯的子嗣",
+   "tier": 5,
+   "cost": 2,
+   "text": "Deathrattle: Give this minion's maximum stats to your Deity.",
+   "text_zh": "亡语：使你的神明获得本随从的最大属性值。",
+   "pools": [
+    "timewarp"
+   ],
+   "tw_types": [
+    "ABERRATION"
+   ],
+   "tw_weight": 100,
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed; minion type = user-reviewed table (not official)",
+   "kind": "minion",
+   "atk": 7,
+   "hp": 7,
+   "races": [
+    "ABERRATION"
+   ],
+   "keywords": [
+    "DEATHRATTLE"
+   ]
+  },
+  {
+   "id": "PREVIEW_236",
+   "name": "Timewarped Story",
+   "name_zh": "时空扭曲故事",
+   "tier": 5,
+   "cost": 1,
+   "text": "Give a minion every Bonus Keyword.",
+   "text_zh": "使一个随从获得每种额外关键词。",
+   "pools": [
+    "timewarp"
+   ],
+   "tw_types": [],
+   "tw_weight": 100,
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed; minion type not published",
+   "kind": "tavern_spell",
+   "keywords": []
+  },
+  {
+   "id": "PREVIEW_237",
+   "name": "Timewarped Sweet Tooth",
+   "name_zh": "时空扭曲甜食狂",
+   "tier": 5,
+   "cost": 1,
+   "text": "Battlecry and Deathrattle: Get a Corrupted Coin.",
+   "text_zh": "战吼，亡语：获取一张腐蚀的铸币。",
+   "pools": [
+    "timewarp"
+   ],
+   "tw_types": [
+    "PIRATE"
+   ],
+   "tw_weight": 100,
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed; minion type = user-reviewed table (not official)",
+   "kind": "minion",
+   "atk": 8,
+   "hp": 3,
+   "races": [
+    "PIRATE"
+   ],
+   "keywords": [
+    "BATTLECRY",
+    "DEATHRATTLE"
+   ]
+  },
+  {
+   "id": "PREVIEW_238",
+   "name": "Timewarped Terrorguard",
+   "name_zh": "时空扭曲恐惧卫士",
+   "tier": 5,
+   "cost": 1,
+   "text": "After you cast a Tavern spell, add 2 Fodders to your next Refresh.",
+   "text_zh": "在你施放一个酒馆法术后，在你的下一次刷新中添加2个恶魔饲料。",
+   "pools": [
+    "timewarp"
+   ],
+   "tw_types": [
+    "DEMON"
+   ],
+   "tw_weight": 100,
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed; minion type = user-reviewed table (not official)",
+   "kind": "minion",
+   "atk": 7,
+   "hp": 8,
+   "races": [
+    "DEMON"
+   ],
+   "keywords": [
+    "TRIGGER_VISUAL"
+   ]
+  },
+  {
+   "id": "PREVIEW_239",
+   "name": "Timewarped Thunder Knight",
+   "name_zh": "时空扭曲雷霆骑士",
+   "tier": 5,
+   "cost": 1,
+   "text": "Battlecry and Deathrattle: Get a Command the Elements.",
+   "text_zh": "战吼，亡语：获取一张号令元素。",
+   "pools": [
+    "timewarp"
+   ],
+   "tw_types": [
+    "ELEMENTAL"
+   ],
+   "tw_weight": 100,
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed; minion type = user-reviewed table (not official)",
+   "kind": "minion",
+   "atk": 5,
+   "hp": 5,
+   "races": [
+    "ELEMENTAL"
+   ],
+   "keywords": [
+    "BATTLECRY",
+    "DEATHRATTLE"
+   ]
+  },
+  {
+   "id": "PREVIEW_240",
+   "name": "Timewarped Tickatus",
+   "name_zh": "时空扭曲提克特斯",
+   "tier": 5,
+   "cost": 1,
+   "text": "Activate (3): Discover a Tier 3 Darkmoon Prize.",
+   "text_zh": "发动（3）：发现一个等级3的暗月奖品。",
+   "pools": [
+    "timewarp"
+   ],
+   "tw_types": [
+    "DEMON"
+   ],
+   "tw_weight": 100,
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed; minion type = user-reviewed table (not official)",
+   "kind": "minion",
+   "atk": 6,
+   "hp": 8,
+   "races": [
+    "DEMON"
+   ],
+   "keywords": [
+    "DISCOVER",
+    "TRIGGER_VISUAL"
+   ]
+  },
+  {
+   "id": "PREVIEW_241",
+   "name": "Timewarped Tour Group",
+   "name_zh": "时空扭曲融合独行团",
+   "tier": 5,
+   "cost": 1,
+   "text": "Whenever you play a card, give friendly minions of its Tier or higher +2/+2.",
+   "text_zh": "每当你使用一张牌时，使等级与其相同或更高的友方随从获得+2/+2。",
+   "pools": [
+    "timewarp"
+   ],
+   "tw_types": [],
+   "tw_weight": 100,
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed; minion type = user-reviewed table (not official)",
+   "kind": "minion",
+   "atk": 6,
+   "hp": 7,
+   "races": [
+    "ALL"
+   ],
+   "keywords": [
+    "TRIGGER_VISUAL"
+   ],
+   "golden": {
+    "text": "Whenever you play a card, give friendly minions of its Tier or higher +4/+4.",
+    "text_zh": "每当你使用一张牌时，使等级与其相同或更高的友方随从获得+4/+4。"
+   }
+  },
+  {
+   "id": "PREVIEW_242",
+   "name": "Timewarped Voidpriest",
+   "name_zh": "时空扭曲虚空祭神师",
+   "tier": 5,
+   "cost": 1,
+   "text": "After you discard a card, get a copy of it. (3 times per turn.)",
+   "text_zh": "在你弃掉一张牌后，获取一张该牌的复制。（每回合限3次。）",
+   "pools": [
+    "timewarp"
+   ],
+   "tw_types": [
+    "DEMON"
+   ],
+   "tw_weight": 100,
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed; minion type = user-reviewed table (not official)",
+   "kind": "minion",
+   "atk": 4,
+   "hp": 8,
+   "races": [
+    "DEMON"
+   ],
+   "keywords": [
+    "TRIGGER_VISUAL"
+   ]
+  },
+  {
+   "id": "PREVIEW_243",
+   "name": "Timewarped Wallow",
+   "name_zh": "时空扭曲瓦洛",
+   "tier": 5,
+   "cost": 2,
+   "text": "Activate (3): Discover a minion of your most common type from Tier 4 or above with a Dark Gift.",
+   "text_zh": "发动（3）：发现一张等级4或以上的具有黑暗之赐的你多数随从的类型的随从牌。",
+   "pools": [
+    "timewarp"
+   ],
+   "tw_types": [
+    "BEAST"
+   ],
+   "tw_weight": 100,
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed; minion type = user-reviewed table (not official)",
+   "kind": "minion",
+   "atk": 10,
+   "hp": 10,
+   "races": [
+    "BEAST"
+   ],
+   "keywords": [
+    "DISCOVER",
+    "TRIGGER_VISUAL"
+   ]
+  },
+  {
+   "id": "PREVIEW_244",
+   "name": "Timewarped Wisdomball",
+   "name_zh": "时空扭曲智慧之球",
+   "tier": 5,
+   "cost": 2,
+   "text": "Your Refreshes this turn will occasionally be helpful.",
+   "text_zh": "在本回合中，你的刷新有时为有用的刷新。",
+   "pools": [
+    "timewarp"
+   ],
+   "tw_types": [],
+   "tw_weight": 100,
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "37.2 early look (2026-11-23), en https://hearthstone.blizzard.com/en-us/news/24316976 + zh-CN https://hs.blizzard.cn/news/24316976/index.html; golden text unconfirmed; minion type not published",
+   "kind": "tavern_spell",
+   "keywords": []
+  },
+  {
+   "id": "PREVIEW_076",
+   "kind": "minion",
+   "name": "Emerald Proto-Whelp",
+   "name_zh": "翡翠始祖雏龙",
+   "tier": 1,
+   "atk": 0,
+   "hp": 3,
+   "races": [
+    "DRAGON"
+   ],
+   "keywords": [
+    "END_OF_TURN_TRIGGER"
+   ],
+   "text": "At the end of your turn, gain +1/+1.",
+   "text_zh": "在你的回合结束时，获得+1/+1。",
+   "pools": [
+    "minion"
+   ],
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "returning with changes (BG28_590, absent from the 36.6.3 table); Tier 1 / Dragon from hearthstone.wiki.gg, not from the article",
+   "golden": {
+    "text": "At the end of your turn, gain +2/+2.",
+    "text_zh": "在你的回合结束时，获得+2/+2。"
+   }
+  },
+  {
+   "id": "PREVIEW_300",
+   "kind": "hero",
+   "name": "Vanessa the Ringleader",
+   "name_zh": "大头目梵妮莎",
+   "tier": 0,
+   "hp": 30,
+   "armor": 15,
+   "cost": 0,
+   "keywords": [],
+   "text": "",
+   "text_zh": "",
+   "pools": [
+    "hero"
+   ],
+   "hero_power": "PREVIEW_300p",
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "armor from the official hero select screen (user screenshot, 11-24)"
+  },
+  {
+   "id": "PREVIEW_300p",
+   "kind": "hero_power",
+   "name": "Strategic Edge",
+   "name_zh": "战术利刃",
+   "tier": 0,
+   "cost": 2,
+   "keywords": [],
+   "text": "Discover a Tier 1 minion. (Improved by each minion you've bought this turn!)",
+   "text_zh": "发现一个等级1的随从。（在本回合中你每购买过一个随从都会提升！）",
+   "pools": [],
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "cost 2 from the official zh-CN card image"
+  },
+  {
+   "id": "PREVIEW_301",
+   "kind": "hero",
+   "name": "Eternus",
+   "name_zh": "伊特努丝",
+   "tier": 0,
+   "hp": 30,
+   "armor": 18,
+   "cost": 0,
+   "keywords": [],
+   "text": "",
+   "text_zh": "",
+   "pools": [
+    "hero"
+   ],
+   "hero_power": "PREVIEW_301p",
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "armor from the official hero select screen (user screenshot, 11-24)"
+  },
+  {
+   "id": "PREVIEW_301p",
+   "kind": "hero_power",
+   "name": "Dawn of the Infinite",
+   "name_zh": "永恒黎明",
+   "tier": 0,
+   "cost": 0,
+   "keywords": [
+    "TRIGGER_VISUAL"
+   ],
+   "text": "Skip your first turn to visit the Major Timewarp instead. Lock cards you buy until you spend 45 Gold. (45 left!)",
+   "text_zh": "跳过你的第一回合，改为前往大型时空扭曲。锁定你在其中购买的牌，直到你花掉45枚铸币才可以使用。（还剩45枚！）",
+   "pools": [],
+   "source": "https://hearthstone.blizzard.com/en-us/news/24316976",
+   "status": "passive"
+  },
+  {
+   "id": "PREVIEW_077",
+   "kind": "minion",
+   "name": "N'Zoth",
+   "name_zh": "恩佐斯",
+   "tier": 1,
+   "atk": 1,
+   "hp": 1,
+   "races": [
+    "ABERRATION"
+   ],
+   "keywords": [
+    "TAUNT",
+    "DEATHRATTLE"
+   ],
+   "text": "Deity (3), Taunt. Deathrattle: Return to sleep. Reawakens after 3 friendly Aberrations die (except Deities).",
+   "text_zh": "神明（3），嘲讽。亡语：重新沉睡。在3个友方畸变怪死亡后再次苏醒（神明除外）。",
+   "pools": [],
+   "source": "official card image (user, 2026-11-23)",
+   "status": "zh text is our own translation of the English card"
+  },
+  {
+   "id": "PREVIEW_078",
+   "kind": "minion",
+   "name": "Growing Ooze",
+   "name_zh": "成长软泥怪",
+   "tier": 1,
+   "atk": 2,
+   "hp": 1,
+   "races": [
+    "ABERRATION"
+   ],
+   "keywords": [
+    "TRIGGER_VISUAL"
+   ],
+   "text": "If you discard this, give your minions and Deity +2/+1. Improve future Growing Oozes. (Can't be tripled.)",
+   "text_zh": "如果你弃掉本牌，使你的随从和神明获得+2/+1。提升之后的成长软泥怪。（无法三连。）",
+   "pools": [],
+   "golden": {
+    "atk": 2,
+    "hp": 1,
+    "text": "If you discard this, give your minions and Deity +2/+1. Improve future Growing Oozes. (Can't be tripled.)",
+    "text_zh": "如果你弃掉本牌，使你的随从和神明获得+2/+1。提升之后的成长软泥怪。（无法三连。）"
+   },
+   "source": "https://hsbg.cards/patch-notes/37.2 (client-extracted preview data)",
+   "status": "zh text is our own translation; no golden form in the game (can't be tripled): the _G record is never reached"
+  }
+ ],
+ "pools": {
+  "timewarp": {
+   "add": [
+    "BG34_Treasure_966",
+    "BG34_Treasure_902"
+   ],
+   "remove": [
+    "BG34_HeroPowerSpell_016",
+    "BG34_Treasure_620",
+    "BG34_Giant_012",
+    "BG34_Giant_012_G",
+    "BG34_Giant_029",
+    "BG34_Giant_029_G",
+    "BG34_Giant_332",
+    "BG34_Giant_332_G",
+    "BG34_Giant_091",
+    "BG34_Giant_091_G",
+    "BG34_Treasure_608",
+    "BG34_Giant_582",
+    "BG34_Giant_582_G",
+    "BG34_PreMadeChamp_091",
+    "BG34_PreMadeChamp_091_G",
+    "BG34_Treasure_302",
+    "BG34_Treasure_951",
+    "BG34_Giant_654",
+    "BG34_Giant_654_G",
+    "BG34_PreMadeChamp_020",
+    "BG34_PreMadeChamp_020_G",
+    "BG34_Giant_034",
+    "BG34_Giant_034_G",
+    "BG34_Giant_015",
+    "BG34_Giant_015_G",
+    "BG34_Giant_040",
+    "BG34_Giant_040_G",
+    "BG34_Giant_674",
+    "BG34_Giant_674_G",
+    "BG34_Giant_683",
+    "BG34_Giant_683_G",
+    "BG34_Giant_309",
+    "BG34_Giant_309_G",
+    "BG34_Giant_088",
+    "BG34_Giant_088_G",
+    "BG34_Giant_330",
+    "BG34_Giant_330_G",
+    "BG34_Giant_675",
+    "BG34_Giant_675_G",
+    "BG34_Giant_686",
+    "BG34_Giant_686_G",
+    "BG34_Giant_599",
+    "BG34_Giant_599_G"
+   ]
+  },
+  "minion": {
+   "add": [
+    "BG_CFM_315",
+    "BG_TTN_401",
+    "BG32_332",
+    "BG32_172",
+    "BG31_871",
+    "BG35_432",
+    "BG29_503",
+    "BG35_143",
+    "BGS_071",
+    "BG35_431",
+    "BG32_822",
+    "BG33_888",
+    "BGS_012",
+    "BG26_159",
+    "BG26_160",
+    "BG35_433",
+    "BG23_016",
+    "BG31_300",
+    "BG26_148",
+    "BG19_010",
+    "BG26_867",
+    "BG35_152",
+    "BG34_694",
+    "BG30_103",
+    "BG22_402",
+    "BG26_800",
+    "BGS_078",
+    "BG32_891",
+    "BG32_892",
+    "BG31_301",
+    "BG24_003",
+    "BG28_595",
+    "BGS_121",
+    "BG33_809",
+    "BG34_175",
+    "BG33_893",
+    "BG25_032",
+    "BG33_826",
+    "BG33_884",
+    "BG30_124",
+    "BG30_129"
+   ],
+   "remove": [
+    "BG27_023"
+   ]
+  },
+  "spell": {
+   "add": [
+    "BG35_149",
+    "EBG_Spell_014",
+    "BG28_814",
+    "BG33_817"
+   ],
+   "remove": [
+    "BG31_880",
+    "BG28_603",
+    "BG31_890",
+    "BG28_604",
+    "BG36_371",
+    "BG31_892",
+    "BG36_246",
+    "BG36_301t",
+    "BG34_689"
+   ]
+  },
+  "trinket": {
+   "add": [
+    "BG32_MagicItem_803"
+   ],
+   "remove": [
+    "BG36_MagicItem_423",
+    "BG32_MagicItem_170",
+    "BG36_MagicItem_402",
+    "BG36_MagicItem_201",
+    "BG36_MagicItem_303",
+    "BG30_MagicItem_301",
+    "BG32_MagicItem_860",
+    "BG32_MagicItem_860t",
+    "BG30_MagicItem_406",
+    "BG36_MagicItem_600",
+    "BG32_MagicItem_283",
+    "BG36_MagicItem_363",
+    "BG36_MagicItem_216",
+    "BG36_MagicItem_303t",
+    "BG35_MagicItem_740",
+    "BG36_MagicItem_450",
+    "BG30_MagicItem_943",
+    "BG36_MagicItem_308",
+    "BG36_MagicItem_423t",
+    "BG36_MagicItem_430",
+    "BG35_MagicItem_816",
+    "BG35_MagicItem_816t",
+    "BG35_MagicItem_818"
+   ]
+  },
+  "tier7": {
+   "add": [
+    "BG34_320"
+   ],
+   "remove": []
+  }
+ },
+ "changes": {
+  "BG28_814": {
+   "cost": 2,
+   "text": "Give a friendly minion \"At the end of your turn, gain +3/+3.\"",
+   "text_zh": "使一个友方随从获得“在你的回合结束时，获得+3/+3。”"
+  },
+  "BG33_817": {
+   "tier": 4,
+   "text": "Give your minions with Divine Shield +4 Attack.",
+   "text_zh": "使你具有圣盾的随从获得+4攻击力。"
+  },
+  "BG30_103": {
+   "text": "Mission: Once this minion survives combat, get a Triple Reward.",
+   "text_zh": "使命：一旦本随从在战斗中存活，获取一份三连奖励。"
+  },
+  "BG22_402": {
+   "text": "Start of Combat: For each of your minion types, gain +5/+5 and a random Bonus Keyword.",
+   "text_zh": "战斗开始时：你每有一个随从类型，获得+5/+5和一个随机额外关键词。"
+  },
+  "BG26_800_G": {
+   "text": "Deathrattle: Summon four 0/1 Cublings with Taunt.",
+   "text_zh": "亡语：召唤四只0/1并具有嘲讽的豹宝宝。"
+  },
+  "BGS_078": {
+   "tier": 3,
+   "atk": 4,
+   "hp": 3
+  },
+  "TB_BaconUps_135": {
+   "tier": 3,
+   "atk": 8,
+   "hp": 6
+  },
+  "BG32_891": {
+   "tier": 4,
+   "atk": 4,
+   "hp": 3
+  },
+  "BG32_891_G": {
+   "tier": 4,
+   "atk": 8,
+   "hp": 6
+  },
+  "BG32_892": {
+   "tier": 5,
+   "atk": 5,
+   "hp": 5
+  },
+  "BG32_892_G": {
+   "tier": 5,
+   "atk": 10,
+   "hp": 10
+  },
+  "BG31_301": {
+   "tier": 5,
+   "text": "Activate (1): Trigger another friendly minion's end of turn effects.",
+   "text_zh": "发动（1）：触发另一个友方随从的回合结束时效果。"
+  },
+  "BG31_301_G": {
+   "tier": 5,
+   "text": "Activate (1): Trigger another friendly minion's end of turn effects.",
+   "text_zh": "发动（1）：触发另一个友方随从的回合结束时效果。"
+  },
+  "BG24_003": {
+   "atk": 4,
+   "hp": 12,
+   "text": "At the end of your turn, give your Dragons +2/+2 and improve this.",
+   "text_zh": "在你的回合结束时，使你的龙获得+2/+2并提升此效果。"
+  },
+  "BG24_003_G": {
+   "atk": 8,
+   "hp": 24,
+   "text": "At the end of your turn, give your Dragons +4/+4 and improve this.",
+   "text_zh": "在你的回合结束时，使你的龙获得+4/+4并提升此效果。"
+  },
+  "BG28_595": {
+   "tier": 5
+  },
+  "BG28_595_G": {
+   "tier": 5
+  },
+  "BGS_121": {
+   "tier": 5,
+   "text": "Deathrattle: Get a random Elemental.",
+   "text_zh": "亡语：随机获取一张元素牌。",
+   "keywords_remove": [
+    "TAUNT"
+   ]
+  },
+  "TB_BaconUps_165": {
+   "tier": 5,
+   "keywords_remove": [
+    "TAUNT"
+   ],
+   "text": "Deathrattle: Get a random Elemental.",
+   "text_zh": "亡语：随机获取一张元素牌。"
+  },
+  "BG33_809": {
+   "tier": 4,
+   "atk": 4,
+   "hp": 1
+  },
+  "BG33_809_G": {
+   "tier": 4,
+   "atk": 8,
+   "hp": 2
+  },
+  "BG34_175": {
+   "tier": 5,
+   "atk": 5,
+   "hp": 5
+  },
+  "BG34_175_G": {
+   "tier": 5,
+   "atk": 10,
+   "hp": 10
+  },
+  "BG33_893": {
+   "atk": 3,
+   "hp": 7,
+   "text": "After you play a card from Tier 3 or below, give your Murlocs +4/+4.",
+   "text_zh": "在你使用一张等级3或以下的牌后，使你的鱼人获得+4/+4。"
+  },
+  "BG33_893_G": {
+   "atk": 6,
+   "hp": 14,
+   "text": "After you play a card from Tier 3 or below, give your Murlocs +8/+8.",
+   "text_zh": "在你使用一张等级3或以下的牌后，使你的鱼人获得+8/+8。"
+  },
+  "BG25_032": {
+   "atk": 2,
+   "hp": 2,
+   "text": "Whenever a card is added to your hand, give another friendly Pirate +2/+2.",
+   "text_zh": "每当一张卡牌被置入你的手牌，使另一个友方海盗获得+2/+2。"
+  },
+  "BG25_032_G": {
+   "atk": 4,
+   "hp": 4,
+   "text": "Whenever a card is added to your hand, give another friendly Pirate +4/+4.",
+   "text_zh": "每当一张卡牌被置入你的手牌，使另一个友方海盗获得+4/+4。"
+  },
+  "BG33_826": {
+   "tier": 6,
+   "atk": 6,
+   "hp": 6,
+   "text": "Whenever you cast a Tavern spell, give your Pirates +3/+2.",
+   "text_zh": "每当你施放一个酒馆法术，使你的海盗获得+3/+2。"
+  },
+  "BG33_826_G": {
+   "tier": 6,
+   "atk": 12,
+   "hp": 12,
+   "text": "Whenever you cast a Tavern spell, give your Pirates +6/+4.",
+   "text_zh": "每当你施放一个酒馆法术，使你的海盗获得+6/+4。"
+  },
+  "BG33_884": {
+   "text": "Whenever a friendly Rally minion attacks, this plays 3 Blood Gems on all your minions.",
+   "text_zh": "每当一个友方进击随从攻击，本随从对你的所有随从各使用3张鲜血宝石。"
+  },
+  "BG30_124": {
+   "tier": 5,
+   "text": "Whenever you summon an Undead, gain +2/+2 permanently. (+6/+6 if it doesn't fit!)",
+   "text_zh": "每当你召唤一个亡灵，永久获得+2/+2。（如果放不下，改为+6/+6！）"
+  },
+  "BG30_124_G": {
+   "tier": 5,
+   "text": "Whenever you summon an Undead, gain +4/+4 permanently. (+12/+12 if it doesn't fit!)",
+   "text_zh": "每当你召唤一个亡灵，永久获得+4/+4。（如果放不下，改为+12/+12！）"
+  },
+  "BG30_129": {
+   "tier": 6,
+   "text": "Whenever you would summon an excess minion, give your minions +2/+2 permanently.",
+   "text_zh": "每当你即将召唤放不下的随从，使你的随从永久获得+2/+2。"
+  },
+  "BG30_129_G": {
+   "tier": 6,
+   "text": "Whenever you would summon an excess minion, give your minions +4/+4 permanently.",
+   "text_zh": "每当你即将召唤放不下的随从，使你的随从永久获得+4/+4。"
+  },
+  "BG32_237": {
+   "tier": 3,
+   "atk": 4,
+   "hp": 5,
+   "text": "Choose One - Your Tavern spells give an extra +2 Attack this game; or +2 Health.",
+   "text_zh": "抉择：在本局对战中，你的酒馆法术使随从额外获得+2攻击力；或者+2生命值。"
+  },
+  "BG32_237_G": {
+   "tier": 3,
+   "atk": 8,
+   "hp": 10,
+   "text": "Choose One - Your Tavern spells give an extra +4 Attack this game; or +4 Health.",
+   "text_zh": "抉择：在本局对战中，你的酒馆法术使随从额外获得+4攻击力；或者+4生命值。"
+  },
+  "BG25_016": {
+   "text": "Rally: Remove all Bonus Keywords from the target.",
+   "text_zh": "进击：移除目标的所有额外关键词。"
+  },
+  "BG36_763": {
+   "text": "Mission: Once this deals 35 damage, get a Golden Touch. (35 left!)",
+   "text_zh": "使命：一旦本随从造成35点伤害，获取一张点金之触。（还剩35点！）"
+  },
+  "BG32_821": {
+   "tier": 6,
+   "atk": 8,
+   "hp": 7
+  },
+  "BG32_821_G": {
+   "tier": 6,
+   "atk": 16,
+   "hp": 14
+  },
+  "BGFYM_011": {
+   "text": "Deathrattle: Summon your first 2 Aberrations that died this combat with their max stats (except Deities).",
+   "text_zh": "亡语：召唤你在本场战斗中死亡的前2个畸变怪，且其具有其最大属性值（神明除外）。"
+  },
+  "BGFYM_000": {
+   "text": "After this awakens, give this minion's stats split amongst your other minions.",
+   "text_zh": "在本随从被唤醒后，使你的其他随从获得属性值，获得的总量为本随从的属性值。"
+  },
+  "BG36_098": {
+   "text": "When you sell this, get a 1/1 Tentacle.",
+   "text_zh": "当你出售本随从时，获取一张1/1的触手。"
+  },
+  "BG36_116": {
+   "text": "Deathrattle: Summon a 1/1 Tentacle. Give your minions +1 Attack.",
+   "text_zh": "亡语：召唤一条1/1的触手。使你的随从获得+1攻击力。"
+  },
+  "BGFYM_005": {
+   "text": "Whenever you discard a card, give your Deity +1/+1 and improve this.",
+   "text_zh": "每当你弃掉一张牌，使你的神明获得+1/+1并提升此效果。"
+  },
+  "BG35_602": {
+   "atk": 3,
+   "hp": 8,
+   "text": "Whenever you summon a Beast, give it +2 Attack and improve this permanently.",
+   "text_zh": "每当你召唤野兽时，使其获得+2攻击力并永久提升此效果。"
+  },
+  "BG35_602_G": {
+   "atk": 6,
+   "hp": 16,
+   "text": "Whenever you summon a Beast, give it +4 Attack and improve this permanently.",
+   "text_zh": "每当你召唤野兽时，使其获得+4攻击力并永久提升此效果。"
+  },
+  "BGS_018": {
+   "tier": 6,
+   "atk": 5,
+   "hp": 5,
+   "text": "Deathrattle: Your Beasts have +5/+5 this game (wherever they are).",
+   "text_zh": "亡语：在本局对战中，你的野兽拥有+5/+5（无论它们在哪）。"
+  },
+  "TB_BaconUps_085": {
+   "tier": 6,
+   "atk": 10,
+   "hp": 10,
+   "text": "Deathrattle: Your Beasts have +10/+10 this game (wherever they are).",
+   "text_zh": "亡语：在本局对战中，你的野兽拥有+10/+10（无论它们在哪）。"
+  },
+  "BG36_762": {
+   "atk": 5,
+   "hp": 8,
+   "text": "Whenever you cast a spell on this, give minions in the Tavern +1/+1 this game.",
+   "text_zh": "每当你对本随从施放法术，使酒馆中的随从在本局对战中获得+1/+1。"
+  },
+  "BG36_762_G": {
+   "atk": 10,
+   "hp": 16,
+   "text": "Whenever you cast a spell on this, give minions in the Tavern +2/+2 this game.",
+   "text_zh": "每当你对本随从施放法术，使酒馆中的随从在本局对战中获得+2/+2。"
+  },
+  "BG26_523": {
+   "tier": 6,
+   "atk": 4,
+   "hp": 8,
+   "text": "After your hero takes damage, give your Demons +2/+2. At the end of your turn, improve this.",
+   "text_zh": "在你的英雄受到伤害后，使你的恶魔获得+2/+2。在你的回合结束时，提升此效果。"
+  },
+  "BG26_523_G": {
+   "tier": 6,
+   "atk": 8,
+   "hp": 16,
+   "text": "After your hero takes damage, give your Demons +4/+4. At the end of your turn, improve this.",
+   "text_zh": "在你的英雄受到伤害后，使你的恶魔获得+4/+4。在你的回合结束时，提升此效果。"
+  },
+  "BG35_814": {
+   "text": "Mission: Once this reaches 6 Attack, gain Divine Shield permanently.",
+   "text_zh": "使命：一旦本随从的攻击力达到6点，永久获得圣盾。"
+  },
+  "BG34_950": {
+   "text": "Activate (0): Give the next minion you buy this turn +20/+20 and double its stats.",
+   "text_zh": "发动（0）：使你在本回合中购买的下一个随从获得+20/+20并使其属性值翻倍。"
+  },
+  "BG_BOT_911": {
+   "tier": 2
+  },
+  "TB_BaconUps_099": {
+   "tier": 2
+  },
+  "BG36_854": {
+   "tier": 4,
+   "atk": 4,
+   "hp": 1,
+   "text": "Battlecry and Deathrattle: Get a Repair Job.",
+   "text_zh": "战吼，亡语：获取一张维修作业。",
+   "keywords_remove": [
+    "TAUNT"
+   ]
+  },
+  "BG36_854_G": {
+   "tier": 4,
+   "atk": 8,
+   "hp": 2,
+   "keywords_remove": [
+    "TAUNT"
+   ],
+   "text": "Battlecry and Deathrattle: Get a Repair Job.",
+   "text_zh": "战吼，亡语：获取一张维修作业。"
+  },
+  "BG31_149": {
+   "atk": 2,
+   "hp": 2
+  },
+  "BG31_149_G": {
+   "atk": 4,
+   "hp": 4
+  },
+  "BG32_860": {
+   "tier": 2,
+   "atk": 3,
+   "hp": 3
+  },
+  "BG32_860_G": {
+   "tier": 2,
+   "atk": 6,
+   "hp": 6
+  },
+  "BG31_148": {
+   "text": "Battlecry: Give your other minions +3/+2. Repeat for each different Bonus Keyword in your warband.",
+   "text_zh": "战吼：使你的其他随从获得+3/+2。你的战队中每有一个不同的额外关键词，重复一次。"
+  },
+  "BG27_556": {
+   "text": "Once you have space each combat, summon the highest-Attack Murloc from your hand for this combat only.",
+   "text_zh": "每场战斗中，当你有空位时，召唤你手牌中攻击力最高的鱼人，其登场仅限本场战斗。"
+  },
+  "BG32_235": {
+   "tier": 3,
+   "atk": 2,
+   "hp": 4,
+   "text": "At the end of your turn, give adjacent minions +2 Attack. Repeat for each friendly Golden minion.",
+   "text_zh": "在你的回合结束时，使相邻的随从获得+2攻击力。每有一个友方金色随从，重复一次。"
+  },
+  "BG32_235_G": {
+   "tier": 3,
+   "atk": 4,
+   "hp": 8,
+   "text": "At the end of your turn, give adjacent minions +4 Attack. Repeat for each friendly Golden minion.",
+   "text_zh": "在你的回合结束时，使相邻的随从获得+4攻击力。每有一个友方金色随从，重复一次。"
+  },
+  "BG36_344": {
+   "atk": 8,
+   "hp": 8,
+   "text": "After you Discover a card, give your other Pirates +2/+2. (Improved by Golden minions you played this game!)",
+   "text_zh": "在你发现一张牌后，使你的其他海盗获得+2/+2。（在本局对战中你每使用过一张金色随从牌都会提升！）"
+  },
+  "BG36_344_G": {
+   "atk": 16,
+   "hp": 16,
+   "text": "After you Discover a card, give your other Pirates +4/+4. (Improved by Golden minions you played this game!)",
+   "text_zh": "在你发现一张牌后，使你的其他海盗获得+4/+4。（在本局对战中你每使用过一张金色随从牌都会提升！）"
+  },
+  "BG34_HeroPowerSpell_006": {
+   "cost": 1
+  },
+  "BG34_HeroPowerSpell_015": {
+   "cost": 1
+  },
+  "BG34_Giant_001": {
+   "atk": 6,
+   "hp": 4
+  },
+  "BG34_Giant_001_G": {
+   "atk": 12,
+   "hp": 8
+  },
+  "BG34_Giant_583": {
+   "text": "Activate (0): Consume another friendly minion to gain its stats and 3 Gold.",
+   "text_zh": "发动（0）：吞食另一个友方随从以获得其属性值和3枚铸币。"
+  },
+  "BG34_Giant_305_G": {
+   "text": "Avenge (5): Get 2 Blood Gems. Your Blood Gems give an extra +2/+2 this game.",
+   "text_zh": "复仇（5）：获取2张鲜血宝石。在本局对战中，你的鲜血宝石使随从额外获得+2/+2。"
+  },
+  "BG34_Giant_581": {
+   "text": "Whenever a friendly Beast dies, gain +2/+3 permanently.",
+   "text_zh": "每当一只友方野兽死亡，永久获得+2/+3。"
+  },
+  "BG34_Giant_066": {
+   "text": "The Tavern always offers 1 extra Tavern spell. Your Tavern spells give an extra +2/+2.",
+   "text_zh": "酒馆总会额外提供1张酒馆法术牌。你的酒馆法术使随从额外获得+2/+2。"
+  },
+  "BG34_Giant_300": {
+   "atk": 5,
+   "hp": 6,
+   "text": "After your hero takes damage, rewind it and give your Demons +2 Health.",
+   "text_zh": "在你的英雄受到伤害后，回溯该伤害并使你的恶魔获得+2生命值。"
+  },
+  "BG34_Giant_300_G": {
+   "atk": 10,
+   "hp": 12,
+   "text": "After your hero takes damage, rewind it and give your Demons +4 Health.",
+   "text_zh": "在你的英雄受到伤害后，回溯该伤害并使你的恶魔获得+4生命值。"
+  },
+  "BG34_Giant_202": {
+   "atk": 4,
+   "hp": 3,
+   "text": "After you trigger a Deathrattle, gain +4/+3 permanently.",
+   "text_zh": "在你触发一个亡语后，永久获得+4/+3。"
+  },
+  "BG34_Giant_202_G": {
+   "atk": 8,
+   "hp": 6,
+   "text": "After you trigger a Deathrattle, gain +8/+6 permanently.",
+   "text_zh": "在你触发一个亡语后，永久获得+8/+6。"
+  },
+  "BG34_Giant_209": {
+   "cost": 2,
+   "text": "At the end of your turn, cast Repair Job on adjacent Mechs.",
+   "text_zh": "在你的回合结束时，对相邻的机械施放维修作业。"
+  },
+  "BG34_Giant_209_G": {
+   "cost": 2,
+   "text": "At the end of your turn, cast Repair Job on adjacent Mechs.",
+   "text_zh": "在你的回合结束时，对相邻的机械施放维修作业。"
+  },
+  "BG34_Giant_604": {
+   "text": "Activate (1): Increase your maximum Gold by 1.",
+   "text_zh": "发动（1）：你的铸币上限提高1枚。"
+  },
+  "BG34_PreMadeChamp_078": {
+   "text": "Activate (0): Discard a card for this to play 4 Blood Gems on all your minions.",
+   "text_zh": "发动（0）：弃一张牌以使本随从对你的所有随从各使用4张鲜血宝石。"
+  },
+  "BG34_PreMadeChamp_076": {
+   "text": "Activate (0): Get 5 Blood Gems. They also count as Tavern spells.",
+   "text_zh": "发动（0）：获取5张视为酒馆法术的鲜血宝石。"
+  },
+  "BG34_Giant_618": {
+   "cost": 1
+  },
+  "BG34_Giant_618_G": {
+   "cost": 1
+  },
+  "BG34_Giant_680": {
+   "text": "Also damages adjacent minions. Rally: If you control another Golden minion, gain Divine Shield.",
+   "text_zh": "同时对其攻击目标相邻的随从造成伤害。进击：如果你控制着其他金色随从，获得圣盾。"
+  },
+  "BG34_Giant_362": {
+   "cost": 1,
+   "atk": 12,
+   "hp": 12,
+   "text": "Deathrattle: Cast Goldrinn's Blessing twice.",
+   "text_zh": "亡语：施放戈德林的祝福，触发两次。"
+  },
+  "BG34_Giant_362_G": {
+   "cost": 1,
+   "atk": 24,
+   "hp": 24,
+   "text": "Deathrattle: Cast Goldrinn's Blessing twice.",
+   "text_zh": "亡语：施放戈德林的祝福，触发两次。"
+  },
+  "BG34_PreMadeChamp_013": {
+   "text": "After you spend 7 Gold, give minions in the Tavern +3/+3 this game. (7 Gold left!)",
+   "text_zh": "在你花掉7枚铸币后，使酒馆中的随从在本局对战中获得+3/+3。（还剩7枚！）"
+  },
+  "BG34_Giant_608": {
+   "cost": 1
+  },
+  "BG34_Giant_608_G": {
+   "cost": 1
+  },
+  "BG34_Giant_205": {
+   "races": [
+    "ALL"
+   ],
+   "atk": 13,
+   "hp": 13,
+   "text": "At end of turn, give a friendly minion of each type +3/+3. (Improved by each Tavern spell you've cast this turn!)",
+   "text_zh": "在回合结束时，使每个类型的各一个友方随从获得+3/+3。（在本回合中你每施放一个酒馆法术都会提升！）"
+  },
+  "BG34_Giant_205_G": {
+   "races": [
+    "ALL"
+   ],
+   "atk": 26,
+   "hp": 26,
+   "text": "At end of turn, give a friendly minion of each type +6/+6. (Improved by each Tavern spell you've cast this turn!)",
+   "text_zh": "在回合结束时，使每个类型的各一个友方随从获得+6/+6。（在本回合中你每施放一个酒馆法术都会提升！）"
+  },
+  "BG34_Giant_032": {
+   "races": [
+    "ELEMENTAL"
+   ],
+   "text": "After you play an Elemental, give minions in the Tavern +5/+5 this game.",
+   "text_zh": "在你使用一张元素牌后，使酒馆中的随从在本局对战中获得+5/+5。"
+  },
+  "BG34_Giant_032_G": {
+   "races": [
+    "ELEMENTAL"
+   ],
+   "text": "After you play an Elemental, give minions in the Tavern +10/+10 this game.",
+   "text_zh": "在你使用一张元素牌后，使酒馆中的随从在本局对战中获得+10/+10。"
+  },
+  "BG34_Giant_319": {
+   "text": "At the end of your turn, give your minions +1/+1. After you play a card from Tier 3 or below, improve this.",
+   "text_zh": "在你的回合结束时，使你的随从获得+1/+1。在你使用一张等级3或以下的牌后提升此效果。"
+  },
+  "BG34_PreMadeChamp_022": {
+   "text": "At the end of your turn, cast Azerite Empowerment twice.",
+   "text_zh": "在你的回合结束时，施放艾泽里特强化，触发两次。"
+  },
+  "BG36_113": {
+   "keywords_add": [
+    "TAUNT"
+   ]
+  },
+  "BG36_113_G": {
+   "keywords_add": [
+    "TAUNT"
+   ]
+  },
+  "BG34_Giant_064": {
+   "races": [
+    "DRAGON"
+   ]
+  },
+  "BG34_Giant_064_G": {
+   "races": [
+    "DRAGON"
+   ]
+  },
+  "TB_BaconShop_HP_038": {
+   "text": "At the start of each turn, get 2 Tavern Dish Bananas and give everyone else one.",
+   "text_zh": "在每个回合开始时，获取2张香蕉果盘，并使其他所有人获得一张。"
+  },
+  "BGFYM_002t": {
+   "atk": 1,
+   "hp": 1,
+   "keywords_remove": [
+    "TAUNT"
+   ],
+   "text": "",
+   "text_zh": ""
+  },
+  "BGFYM_002t_G": {
+   "atk": 2,
+   "hp": 2,
+   "keywords_remove": [
+    "TAUNT"
+   ],
+   "text": "",
+   "text_zh": ""
+  },
+  "BG22_402_G": {
+   "text": "Start of Combat: For each of your minion types, gain +10/+10 and a random Bonus Keyword.",
+   "text_zh": "战斗开始时：你每有一个随从类型，获得+10/+10和一个随机额外关键词。"
+  },
+  "BG30_103_G": {
+   "text": "Mission: Once this minion survives combat, get a Triple Reward.",
+   "text_zh": "使命：一旦本随从在战斗中存活，获取一份三连奖励。"
+  },
+  "BG33_884_G": {
+   "text": "Whenever a friendly Rally minion attacks, this plays 3 Blood Gems on all your minions.",
+   "text_zh": "每当一个友方进击随从攻击，本随从对你的所有随从各使用3张鲜血宝石。"
+  },
+  "BG25_016_G": {
+   "text": "Rally: Remove all Bonus Keywords from the target.",
+   "text_zh": "进击：移除目标的所有额外关键词。"
+  },
+  "BG36_763_G": {
+   "text": "Mission: Once this deals 35 damage, get a Golden Touch. (35 left!)",
+   "text_zh": "使命：一旦本随从造成35点伤害，获取一张点金之触。（还剩35点！）"
+  },
+  "BGFYM_011_G": {
+   "text": "Deathrattle: Summon your first 2 Aberrations that died this combat with their max stats (except Deities).",
+   "text_zh": "亡语：召唤你在本场战斗中死亡的前2个畸变怪，且其具有其最大属性值（神明除外）。"
+  },
+  "BGFYM_000_G": {
+   "text": "After this awakens, give this minion's stats split amongst your other minions.",
+   "text_zh": "在本随从被唤醒后，使你的其他随从获得属性值，获得的总量为本随从的属性值。"
+  },
+  "BG36_098_G": {
+   "text": "When you sell this, get a 1/1 Tentacle.",
+   "text_zh": "当你出售本随从时，获取一张1/1的触手。"
+  },
+  "BG36_116_G": {
+   "text": "Deathrattle: Summon a 1/1 Tentacle. Give your minions +2 Attack.",
+   "text_zh": "亡语：召唤一条1/1的触手。使你的随从获得+2攻击力。"
+  },
+  "BGFYM_005_G": {
+   "text": "Whenever you discard a card, give your Deity +2/+2 and improve this.",
+   "text_zh": "每当你弃掉一张牌，使你的神明获得+2/+2并提升此效果。"
+  },
+  "BG35_814_G": {
+   "text": "Mission: Once this reaches 6 Attack, gain Divine Shield permanently.",
+   "text_zh": "使命：一旦本随从的攻击力达到6点，永久获得圣盾。"
+  },
+  "BG34_950_G": {
+   "text": "Activate (0): Give the next minion you buy this turn +40/+40 and double its stats.",
+   "text_zh": "发动（0）：使你在本回合中购买的下一个随从获得+40/+40并使其属性值翻倍。"
+  },
+  "BG31_148_G": {
+   "text": "Battlecry: Give your other minions +6/+4. Repeat for each different Bonus Keyword in your warband.",
+   "text_zh": "战吼：使你的其他随从获得+6/+4。你的战队中每有一个不同的额外关键词，重复一次。"
+  },
+  "BG27_556_G": {
+   "text": "Once you have space each combat, summon the highest-Attack Murloc from your hand for this combat only.",
+   "text_zh": "每场战斗中，当你有空位时，召唤你手牌中攻击力最高的鱼人，其登场仅限本场战斗。"
+  },
+  "BG34_Giant_583_G": {
+   "text": "Activate (0): Consume another friendly minion to gain its stats and 3 Gold.",
+   "text_zh": "发动（0）：吞食另一个友方随从以获得其属性值和3枚铸币。"
+  },
+  "BG34_Giant_581_G": {
+   "text": "Whenever a friendly Beast dies, gain +4/+6 permanently.",
+   "text_zh": "每当一只友方野兽死亡，永久获得+4/+6。"
+  },
+  "BG34_Giant_066_G": {
+   "text": "The Tavern always offers 1 extra Tavern spell. Your Tavern spells give an extra +4/+4.",
+   "text_zh": "酒馆总会额外提供1张酒馆法术牌。你的酒馆法术使随从额外获得+4/+4。"
+  },
+  "BG34_Giant_604_G": {
+   "text": "Activate (1): Increase your maximum Gold by 1.",
+   "text_zh": "发动（1）：你的铸币上限提高1枚。"
+  },
+  "BG34_PreMadeChamp_078_G": {
+   "text": "Activate (0): Discard a card for this to play 4 Blood Gems on all your minions.",
+   "text_zh": "发动（0）：弃一张牌以使本随从对你的所有随从各使用4张鲜血宝石。"
+  },
+  "BG34_PreMadeChamp_076_G": {
+   "text": "Activate (0): Get 5 Blood Gems. They also count as Tavern spells.",
+   "text_zh": "发动（0）：获取5张视为酒馆法术的鲜血宝石。"
+  },
+  "BG34_Giant_680_G": {
+   "text": "Also damages adjacent minions. Rally: If you control another Golden minion, gain Divine Shield.",
+   "text_zh": "同时对其攻击目标相邻的随从造成伤害。进击：如果你控制着其他金色随从，获得圣盾。"
+  },
+  "BG34_PreMadeChamp_013_G": {
+   "text": "After you spend 7 Gold, give minions in the Tavern +6/+6 this game. (7 Gold left!)",
+   "text_zh": "在你花掉7枚铸币后，使酒馆中的随从在本局对战中获得+6/+6。（还剩7枚！）"
+  },
+  "BG34_Giant_319_G": {
+   "text": "At the end of your turn, give your minions +2/+2. After you play a card from Tier 3 or below, improve this.",
+   "text_zh": "在你的回合结束时，使你的随从获得+2/+2。在你使用一张等级3或以下的牌后提升此效果。"
+  },
+  "BG34_PreMadeChamp_022_G": {
+   "text": "At the end of your turn, cast Azerite Empowerment twice.",
+   "text_zh": "在你的回合结束时，施放艾泽里特强化，触发两次。"
+  }
+ }
+}
